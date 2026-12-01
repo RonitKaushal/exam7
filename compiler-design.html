@@ -1,0 +1,2283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  /* Safari / every iPhone browser (WebKit) drops SVG shapes that use the hand-drawn
+     filter inside the page-turn layers, leaving only the labels. */
+  if ("GestureEvent" in window || /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    document.documentElement.classList.add("no-rough");
+  }
+</script>
+<title>Compiler Design — Exam Prep Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/webp" href="assets/img/RonitLogodark.webp" />
+<link rel="stylesheet" href="assets/css/style.css?v=27" />
+</head>
+<body data-footer="Compiler Design · Exam Prep Notes" data-store="cd-book-page">
+
+<div class="loader" id="loader">binding pages…</div>
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="nav-left">
+    <a class="brand" href="books.html" title="All exam books">
+      <img class="brand-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal" width="58" height="24" />
+      <span class="brand-div"></span>
+      CD Exam Book
+    </a>
+    <span class="slash">/</span>
+    <span class="pill hide-sm">2, 5 &amp; 10 marks</span>
+    <span class="slash s2">/</span>
+    <span class="crumb" id="crumb">Cover</span>
+  </div>
+  <div class="nav-right">
+    <a class="btn hide-sm" href="books.html" title="Choose another exam book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>All books</a>
+    <button class="btn hide-sm" id="printBtn" title="Print / Save as PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Print
+    </button>
+    <button class="btn primary" id="tocBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      Contents <kbd style="border-color:#bbb;color:#555">T</kbd>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="book-wrap" id="bookWrap">
+    <div class="book" id="book"></div>
+  </div>
+</main>
+
+<div class="controls">
+  <button class="ctl" id="firstBtn" title="Cover (Home)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+  <button class="ctl" id="prevBtn" title="Previous page (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="counter" id="counter">—</div>
+  <button class="ctl" id="nextBtn" title="Next page (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="ctl" id="lastBtn" title="Last page (End)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg></button>
+  <button class="ctl" id="zoomBtn" title="Zoom (for small screens)"><span class="zoom-lbl" id="zoomLbl">1×</span></button>
+  <button class="ctl" id="tocBtn2" title="Contents (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+</div>
+
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> flip · click page · swipe</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Contents <button class="btn" id="closeDrawer" style="height:28px;padding:0 10px">Esc</button></h3>
+    <input class="search" id="search" placeholder="Search questions…" autocomplete="off" />
+  </div>
+  <nav class="toc" id="toc"></nav>
+</aside>
+
+<div id="measure"></div>
+
+<svg class="defs-svg" aria-hidden="true">
+  <defs>
+    <filter id="rough" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<!-- =====================================================================
+     BOOK CONTENT — every <section> is flowed onto A4 pages by book.js
+     ===================================================================== -->
+<div id="src">
+
+<!-- ============================ COVER ============================ -->
+<section data-kind="raw" data-title="Cover">
+<div class="page cover">
+  <div class="cover-inner">
+    <div class="eyebrow">Unit 1–8 · Question Bank &amp; Exam Preparation</div>
+    <h1><span>Compiler</span><span>Design</span></h1>
+    <div class="sub">68 questions (Set A: 2 marks · Set B: 5 marks · Set C: 10 marks). Written from my class notes.</div>
+
+    <img class="csk csk-f1" alt="" />
+    <img class="csk csk-f2" alt="" />
+    <img class="csk csk-f3" alt="" />
+    <img class="csk csk-f4" alt="" />
+    <img class="csk csk-f5" alt="" />
+
+    <div class="brand"><span class="by">Created by</span><span class="name">Ronit Kaushal</span><img class="cover-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal logo" width="112" height="46" /></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================ CONTENTS ============================ -->
+<section data-kind="toc" data-title="Contents"></section>
+
+<!-- ============================ HOW TO USE ============================ -->
+<section data-kind="flow" data-tag="✎" data-title="How to use this book">
+  <h2 class="q-title">Question Bank Guide (2, 5 &amp; 10 Marks)</h2>
+  <p class="q-meta">All 68 exam questions answered strictly from the Compiler Design PDFs.</p>
+  <p>This book is organized into three sets matching your exam pattern: <b>Set A</b> (24 questions · <span class="hl">2 marks each</span>), <b>Set B</b> (24 questions · <span class="hl">5 marks each</span>), and <b>Set C</b> (20 questions · <span class="hl">10 marks each</span>). Every 5-mark and 10-mark answer follows the easy-to-remember exam pattern:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 600 120">
+      <rect class="sk" x="6" y="30" width="100" height="56" rx="10"/><text x="56" y="56" text-anchor="middle" class="t-b">Define</text><text x="56" y="76" text-anchor="middle" class="t-xs">key term</text>
+      <rect class="sk" x="128" y="30" width="110" height="56" rx="10"/><text x="183" y="56" text-anchor="middle" class="t-b">Explain</text><text x="183" y="76" text-anchor="middle" class="t-xs">points + headings</text>
+      <rect class="sk" x="260" y="30" width="100" height="56" rx="10"/><text x="310" y="56" text-anchor="middle" class="t-b">Draw</text><text x="310" y="76" text-anchor="middle" class="t-xs">diagram / table</text>
+      <rect class="sk" x="382" y="30" width="100" height="56" rx="10"/><text x="432" y="56" text-anchor="middle" class="t-b">Example</text><text x="432" y="76" text-anchor="middle" class="t-xs">grammar / code</text>
+      <rect class="sk-shade" x="504" y="30" width="90" height="56" rx="10"/><text x="549" y="56" text-anchor="middle" class="t-b">Remember</text><text x="549" y="76" text-anchor="middle" class="t-xs">exam hook</text>
+      <path class="sk" d="M106 58 H124" marker-end="url(#arr)"/><path class="sk" d="M238 58 H256" marker-end="url(#arr)"/><path class="sk" d="M360 58 H378" marker-end="url(#arr)"/><path class="sk" d="M482 58 H500" marker-end="url(#arr)"/>
+    </svg>
+    <figcaption data-n="0.1">The 5-step answer pattern used throughout this book</figcaption>
+  </figure>
+  <div class="remember">All the best for your exams! Define → Explain → Draw → Example → Remember.</div>
+  <p class="small">All content in this book is sourced from the PDFs in the <i>notes/compiler-design/</i> folder: <i>Compiler Design - All Units Notes.pdf</i>, <i>Compiler Design Handbook.pdf</i>, and the <i>Unit 1–8</i> lecture slides.</p>
+</section>
+
+<!-- =====================================================================
+     PART A — SHORT ANSWER QUESTIONS (A1–A24)
+     ===================================================================== -->
+
+<!-- ============================ A1 ============================ -->
+<section data-tag="A1" data-title="What is a syntax-directed definition?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3-II, p. 45); Unit-3 - Parsing Theory - Part-2.pdf (pp. 3–4)">
+  <h2 class="q-title"><span class="qn">A1</span>What is a syntax-directed definition?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 3 · Syntax-Directed Translation</span></div>
+  <div class="def" data-label="Definition">
+    A <span class="hl">syntax-directed definition (SDD)</span> is a generalization of a context-free grammar in which each grammar symbol has an associated set of <span class="hl">attributes</span>, and each production is associated with a set of <span class="hl">semantic rules</span> for computing those attributes.
+  </div>
+  <ul>
+    <li><b>Synthesized attribute:</b> computed from the attribute values of the children of the node in the parse tree (passes information bottom-up).</li>
+    <li><b>Inherited attribute:</b> computed from the attribute values at the parent and/or siblings of the node (passes information top-down or from left siblings).</li>
+    <li><b>Example:</b> For <code>E → E<sub>1</sub> + T</code>, semantic rule: <code>E.val = E<sub>1</sub>.val + T.val</code>.</li>
+  </ul>
+</section>
+
+<!-- ============================ A2 ============================ -->
+<section data-tag="A2" data-title="Differentiate register allocation and register assignment" data-group="Set A · 2 Marks (1–24)" data-src="Unit-8 - Code Generation.pdf (p. 9); Compiler Design - All Units Notes.pdf (Unit 8, p. 95)">
+  <h2 class="q-title"><span class="qn">A2</span>Differentiate register allocation and register assignment.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 8 · Code Generation</span></div>
+  <p><span class="ans">Ans.</span> The use of registers during code generation is divided into two sub-problems:</p>
+  <table class="hand">
+    <tr><th>Register Allocation</th><th>Register Assignment</th></tr>
+    <tr><td>Selects the <b>set of variables</b> that will reside in registers at a given point in the program.</td><td>Picks the <b>specific register</b> (e.g., <code>R0</code>, <code>R1</code>) in which a selected variable will reside.</td></tr>
+    <tr><td>Decides <i>which</i> values are kept in fast registers vs memory.</td><td>Decides <i>which exact register</i> holds each allocated value.</td></tr>
+  </table>
+  <div class="remember">Allocation = choose the variables; Assignment = choose the exact register numbers.</div>
+</section>
+
+<!-- ============================ A3 ============================ -->
+<section data-tag="A3" data-title="Alphabet and string in automata theory" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design Handbook.pdf (Unit 2, pp. 17–19); Compiler Design - All Units Notes.pdf (Unit 2, p. 12)">
+  <h2 class="q-title"><span class="qn">A3</span>What is meant by an alphabet and a string in automata theory? Give one example of each.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+  <div class="def" data-label="Definitions">
+    <p>An <span class="hl">alphabet (Σ)</span> is a finite, non-empty set of symbols (characters). A <span class="hl">string</span> over an alphabet Σ is a finite sequence of symbols drawn from Σ.</p>
+  </div>
+  <ul>
+    <li><b>Alphabet example:</b> <code>Σ = {0, 1}</code> (binary alphabet) or <code>Σ = {a, b}</code>.</li>
+    <li><b>String example:</b> <code>"0101"</code> over <code>Σ = {0, 1}</code>, or <code>"banana"</code> over lowercase letters. The empty string of length zero is denoted by <code>ε</code>.</li>
+  </ul>
+</section>
+
+<!-- ============================ A4 ============================ -->
+<section data-tag="A4" data-title="Define a context-free grammar (CFG)" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design Handbook.pdf (Unit 3, pp. 41–42); Compiler Design - All Units Notes.pdf (Unit 3, pp. 26–27)">
+  <h2 class="q-title"><span class="qn">A4</span>Define a context-free grammar (CFG).</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 3 · Syntax Analysis</span></div>
+  <div class="def" data-label="Definition">
+    A <span class="hl">context-free grammar (CFG)</span> is a 4-tuple <span class="hl">G = (V, T, P, S)</span> used to specify the syntactic structure of a programming language.
+  </div>
+  <ul>
+    <li><b>V (Non-terminals / Variables):</b> finite set of syntactic variables representing sets of strings (e.g., <code>E, T, F</code>).</li>
+    <li><b>T (Terminals):</b> finite set of basic symbols/tokens from which strings are formed (e.g., <code>id, +, *</code>).</li>
+    <li><b>P (Productions):</b> finite set of rules of the form <code>A → α</code>, where <code>A ∈ V</code> and <code>α ∈ (V ∪ T)*</code>.</li>
+    <li><b>S (Start symbol):</b> a distinguished non-terminal from which derivations begin (<code>S ∈ V</code>).</li>
+  </ul>
+</section>
+
+<!-- ============================ A5 ============================ -->
+<section data-tag="A5" data-title="Define an abstract syntax tree (AST)" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3 &amp; 5, pp. 26, 53); Compiler Design Handbook.pdf (pp. 85–86); Unit-5.pdf (pp. 4–5)">
+  <h2 class="q-title"><span class="qn">A5</span>Define an abstract syntax tree (AST).</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 5 · Intermediate Code Generation</span></div>
+  <div class="def" data-label="Definition">
+    An <span class="hl">abstract syntax tree (AST)</span> (also called a <b>syntax tree</b>) is a condensed tree representation of the source program's syntactic structure in which <span class="hl">interior nodes represent operators</span> and <span class="hl">leaf nodes represent operands</span>.
+  </div>
+  <ul>
+    <li>Unlike a parse tree, an AST omits non-essential punctuation (like parentheses and intermediate non-terminal chains).</li>
+    <li>It serves as a high-level intermediate representation between syntax/semantic analysis and code generation.</li>
+  </ul>
+</section>
+
+<!-- ============================ A6 ============================ -->
+<section data-tag="A6" data-title="Use of regular expression-to-automaton conversion" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 2, pp. 16–19); Compiler Design Handbook.pdf (Unit 2, pp. 23–27)">
+  <h2 class="q-title"><span class="qn">A6</span>What is a regular expression-to-automaton conversion used for in a compiler?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+  <p><span class="ans">Ans.</span> In a compiler's <span class="hl">lexical analyzer</span>, regular expressions specify token patterns (identifiers, keywords, numbers, operators), while finite automata act as the <span class="hl">recognizers</span> that actually scan the input stream.</p>
+  <ul>
+    <li>Converting a regular expression into an NFA (e.g., via <b>Thompson's construction</b>) and then into a DFA (via <b>subset construction</b>) or directly into a DFA allows a lexical-analyzer generator (such as <b>Lex</b>) to build a fast, table-driven <span class="hl">token recognizer</span>.</li>
+  </ul>
+</section>
+
+<!-- ============================ A7 ============================ -->
+<section data-tag="A7" data-title="What is storage allocation in a run-time environment?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 6, p. 68); Unit-6 - Run Time Memory Management.pdf (pp. 10–11)">
+  <h2 class="q-title"><span class="qn">A7</span>What is storage allocation in a run-time environment?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 6 · Run-Time Memory Management</span></div>
+  <div class="def" data-label="Definition">
+    <span class="hl">Storage allocation</span> is the process by which the compiler and run-time system assign and manage memory (from the run-time storage block) for program code, static/global data, procedure activation records, and dynamically created objects.
+  </div>
+  <p>The three standard storage allocation strategies are: <b>Static allocation</b> (fixed at compile time), <b>Stack allocation</b> (managed as a LIFO stack of activation records), and <b>Heap allocation</b> (allocated and de-allocated dynamically at run time).</p>
+</section>
+
+<!-- ============================ A8 ============================ -->
+<section data-tag="A8" data-title="Difference between an NFA and a DFA" data-group="Set A · 2 Marks (1–24)" data-src="Unit-2 - Lexical Analyzer.pdf (p. 41); Compiler Design - All Units Notes.pdf (Unit 2, p. 16)">
+  <h2 class="q-title"><span class="qn">A8</span>What is the difference between an NFA and a DFA?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+  <table class="hand">
+    <tr><th>NFA (Nondeterministic FA)</th><th>DFA (Deterministic FA)</th></tr>
+    <tr><td>A state can have <b>multiple outgoing edges</b> labeled with the same symbol, or <b>no edge</b> for a symbol.</td><td>Each state has <b>exactly one outgoing edge</b> for each symbol in the alphabet Σ.</td></tr>
+    <tr><td>Transitions labeled with the empty string <b>ε are allowed</b>.</td><td><b>ε-transitions are not allowed</b>.</td></tr>
+    <tr><td>Easier to construct from a regular expression, but slower to simulate directly.</td><td>Directly executable in linear time (one transition per input character).</td></tr>
+  </table>
+</section>
+
+<!-- ============================ A9 ============================ -->
+<section data-tag="A9" data-title="What is a basic block in code optimization?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 8, p. 90); Unit-8 - Code Generation.pdf (p. 2)">
+  <h2 class="q-title"><span class="qn">A9</span>What is a basic block in code optimization?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 7 &amp; 8 · Code Optimization &amp; Generation</span></div>
+  <div class="def" data-label="Definition">
+    A <span class="hl">basic block</span> is a maximal sequence of consecutive three-address statements in which <span class="hl">flow of control enters only at the beginning</span> (the leader) and <span class="hl">leaves only at the end</span> without halt or possibility of branching except at the end.
+  </div>
+  <p>Basic blocks form the nodes of a <b>flow graph</b> and are the primary unit for local optimizations (such as common sub-expression elimination, dead-code elimination, and DAG construction).</p>
+</section>
+
+<!-- ============================ A10 ============================ -->
+<section data-tag="A10" data-title="What is a shift-reduce conflict?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design Handbook.pdf (Unit 3, pp. 65–66)">
+  <h2 class="q-title"><span class="qn">A10</span>What is a shift-reduce conflict?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+  <div class="def" data-label="Definition">
+    A <span class="hl">shift-reduce (SR) conflict</span> occurs in bottom-up (LR) parsing when a parser state contains both a <b>shiftable item</b> (dot before a terminal) and a <b>reducible item</b> (dot at the end of a production), so the parser cannot decide whether to <span class="hl">shift</span> the next input symbol or <span class="hl">reduce</span> the handle on top of the stack.
+  </div>
+  <p><b>Example:</b> In the dangling-else grammar or unparenthesized expression grammar <code>E → E + E | E * E | id</code>, seeing <code>+</code> after <code>E + E</code> leaves ambiguity between shifting <code>+</code> or reducing <code>E + E</code>.</p>
+</section>
+
+<!-- ============================ A11 ============================ -->
+<section data-tag="A11" data-title="List the major phases of a compiler" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 1, pp. 2–5, Fig. 1.2); Compiler Design Handbook.pdf (pp. 3–6)">
+  <h2 class="q-title"><span class="qn">A11</span>List the major phases of a compiler in their usual order.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 1 · Introduction to Compiler</span></div>
+  <p><span class="ans">Ans.</span> A compiler operates in <span class="hl">six phases</span> divided into Analysis (Front End) and Synthesis (Back End):</p>
+  <ol>
+    <li><b>Lexical Analysis</b> (Scanning)</li>
+    <li><b>Syntax Analysis</b> (Parsing)</li>
+    <li><b>Semantic Analysis</b></li>
+    <li><b>Intermediate Code Generation</b></li>
+    <li><b>Code Optimization</b></li>
+    <li><b>Code Generation</b></li>
+  </ol>
+  <p>All six phases interact with the <b>Symbol Table</b> and the <b>Error Detection &amp; Recovery</b> handler.</p>
+</section>
+
+<!-- ============================ A12 ============================ -->
+<section data-tag="A12" data-title="What is a symbol table and what does it store?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 1, p. 5); Compiler Design Handbook.pdf (pp. 99–105)">
+  <h2 class="q-title"><span class="qn">A12</span>What is a symbol table, and what information may it store?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 1 · Introduction to Compiler</span></div>
+  <div class="def" data-label="Definition">
+    A <span class="hl">symbol table</span> is a data structure maintained by the compiler to store information about the occurrence of various entities (names/identifiers) in the source program, accessed by both analysis and synthesis phases.
+  </div>
+  <ul>
+    <li><b>Information stored:</b> variable names, data types, storage class / memory location (offset), scope information, array dimensions, procedure/function names, and number/types of parameters.</li>
+    <li><b>Example entry:</b> <code>&lt;salary, int, static&gt;</code>.</li>
+  </ul>
+</section>
+
+<!-- ============================ A13 ============================ -->
+<section data-tag="A13" data-title="What is three-address code?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 5, p. 54); Compiler Design Handbook.pdf (p. 86)">
+  <h2 class="q-title"><span class="qn">A13</span>What is three-address code? Write one sample statement.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 5 · Intermediate Code Generation</span></div>
+  <div class="def" data-label="Definition">
+    <span class="hl">Three-address code (TAC)</span> is a sequence of intermediate instructions of the general form <span class="hl">a := b op c</span>, where at most three addresses (two operands and one result) are allowed per instruction, and <code>op</code> is a single operator.
+  </div>
+  <ul>
+    <li><b>Sample statement:</b> For <code>a = b + c + d</code>, the three-address statements are:<br>
+      <code>t1 := b + c</code><br>
+      <code>t2 := t1 + d</code><br>
+      <code>a := t2</code> (where <code>t1, t2</code> are compiler-generated temporaries).</li>
+  </ul>
+</section>
+
+<!-- ============================ A14 ============================ -->
+<section data-tag="A14" data-title="When is a grammar said to be ambiguous?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, p. 28); Compiler Design Handbook.pdf (Unit 3, pp. 42–45)">
+  <h2 class="q-title"><span class="qn">A14</span>When is a grammar said to be ambiguous?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 3 · Syntax Analysis</span></div>
+  <div class="def" data-label="Definition">
+    A context-free grammar <code>G</code> is said to be <span class="hl">ambiguous</span> if there exists at least one string in <code>L(G)</code> that has <span class="hl">more than one parse tree</span> (equivalently, more than one leftmost derivation or more than one rightmost derivation).
+  </div>
+  <p><b>Example:</b> The grammar <code>E → E + E | E * E | id</code> is ambiguous because <code>id + id * id</code> has two distinct parse trees.</p>
+</section>
+
+<!-- ============================ A15 ============================ -->
+<section data-tag="A15" data-title="Difference between leftmost and rightmost derivation" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, p. 27, Table 3.1.2); Compiler Design Handbook.pdf (pp. 42–44)">
+  <h2 class="q-title"><span class="qn">A15</span>What is the difference between a leftmost and a rightmost derivation?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 3 · Syntax Analysis</span></div>
+  <table class="hand">
+    <tr><th>Leftmost Derivation (LMD)</th><th>Rightmost Derivation (RMD)</th></tr>
+    <tr><td>At each step, the <b>leftmost non-terminal</b> in the sentential form is replaced by its production.</td><td>At each step, the <b>rightmost non-terminal</b> in the sentential form is replaced by its production.</td></tr>
+    <tr><td>Used by <b>top-down parsers</b> (e.g., LL(1)).</td><td>Used in reverse by <b>bottom-up parsers</b> (e.g., LR).</td></tr>
+  </table>
+</section>
+
+<!-- ============================ A16 ============================ -->
+<section data-tag="A16" data-title="State two applications of regular expressions" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 2, pp. 12–14); Compiler Design Handbook.pdf (pp. 18–23); Unit-2.pdf (pp. 20–38)">
+  <h2 class="q-title"><span class="qn">A16</span>State two applications of regular expressions.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+  <ol>
+    <li><b>Specification of tokens in compilers:</b> Regular expressions formally define patterns for identifiers (<code>(_|letter)(_|letter|digit)*</code>), constants, keywords, and operators in lexical analyzers and tools like <b>Lex / Flex</b>.</li>
+    <li><b>Pattern matching and text searching:</b> Used in text editors, search utilities, and input validation to match or extract strings conforming to a defined pattern.</li>
+  </ol>
+</section>
+
+<!-- ============================ A17 ============================ -->
+<section data-tag="A17" data-title="What is a token? Example of token and lexeme" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 2, pp. 9–10, Table 2.1); Compiler Design Handbook.pdf (pp. 14–15)">
+  <h2 class="q-title"><span class="qn">A17</span>What is a token? Give one example of a token and its lexeme.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+  <div class="def" data-label="Definition">
+    A <span class="hl">token</span> is a pair consisting of a <b>token name</b> (a category/class of lexical units such as identifier, keyword, or operator) and an optional <b>attribute value</b>. A <span class="hl">lexeme</span> is the actual sequence of characters in the source program that matches the pattern for a token.
+  </div>
+  <p><b>Example:</b> In <code>total = sum + 12.5</code>, the lexeme <code>total</code> (or <code>sum</code>) corresponds to the token <b>id</b> (identifier), and the lexeme <code>12.5</code> corresponds to the token <b>num</b> (number).</p>
+</section>
+
+<!-- ============================ A18 ============================ -->
+<section data-tag="A18" data-title="What is Polish notation? Mention one form" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design Handbook.pdf (p. 84); Compiler Design - All Units Notes.pdf (Unit 3-II &amp; 5, pp. 47, 54)">
+  <h2 class="q-title"><span class="qn">A18</span>What is Polish notation? Mention one form of it.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 5 · Intermediate Code Generation</span></div>
+  <div class="def" data-label="Definition">
+    <span class="hl">Polish notation</span> is a parenthesis-free linear representation of an arithmetic expression (or syntax tree) in which operators are written either before or after their operands so that evaluation order is unambiguous.
+  </div>
+  <ul>
+    <li><b>Form — Postfix (Reverse Polish / Suffix) notation:</b> Operands appear first, followed by the operator. Example: <code>x * y</code> is written as <code>x y *</code>, and <code>a + b * c</code> as <code>a b c * +</code>. (Prefix notation puts the operator before operands, e.g., <code>+ a * b c</code>.)</li>
+  </ul>
+</section>
+
+<!-- ============================ A19 ============================ -->
+<section data-tag="A19" data-title="What is a handle in bottom-up parsing?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, p. 35); Compiler Design Handbook.pdf (pp. 52–53)">
+  <h2 class="q-title"><span class="qn">A19</span>What is a handle in bottom-up parsing?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+  <div class="def" data-label="Definition">
+    A <span class="hl">handle</span> of a right-sentential form is a substring that matches the right-hand side of a production <code>A → β</code>, and whose reduction to the non-terminal <code>A</code> represents <span class="hl">one step along the reverse of a rightmost derivation</span>.
+  </div>
+  <p><b>Example:</b> For <code>E → E + E | E * E | id</code> and sentential form <code>id1 + id2 * id3</code>, reducing <code>id1</code> to <code>E</code> gives <code>E + id2 * id3</code>; here <code>id1</code> is a handle.</p>
+</section>
+
+<!-- ============================ A20 ============================ -->
+<section data-tag="A20" data-title="What is type checking and why is it performed?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design Handbook.pdf (pp. 98–99); Compiler Design - All Units Notes.pdf (Unit 1 &amp; 4, pp. 3, 51)">
+  <h2 class="q-title"><span class="qn">A20</span>What is type checking, and why is it performed?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 1 &amp; 4 · Semantic Analysis</span></div>
+  <div class="def" data-label="Definition">
+    <span class="hl">Type checking</span> is a semantic analysis task that verifies whether the operands of every operator and expression have <span class="hl">compatible data types</span> according to the language rules.
+  </div>
+  <ul>
+    <li><b>Why performed:</b> To catch semantic errors at compile time (e.g., <code>int a = 5 - "abc";</code> where <code>-</code> does not support a String operand) and to insert implicit type conversions (such as <code>inttofloat</code>) when needed.</li>
+  </ul>
+</section>
+
+<!-- ============================ A21 ============================ -->
+<section data-tag="A21" data-title="Purpose of error detection and recovery" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 4, pp. 51–52); Compiler Design Handbook.pdf (pp. 96–98)">
+  <h2 class="q-title"><span class="qn">A21</span>What is the purpose of error detection and recovery in language processing?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 4 · Error Recovery</span></div>
+  <p><span class="ans">Ans.</span> The error handler's purpose is to <span class="hl">detect and report</span> errors (lexical, syntax, semantic) clearly and accurately, and to <span class="hl">recover</span> from each error so the compiler can continue scanning and find as many errors as possible in a single compilation pass without crashing or getting stuck in an infinite loop.</p>
+</section>
+
+<!-- ============================ A22 ============================ -->
+<section data-tag="A22" data-title="Define a compiler and distinguish it from an interpreter" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design Handbook.pdf (Unit 1, pp. 2, 10–11, Table 1.1); Compiler Design - All Units Notes.pdf (Unit 1, pp. 1, 7)">
+  <h2 class="q-title"><span class="qn">A22</span>Define a compiler and distinguish it briefly from an interpreter.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 1 · Introduction to Compiler</span></div>
+  <div class="def" data-label="Definition">
+    A <span class="hl">compiler</span> is a program that reads a complete program written in a high-level source language and translates it into an equivalent target (machine) language program.
+  </div>
+  <table class="hand">
+    <tr><th>Compiler</th><th>Interpreter</th></tr>
+    <tr><td>Translates the <b>entire program</b> at once into machine/intermediate code before execution.</td><td>Translates and executes the program <b>statement by statement</b> (one instruction at a time).</td></tr>
+    <tr><td>Faster execution, generates intermediate/object code, uses more memory.</td><td>Slower execution, no intermediate code saved, uses less memory (e.g., BASIC, Python).</td></tr>
+  </table>
+</section>
+
+<!-- ============================ A23 ============================ -->
+<section data-tag="A23" data-title="Why is input buffering used in lexical analysis?" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 2, p. 11); Compiler Design Handbook.pdf (pp. 16–17)">
+  <h2 class="q-title"><span class="qn">A23</span>Why is input buffering used in lexical analysis?</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+  <p><span class="ans">Ans.</span> Reading the source file one character at a time via OS system calls is very slow, and the lexical analyzer often needs <span class="hl">lookahead</span> beyond the current lexeme (e.g., distinguishing <code>&lt;</code> from <code>&lt;=</code> or <code>&lt;&gt;</code>).</p>
+  <p><b>Input buffering</b> (using a two-half buffer pair with <code>EOF</code> sentinels) reads large blocks of characters into memory at once, reducing system-call overhead and supporting fast lookahead with two pointers (<code>lexemeBegin</code> and <code>forward</code>).</p>
+</section>
+
+<!-- ============================ A24 ============================ -->
+<section data-tag="A24" data-title="Cousins of a compiler and two language-processing tools" data-group="Set A · 2 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 1, p. 5); Compiler Design Handbook.pdf (pp. 7–8)">
+  <h2 class="q-title"><span class="qn">A24</span>What is meant by a cousin of a compiler? Name any two language-processing tools.</h2>
+  <div class="q-meta"><span class="marks">2 marks</span><span>Unit 1 · Introduction to Compiler</span></div>
+  <div class="def" data-label="Definition">
+    <span class="hl">Cousins of a compiler</span> are the related language-processing programs that work alongside a compiler before or after compilation to prepare a source program for execution.
+  </div>
+  <ul>
+    <li><b>Examples (any two):</b> <b>Preprocessor</b> (expands macros, includes header files), <b>Assembler</b> (translates assembly code into relocatable machine code), and <b>Linker / Loader</b> (combines object modules and loads executable code into memory).</li>
+  </ul>
+</section>
+
+<!-- =====================================================================
+     SET B — 5 MARKS QUESTIONS (B1–B24)
+     ===================================================================== -->
+
+<!-- ============================ B1 ============================ -->
+<section data-tag="B1" data-title="Run-time storage organization and allocation strategies" data-group="Set B · 5 Marks (1–24)" data-src="Unit-6 - Run Time Memory Management.pdf (pp. 5–11); Compiler Design - All Units Notes.pdf (Unit 6, pp. 68–71); Compiler Design Handbook.pdf (pp. 105–106)">
+  <h2 class="q-title"><span class="qn">B1</span>Explain run-time storage organization and describe common storage allocation strategies.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 6 · Run-Time Memory Management</span></div>
+
+  <div class="def" data-label="Definition">
+    When a compiled program runs, the compiler asks the operating system for a block of memory called <span class="hl">run-time storage</span>. This memory holds the target machine code as well as all program data objects.
+  </div>
+
+  <h3><span class="num">1</span>Subdivision of Run-Time Memory</h3>
+  <p>Run-time memory is divided into four logical areas so that fixed-size items and growing items stay separate:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 600 135">
+      <rect class="sk" x="20" y="25" width="130" height="62" rx="6"/><text x="85" y="52" text-anchor="middle" class="t-b">Code Area</text><text x="85" y="72" text-anchor="middle" class="t-xs">fixed target code</text>
+      <rect class="sk" x="150" y="25" width="140" height="62" rx="6"/><text x="220" y="52" text-anchor="middle" class="t-b">Static Data</text><text x="220" y="72" text-anchor="middle" class="t-xs">globals / constants</text>
+      <rect class="sk-shade" x="290" y="25" width="140" height="62" rx="6"/><text x="360" y="52" text-anchor="middle" class="t-b">Stack</text><text x="360" y="72" text-anchor="middle" class="t-xs">grows → (calls)</text>
+      <rect class="sk-shade" x="430" y="25" width="150" height="62" rx="6"/><text x="505" y="52" text-anchor="middle" class="t-b">Heap</text><text x="505" y="72" text-anchor="middle" class="t-xs">← grows (dynamic)</text>
+      <path class="sk-thin" d="M395 104 H425" marker-end="url(#arr)"/><path class="sk-thin" d="M465 104 H435" marker-end="url(#arr)"/>
+      <text x="430" y="122" text-anchor="middle" class="t-xs">Stack and Heap grow toward each other</text>
+    </svg>
+    <figcaption data-n="B1.1">Subdivision of run-time memory (Unit 6, pp. 6–7)</figcaption>
+  </figure>
+  <ul>
+    <li><b>Code Area:</b> Stores the generated target instructions. Its size is fixed at compile time.</li>
+    <li><b>Static Data Area:</b> Stores data objects whose size is known at compile time (global variables, static constants).</li>
+    <li><b>Stack:</b> Manages active procedure calls. Each call pushes an <span class="hl">activation record</span> (temporaries, local variables, machine status, access/control links, parameters, return value).</li>
+    <li><b>Heap:</b> Stores dynamically allocated data whose lifetime does not follow a strict LIFO call-return order.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Three Storage Allocation Strategies</h3>
+  <table class="hand">
+    <tr><th>Strategy</th><th>How it works</th><th>Key pros &amp; cons</th></tr>
+    <tr><td><b>1. Static Allocation</b></td><td>All data objects are bound to fixed memory addresses at <b>compile time</b>. No run-time support is needed; local variables keep their values across calls.</td><td>Fastest access, no overhead, but <b>cannot support recursion</b> or dynamic-size arrays.</td></tr>
+    <tr><td><b>2. Stack Allocation</b></td><td>Manages storage as a LIFO stack. Each procedure call pushes an activation record using a calling sequence and pops it on return.</td><td>Supports <b>recursion</b> and local variables, but locals are lost when the procedure returns and a callee cannot outlive its caller.</td></tr>
+    <tr><td><b>3. Heap Allocation</b></td><td>Parcels out and de-allocates contiguous chunks of free memory at <b>run time</b> in any order.</td><td>Handles dynamic objects of arbitrary lifetime, but requires free-space management and can suffer from <b>dangling references</b>.</td></tr>
+  </table>
+
+  <div class="tip">Always draw the 4-box memory strip (Code | Static | Stack → | ← Heap) first — it immediately earns diagram marks and reminds you of the 3 strategies.</div>
+  <div class="remember">Memory trick: <b>C-S-S-H</b> = Code, Static, Stack, Heap. Strategies: <b>Static</b> (compile-time), <b>Stack</b> (call-time), <b>Heap</b> (any-time).</div>
+  <div class="conclusion">Run-time storage organizes program code and data into Code, Static, Stack, and Heap areas, managed by static, stack, and heap allocation strategies depending on object lifetime.</div>
+</section>
+
+<!-- ============================ B2 ============================ -->
+<section data-tag="B2" data-title="Ambiguity in CFGs with two parse trees" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, p. 28); Compiler Design Handbook.pdf (pp. 41–45)">
+  <h2 class="q-title"><span class="qn">B2</span>Explain ambiguity in context-free grammars and demonstrate how two parse trees can represent the same string.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Syntax Analysis</span></div>
+
+  <div class="def" data-label="Definition">
+    A context-free grammar <code>G</code> is said to be <span class="hl">ambiguous</span> if there is at least one string <code>w ∈ L(G)</code> that has <span class="hl">more than one parse tree</span> (equivalently, more than one leftmost derivation or more than one rightmost derivation).
+  </div>
+
+  <h3><span class="num">1</span>Why Ambiguity Matters in Compilers</h3>
+  <ul>
+    <li>A parse tree decides the <b>meaning and evaluation order</b> of an expression.</li>
+    <li>If a grammar gives two different parse trees for the same expression (e.g., <code>id + id * id</code>), the compiler cannot tell whether to add first or multiply first.</li>
+    <li>Top-down (LL) and bottom-up (LR) parsers require unambiguous grammars (or explicit precedence rules) so every valid program has a single structure.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Worked Example (Two Derivations &amp; Two Parse Trees)</h3>
+  <p>Consider the grammar: <code>E → E + E | E * E | id</code> and the input string: <mark>id + id * id</mark></p>
+  <div class="grid2">
+    <div class="calc">
+      <div><b>Leftmost Derivation 1:</b></div>
+      <div>E ⇒ E + E</div>
+      <div>⇒ id + E</div>
+      <div>⇒ id + E * E</div>
+      <div>⇒ id + id * E</div>
+      <div>⇒ id + id * id</div>
+    </div>
+    <div class="calc">
+      <div><b>Leftmost Derivation 2:</b></div>
+      <div>E ⇒ E * E</div>
+      <div>⇒ E + E * E</div>
+      <div>⇒ id + E * E</div>
+      <div>⇒ id + id * E</div>
+      <div>⇒ id + id * id</div>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 205">
+      <text x="145" y="18" text-anchor="middle" class="t-b">Parse Tree 1 ( + at root )</text>
+      <text x="145" y="42" text-anchor="middle">E</text>
+      <path class="sk-thin" d="M135 48 L80 78"/><path class="sk-thin" d="M145 48 L145 78"/><path class="sk-thin" d="M155 48 L210 78"/>
+      <text x="80" y="94" text-anchor="middle">E</text><text x="145" y="94" text-anchor="middle">+</text><text x="210" y="94" text-anchor="middle">E</text>
+      <path class="sk-thin" d="M80 100 L80 130"/><text x="80" y="146" text-anchor="middle">id</text>
+      <path class="sk-thin" d="M200 100 L165 130"/><path class="sk-thin" d="M210 100 L210 130"/><path class="sk-thin" d="M220 100 L255 130"/>
+      <text x="165" y="146" text-anchor="middle">E</text><text x="210" y="146" text-anchor="middle">*</text><text x="255" y="146" text-anchor="middle">E</text>
+      <path class="sk-thin" d="M165 152 L165 176"/><text x="165" y="190" text-anchor="middle">id</text>
+      <path class="sk-thin" d="M255 152 L255 176"/><text x="255" y="190" text-anchor="middle">id</text>
+
+      <path class="sk-dash" d="M300 10 V195"/>
+
+      <text x="455" y="18" text-anchor="middle" class="t-b">Parse Tree 2 ( * at root )</text>
+      <text x="455" y="42" text-anchor="middle">E</text>
+      <path class="sk-thin" d="M445 48 L390 78"/><path class="sk-thin" d="M455 48 L455 78"/><path class="sk-thin" d="M465 48 L520 78"/>
+      <text x="390" y="94" text-anchor="middle">E</text><text x="455" y="94" text-anchor="middle">*</text><text x="520" y="94" text-anchor="middle">E</text>
+      <path class="sk-thin" d="M520 100 L520 130"/><text x="520" y="146" text-anchor="middle">id</text>
+      <path class="sk-thin" d="M380 100 L345 130"/><path class="sk-thin" d="M390 100 L390 130"/><path class="sk-thin" d="M400 100 L435 130"/>
+      <text x="345" y="146" text-anchor="middle">E</text><text x="390" y="146" text-anchor="middle">+</text><text x="435" y="146" text-anchor="middle">E</text>
+      <path class="sk-thin" d="M345 152 L345 176"/><text x="345" y="190" text-anchor="middle">id</text>
+      <path class="sk-thin" d="M435 152 L435 176"/><text x="435" y="190" text-anchor="middle">id</text>
+    </svg>
+    <figcaption data-n="B2.1">Two different parse trees for id + id * id proving the grammar is ambiguous</figcaption>
+  </figure>
+
+  <h3><span class="num">3</span>How to Remove Ambiguity</h3>
+  <p>Rewrite the grammar into levels so higher-precedence operators sit deeper in the tree: <code>E → E + T | T</code>, <code>T → T * F | F</code>, <code>F → id</code>.</p>
+  <div class="remember">1 string + 2 LMDs + 2 parse trees = Ambiguous grammar!</div>
+  <div class="conclusion"><span class="answer-box">Hence proved:</span> Since <code>id + id * id</code> has two distinct parse trees, the grammar is ambiguous.</div>
+</section>
+
+<!-- ============================ B3 ============================ -->
+<section data-tag="B3" data-title="Shift-reduce parsing and handle pruning" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 35–36, Tables 3.1.9–3.1.10); Compiler Design Handbook.pdf (pp. 52–54)">
+  <h2 class="q-title"><span class="qn">B3</span>Describe shift-reduce parsing and handle pruning with a suitable example.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+
+  <div class="def" data-label="Definition">
+    <span class="hl">Shift-reduce parsing</span> is a bottom-up parsing method that uses a <b>stack</b> to hold grammar symbols and an <b>input buffer</b> to hold the remaining input string, working from the leaves up to the start symbol <code>S</code>.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 105">
+      <rect class="sk" x="20" y="25" width="150" height="48" rx="8"/><text x="95" y="54" text-anchor="middle" class="t-b">Stack ($ …)</text>
+      <path class="sk" d="M170 49 H230" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="234" y="20" width="145" height="58" rx="8"/><text x="306" y="45" text-anchor="middle" class="t-b">Shift-Reduce</text><text x="306" y="65" text-anchor="middle" class="t-b">Parser</text>
+      <path class="sk" d="M440 49 H383" marker-end="url(#arr)"/>
+      <rect class="sk" x="444" y="25" width="136" height="48" rx="8"/><text x="512" y="54" text-anchor="middle" class="t-b">Input (… $)</text>
+      <text x="306" y="96" text-anchor="middle" class="t-xs">4 Actions: Shift · Reduce · Accept · Error</text>
+    </svg>
+    <figcaption data-n="B3.1">Stack and input model of a shift-reduce parser</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>Four Actions of a Shift-Reduce Parser</h3>
+  <ol>
+    <li><b>Shift:</b> Push the next input symbol onto the top of the stack.</li>
+    <li><b>Reduce:</b> When a <span class="hl">handle</span> (RHS of <code>A → β</code>) appears on top of the stack, pop <code>β</code> and push <code>A</code>.</li>
+    <li><b>Accept:</b> Announce success when the stack contains only <code>$S</code> and the input buffer has <code>$</code>.</li>
+    <li><b>Error:</b> Detect a syntax error and call an error-recovery routine.</li>
+  </ol>
+
+  <h3><span class="num">2</span>Handle &amp; Handle Pruning</h3>
+  <p>A <span class="hl">handle</span> is a substring that matches the RHS of a production <code>A → β</code> and whose reduction to <code>A</code> represents one step in the reverse of a rightmost derivation. <span class="hl">Handle pruning</span> is repeatedly replacing the handle with <code>A</code> until only the start symbol remains.</p>
+
+  <h3><span class="num">3</span>Worked Example (from notes)</h3>
+  <p>Grammar: <code>E → E + E | E * E | id</code> &nbsp;|&nbsp; Input: <mark>id1 + id2 * id3</mark></p>
+  <table class="hand">
+    <tr><th>Stack</th><th>Input</th><th>Action</th></tr>
+    <tr><td>$</td><td>id1 + id2 * id3 $</td><td>Shift id1</td></tr>
+    <tr><td>$ id1</td><td>+ id2 * id3 $</td><td>Reduce by E → id (handle: id1)</td></tr>
+    <tr><td>$ E</td><td>+ id2 * id3 $</td><td>Shift +</td></tr>
+    <tr><td>$ E +</td><td>id2 * id3 $</td><td>Shift id2</td></tr>
+    <tr><td>$ E + id2</td><td>* id3 $</td><td>Reduce by E → id (handle: id2)</td></tr>
+    <tr><td>$ E + E</td><td>* id3 $</td><td>Shift *</td></tr>
+    <tr><td>$ E + E *</td><td>id3 $</td><td>Shift id3</td></tr>
+    <tr><td>$ E + E * id3</td><td>$</td><td>Reduce by E → id (handle: id3)</td></tr>
+    <tr><td>$ E + E * E</td><td>$</td><td>Reduce by E → E * E (handle: E * E)</td></tr>
+    <tr><td>$ E + E</td><td>$</td><td>Reduce by E → E + E (handle: E + E)</td></tr>
+    <tr><td>$ E</td><td>$</td><td><span class="answer-box">Accept</span></td></tr>
+  </table>
+  <div class="tip">In the exam table, always put <code>$</code> at the bottom of the stack and the end of the input, and state which handle is being reduced!</div>
+  <div class="conclusion">Shift-reduce parsing builds a parse tree bottom-up by shifting tokens and pruning handles until the start symbol is reached.</div>
+</section>
+
+<!-- ============================ B4 ============================ -->
+<section data-tag="B4" data-title="Input-buffering techniques and need for lookahead" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 2, p. 11); Compiler Design Handbook.pdf (pp. 16–17)">
+  <h2 class="q-title"><span class="qn">B4</span>Describe input-buffering techniques used by a lexical analyzer and explain the need for lookahead.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <div class="def" data-label="Why Buffering &amp; Lookahead?">
+    Reading a source file one character at a time from disk is very slow. Also, the lexical analyzer often needs <span class="hl">lookahead</span> beyond the current lexeme before it can recognize a token — for example, seeing whether <code>&lt;</code> is followed by <code>=</code> (<code>&lt;=</code>), <code>&gt;</code> (<code>&lt;&gt;</code>), or something else (<code>&lt;</code>), or whether a single <code>=</code> is assignment or <code>==</code>.
+  </div>
+
+  <h3><span class="num">1</span>Buffer Pairs (Two-Buffer Scheme)</h3>
+  <ul>
+    <li>A single buffer of size <code>2N</code> is divided into two halves of <b>N characters</b> each (typically the size of one disk block, e.g., 4096 bytes).</li>
+    <li>One system read command loads <code>N</code> characters into a half at a time.</li>
+    <li>Two pointers scan the buffer:
+      <ul>
+        <li><b><code>lexemeBegin</code>:</b> points to the start of the current lexeme.</li>
+        <li><b><code>forward</code>:</b> scans ahead until a valid token pattern is matched, then retracts if needed.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3><span class="num">2</span>Sentinels (Reducing Tests in Half)</h3>
+  <ul>
+    <li>Normally, every time <code>forward</code> moves, the scanner must do <b>two tests</b>: (1) check for end-of-buffer, and (2) check which character was read.</li>
+    <li>By placing a special <span class="hl">sentinel character (<code>eof</code>)</span> at the end of each buffer half, both checks become a single test! Only when <code>eof</code> is encountered does the scanner check whether it is the end of Half 1 (reload Half 2), end of Half 2 (reload Half 1), or the real end of the file.</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 95">
+      <rect class="sk" x="20" y="20" width="240" height="38" rx="4"/>
+      <rect class="sk-shade" x="260" y="20" width="40" height="38" rx="4"/><text x="280" y="44" text-anchor="middle" class="t-xs">eof</text>
+      <rect class="sk" x="300" y="20" width="240" height="38" rx="4"/>
+      <rect class="sk-shade" x="540" y="20" width="40" height="38" rx="4"/><text x="560" y="44" text-anchor="middle" class="t-xs">eof</text>
+      <text x="140" y="44" text-anchor="middle" class="t-s">Buffer Half 1 (N chars)</text>
+      <text x="420" y="44" text-anchor="middle" class="t-s">Buffer Half 2 (N chars)</text>
+      <path class="sk-thin" d="M90 78 V62" marker-end="url(#arr)"/><text x="90" y="90" text-anchor="middle" class="t-xs">lexemeBegin</text>
+      <path class="sk-thin" d="M190 78 V62" marker-end="url(#arr)"/><text x="190" y="90" text-anchor="middle" class="t-xs">forward</text>
+    </svg>
+    <figcaption data-n="B4.1">Two-half buffer pair with eof sentinels and two pointers</figcaption>
+  </figure>
+
+  <div class="remember"><b>2 halves + 2 pointers + 2 eof sentinels</b> = fast scanning with 1 check per character.</div>
+  <div class="conclusion">Buffer pairs with sentinels cut down disk system calls and halve per-character boundary checks while supporting multi-character lookahead.</div>
+</section>
+
+<!-- ============================ B5 ============================ -->
+<section data-tag="B5" data-title="Types of three-address statements and implementation" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 5, pp. 54–55); Unit-5 - Intermediate Code Generation.pdf (pp. 7–14)">
+  <h2 class="q-title"><span class="qn">B5</span>Describe the types of three-address statements and explain one method of implementing them.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 5 · Intermediate Code Generation</span></div>
+
+  <div class="def" data-label="Definition">
+    <span class="hl">Three-address code (TAC)</span> is a linearized form of a syntax tree where each instruction has the general form <code>a := b op c</code> — at most three operands (two sources and one destination) and one operator.
+  </div>
+
+  <h3><span class="num">1</span>Types of Three-Address Statements</h3>
+  <ol>
+    <li><b>Binary assignment:</b> <code>x := y op z</code> (arithmetic or logical operator, e.g., <code>t1 := b + c</code>).</li>
+    <li><b>Unary assignment:</b> <code>x := op y</code> (e.g., unary minus <code>t1 := -a</code>, logical negation).</li>
+    <li><b>Copy statement:</b> <code>x := y</code> (assigns value of <code>y</code> to <code>x</code>).</li>
+    <li><b>Unconditional jump:</b> <code>goto L</code> (jumps to statement with label <code>L</code>).</li>
+    <li><b>Conditional jump:</b> <code>if x relop y goto L</code> (e.g., <code>if i &lt;= 20 goto (1)</code>).</li>
+    <li><b>Procedure call &amp; return:</b> <code>param x</code>, <code>call p, n</code>, and <code>return y</code>.</li>
+    <li><b>Indexed assignments:</b> <code>x := y[i]</code> and <code>x[i] := y</code>.</li>
+    <li><b>Address &amp; pointer assignments:</b> <code>x := &amp;y</code>, <code>x := *y</code>, and <code>*x := y</code>.</li>
+  </ol>
+
+  <h3><span class="num">2</span>Implementation Method: Quadruples</h3>
+  <p>A <span class="hl">quadruple</span> is a record with <b>four fields</b>: <code>(op, arg1, arg2, result)</code>. Unary operators leave <code>arg2</code> blank, and jump instructions put the target label in <code>result</code>.</p>
+  <p><b>Worked Example:</b> For <code>x := -a * b + -a * b</code>, the TAC statements and Quadruple table are:</p>
+  <table class="hand">
+    <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+    <tr><td>(0)</td><td>uminus</td><td>a</td><td>—</td><td>t1</td></tr>
+    <tr><td>(1)</td><td>*</td><td>t1</td><td>b</td><td>t2</td></tr>
+    <tr><td>(2)</td><td>uminus</td><td>a</td><td>—</td><td>t3</td></tr>
+    <tr><td>(3)</td><td>*</td><td>t3</td><td>b</td><td>t4</td></tr>
+    <tr><td>(4)</td><td>+</td><td>t2</td><td>t4</td><td>t5</td></tr>
+    <tr><td>(5)</td><td>:=</td><td>t5</td><td>—</td><td>x</td></tr>
+  </table>
+  <div class="tip">Quadruples are the easiest TAC implementation to optimize because you can reorder rows without breaking temporary names.</div>
+  <div class="conclusion">Three-address statements cover assignments, jumps, calls, arrays, and pointers, and are cleanly implemented using 4-field quadruples.</div>
+</section>
+
+<!-- ============================ B6 ============================ -->
+<section data-tag="B6" data-title="LMD, RMD, and parse-tree construction for a CFG" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 26–27, 33); Compiler Design Handbook.pdf (pp. 42–44)">
+  <h2 class="q-title"><span class="qn">B6</span>For a suitable CFG, illustrate leftmost derivation, rightmost derivation, and parse-tree construction.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Syntax Analysis</span></div>
+
+  <p>Take the unambiguous expression grammar from the notes:</p>
+  <div class="calc">
+    <div>E → E + T | T</div>
+    <div>T → T * F | F</div>
+    <div>F → id</div>
+  </div>
+  <p>Input string: <mark>id + id * id</mark></p>
+
+  <h3><span class="num">1</span>Leftmost &amp; Rightmost Derivations</h3>
+  <div class="grid2">
+    <div class="calc">
+      <div><b>Leftmost Derivation (LMD):</b></div>
+      <div>(replace leftmost non-terminal)</div>
+      <div>E ⇒ E + T</div>
+      <div>⇒ T + T</div>
+      <div>⇒ F + T</div>
+      <div>⇒ id + T</div>
+      <div>⇒ id + T * F</div>
+      <div>⇒ id + F * F</div>
+      <div>⇒ id + id * F</div>
+      <div>⇒ id + id * id</div>
+    </div>
+    <div class="calc">
+      <div><b>Rightmost Derivation (RMD):</b></div>
+      <div>(replace rightmost non-terminal)</div>
+      <div>E ⇒ E + T</div>
+      <div>⇒ E + T * F</div>
+      <div>⇒ E + T * id</div>
+      <div>⇒ E + F * id</div>
+      <div>⇒ E + id * id</div>
+      <div>⇒ T + id * id</div>
+      <div>⇒ F + id * id</div>
+      <div>⇒ id + id * id</div>
+    </div>
+  </div>
+
+  <h3><span class="num">2</span>Parse-Tree Construction</h3>
+  <ol>
+    <li>Start with the root labeled by start symbol <code>E</code>.</li>
+    <li>For each derivation step <code>A → X<sub>1</sub>…X<sub>k</sub></code>, attach children <code>X<sub>1</sub>,…,X<sub>k</sub></code> under node <code>A</code>.</li>
+    <li>Reading all leaf nodes from left to right gives the derived string <code>id + id * id</code>.</li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 600 220">
+      <text x="300" y="22" text-anchor="middle" class="t-b">E</text>
+      <path class="sk-thin" d="M290 28 L180 58"/><path class="sk-thin" d="M300 28 L300 58"/><path class="sk-thin" d="M310 28 L420 58"/>
+      <text x="180" y="74" text-anchor="middle">E</text><text x="300" y="74" text-anchor="middle">+</text><text x="420" y="74" text-anchor="middle">T</text>
+      <path class="sk-thin" d="M180 80 L180 110"/><text x="180" y="126" text-anchor="middle">T</text>
+      <path class="sk-thin" d="M180 132 L180 162"/><text x="180" y="178" text-anchor="middle">F</text>
+      <path class="sk-thin" d="M180 184 L180 202"/><text x="180" y="215" text-anchor="middle" class="t-b">id</text>
+
+      <path class="sk-thin" d="M410 80 L350 110"/><path class="sk-thin" d="M420 80 L420 110"/><path class="sk-thin" d="M430 80 L490 110"/>
+      <text x="350" y="126" text-anchor="middle">T</text><text x="420" y="126" text-anchor="middle">*</text><text x="490" y="126" text-anchor="middle">F</text>
+      <path class="sk-thin" d="M350 132 L350 162"/><text x="350" y="178" text-anchor="middle">F</text>
+      <path class="sk-thin" d="M350 184 L350 202"/><text x="350" y="215" text-anchor="middle" class="t-b">id</text>
+      <path class="sk-thin" d="M490 132 L490 162"/><text x="490" y="178" text-anchor="middle" class="t-b">id</text>
+    </svg>
+    <figcaption data-n="B6.1">Unique parse tree for id + id * id</figcaption>
+  </figure>
+  <div class="remember">Never skip a step in LMD/RMD — always write every <code>⇒</code> line clearly.</div>
+  <div class="conclusion">Both LMD and RMD produce the exact same parse tree because the grammar is unambiguous.</div>
+</section>
+
+<!-- ============================ B7 ============================ -->
+<section data-tag="B7" data-title="Register allocation and register assignment" data-group="Set B · 5 Marks (1–24)" data-src="Unit-8 - Code Generation.pdf (pp. 9, 36–39); Compiler Design - All Units Notes.pdf (Unit 8, pp. 94–95)">
+  <h2 class="q-title"><span class="qn">B7</span>Explain register allocation and register assignment and distinguish their objectives.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 8 · Code Generation</span></div>
+
+  <div class="def" data-label="Why Registers Matter">
+    Machine instructions operate much faster when operands are in CPU registers rather than main memory. Because registers are limited, the code generator splits register management into two sub-problems: <span class="hl">register allocation</span> and <span class="hl">register assignment</span>.
+  </div>
+
+  <h3><span class="num">1</span>Register Allocation</h3>
+  <p><b>Objective:</b> Select the <b>set of variables</b> that will reside in registers at each point in the program.</p>
+  <ul>
+    <li><b>Global register allocation (Usage count):</b> Keeps frequently used variables in registers across loops using the benefit formula:<br>
+      <code>Usage count = ∑ (use(x, B) + 2 · live(x, B))</code> over all basic blocks <code>B</code> in loop <code>L</code>.</li>
+    <li><b>Graph coloring:</b> First pass assigns each variable a symbolic register. Second pass builds an <span class="hl">interference graph</span> (nodes = symbolic registers, edges = variables live at the same time) and colors it with <i>k</i> colors (<i>k</i> = number of machine registers).</li>
+  </ul>
+
+  <h3><span class="num">2</span>Register Assignment</h3>
+  <p><b>Objective:</b> Pick the <b>specific physical register</b> (e.g., <code>R0, R1, R2</code>) in which each allocated variable will reside.</p>
+  <ul>
+    <li><b>Outer vs. inner loops:</b> If outer loop <code>L1</code> contains inner loop <code>L2</code> and variable <code>a</code> is allocated in <code>L2</code>, <code>a</code> is loaded on entry to <code>L2</code> and stored on exit, avoiding memory traffic inside <code>L2</code>.</li>
+    <li>Mathematically, finding an optimal register assignment is <b>NP-complete</b>.</li>
+  </ul>
+
+  <table class="hand">
+    <tr><th>Register Allocation</th><th>Register Assignment</th></tr>
+    <tr><td>Decides <b>which variables</b> stay in registers.</td><td>Decides <b>which exact register</b> (<code>R0, R1…</code>) holds each variable.</td></tr>
+    <tr><td>Uses usage counts and interference graphs.</td><td>Maps symbolic registers to physical CPU registers.</td></tr>
+  </table>
+  <div class="remember">Allocation = <i>Who</i> gets a seat; Assignment = <i>Which</i> seat number!</div>
+</section>
+
+<!-- ============================ B8 ============================ -->
+<section data-tag="B8" data-title="NFA to equivalent DFA conversion (including ε-transitions)" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 2, p. 17); Unit-2 - Lexical Analyzer.pdf (pp. 48–63)">
+  <h2 class="q-title"><span class="qn">B8</span>Explain how an NFA can be converted into an equivalent DFA, including the treatment of ε-transitions.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <div class="def" data-label="Subset Construction">
+    An NFA <code>N</code> (which may have ε-transitions and multiple paths) is converted into an equivalent deterministic DFA <code>D</code> using the <span class="hl">subset construction algorithm</span>, where each DFA state represents a set of NFA states.
+  </div>
+
+  <h3><span class="num">1</span>Two Helper Operations (Handling ε-transitions)</h3>
+  <ul>
+    <li><b><code>ε-closure(s)</code>:</b> Set of NFA states reachable from state <code>s</code> using only <code>ε</code>-transitions (always includes <code>s</code> itself). For a set <code>T</code>, <code>ε-closure(T) = ⋃<sub>s∈T</sub> ε-closure(s)</code>.</li>
+    <li><b><code>move(T, a)</code>:</b> Set of NFA states reachable from some state in <code>T</code> on a single transition labeled <code>a</code>.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Algorithm Steps</h3>
+  <ol>
+    <li>Initially, <code>A = ε-closure(s<sub>0</sub>)</code> is the only (unmarked) state in <code>Dstates</code>.</li>
+    <li>While there is an unmarked state <code>T</code> in <code>Dstates</code>:
+      <ul>
+        <li>Mark <code>T</code>.</li>
+        <li>For each input symbol <code>a ∈ Σ</code>: compute <code>U = ε-closure(move(T, a))</code>.</li>
+        <li>If <code>U</code> is not in <code>Dstates</code>, add <code>U</code> as unmarked.</li>
+        <li>Set <code>Dtran[T, a] = U</code>.</li>
+      </ul>
+    </li>
+    <li>Any DFA state containing at least one NFA accepting state is marked as an accepting state.</li>
+  </ol>
+
+  <h3><span class="num">3</span>Worked Example from Notes: <code>(a + b)*abb</code></h3>
+  <div class="calc">
+    <div>ε-closure(0) = {0, 1, 2, 4, 7} → State A (start)</div>
+    <div>ε-closure(move(A, a)) = ε-closure({3, 8}) = {1, 2, 3, 4, 6, 7, 8} → State B</div>
+    <div>ε-closure(move(A, b)) = ε-closure({5}) = {1, 2, 4, 5, 6, 7} → State C</div>
+    <div>ε-closure(move(B, b)) = ε-closure({5, 9}) = {1, 2, 4, 5, 6, 7, 9} → State D</div>
+    <div>ε-closure(move(D, b)) = ε-closure({5, 10}) = {1, 2, 4, 5, 6, 7, 10} → State E (accepting)</div>
+  </div>
+  <div class="tip">Always apply <code>ε-closure</code> <b>after</b> every <code>move(T, a)</code> so you never miss states reachable by ε!</div>
+  <div class="conclusion">Subset construction eliminates nondeterminism and ε-transitions by grouping reachable NFA states into single DFA states.</div>
+</section>
+
+<!-- ============================ B9 ============================ -->
+<section data-tag="B9" data-title="Compilation process and responsibility of each phase" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 1, pp. 2–5, Fig. 1.2); Compiler Design Handbook.pdf (pp. 3–6)">
+  <h2 class="q-title"><span class="qn">B9</span>Explain the compilation process and briefly describe the responsibility of each compiler phase.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Introduction to Compiler</span></div>
+
+  <div class="def" data-label="Two-Part Model">
+    Compilation transforms a source program into an equivalent target program in two parts: the <span class="hl">Analysis phase (Front End)</span> breaks the source into pieces and checks structure/meaning, and the <span class="hl">Synthesis phase (Back End)</span> constructs the target program.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 300">
+      <text x="300" y="18" text-anchor="middle" class="t-b">Source program</text>
+      <path class="sk" d="M300 24 V38" marker-end="url(#arr)"/>
+      <rect class="sk" x="200" y="40" width="200" height="30" rx="6"/><text x="300" y="60" text-anchor="middle" class="t-s">1. Lexical Analysis</text>
+      <path class="sk" d="M300 70 V82" marker-end="url(#arr)"/>
+      <rect class="sk" x="200" y="84" width="200" height="30" rx="6"/><text x="300" y="104" text-anchor="middle" class="t-s">2. Syntax Analysis</text>
+      <path class="sk" d="M300 114 V126" marker-end="url(#arr)"/>
+      <rect class="sk" x="200" y="128" width="200" height="30" rx="6"/><text x="300" y="148" text-anchor="middle" class="t-s">3. Semantic Analysis</text>
+      <path class="sk" d="M300 158 V170" marker-end="url(#arr)"/>
+      <rect class="sk" x="200" y="172" width="200" height="30" rx="6"/><text x="300" y="192" text-anchor="middle" class="t-s">4. Intermediate Code</text>
+      <path class="sk" d="M300 202 V214" marker-end="url(#arr)"/>
+      <rect class="sk" x="200" y="216" width="200" height="30" rx="6"/><text x="300" y="236" text-anchor="middle" class="t-s">5. Code Optimization</text>
+      <path class="sk" d="M300 246 V258" marker-end="url(#arr)"/>
+      <rect class="sk" x="200" y="260" width="200" height="30" rx="6"/><text x="300" y="280" text-anchor="middle" class="t-s">6. Code Generation</text>
+
+      <rect class="sk-shade" x="15" y="130" width="120" height="44" rx="8"/><text x="75" y="157" text-anchor="middle" class="t-b">Symbol Table</text>
+      <path class="sk-thin" d="M135 152 L198 55"/><path class="sk-thin" d="M135 152 L198 99"/><path class="sk-thin" d="M135 152 L198 143"/>
+      <path class="sk-thin" d="M135 152 L198 187"/><path class="sk-thin" d="M135 152 L198 231"/><path class="sk-thin" d="M135 152 L198 275"/>
+
+      <rect class="sk-shade" x="465" y="130" width="120" height="44" rx="8"/><text x="525" y="157" text-anchor="middle" class="t-b">Error Handler</text>
+      <path class="sk-thin" d="M465 152 L402 55"/><path class="sk-thin" d="M465 152 L402 99"/><path class="sk-thin" d="M465 152 L402 143"/>
+      <path class="sk-thin" d="M465 152 L402 187"/><path class="sk-thin" d="M465 152 L402 231"/><path class="sk-thin" d="M465 152 L402 275"/>
+    </svg>
+    <figcaption data-n="B9.1">The six phases of a compiler with Symbol Table and Error Handler (Fig. 1.2 of notes)</figcaption>
+  </figure>
+
+  <ol>
+    <li><b>Lexical Analysis:</b> Reads source characters, removes whitespace/comments, and produces a stream of <b>tokens</b>.</li>
+    <li><b>Syntax Analysis:</b> Checks grammatical rules using a CFG and builds a <b>parse tree</b>.</li>
+    <li><b>Semantic Analysis:</b> Checks meaning, scope, and <b>type compatibility</b> (e.g., inserting <code>inttofloat</code>).</li>
+    <li><b>Intermediate Code Generation:</b> Generates machine-independent <b>three-address code</b>.</li>
+    <li><b>Code Optimization:</b> Improves intermediate code for faster execution or smaller memory usage.</li>
+    <li><b>Code Generation:</b> Converts optimized IR into target machine/assembly instructions and assigns registers.</li>
+  </ol>
+  <div class="remember">Mnemonic: <b>L-S-S-I-C-C</b> (Lexical, Syntax, Semantic, Intermediate, Code Opt, Code Gen) + <b>2 helpers</b> (Symbol Table &amp; Error Handler).</div>
+</section>
+
+<!-- ============================ B10 ============================ -->
+<section data-tag="B10" data-title="Compare SLR, CLR, and LALR parsers" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 39–43); Compiler Design Handbook.pdf (pp. 59–72)">
+  <h2 class="q-title"><span class="qn">B10</span>Compare SLR, canonical LR (CLR), and LALR parsers in terms of construction and parsing power.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+
+  <div class="def" data-label="Overview">
+    SLR, CLR, and LALR are three table-driven bottom-up <b>LR parsers</b>. All three use the same driver algorithm (<code>Action</code> and <code>Goto</code> tables), but differ in how they construct item sets and place <code>reduce</code> actions.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 95">
+      <rect class="sk" x="20" y="25" width="150" height="44" rx="8"/><text x="95" y="45" text-anchor="middle" class="t-b">SLR(1)</text><text x="95" y="62" text-anchor="middle" class="t-xs">LR(0) + FOLLOW</text>
+      <path class="sk" d="M170 47 H215" marker-end="url(#arr)"/><text x="192" y="38" text-anchor="middle" class="t-xs">&lt;</text>
+      <rect class="sk-shade" x="220" y="25" width="160" height="44" rx="8"/><text x="300" y="45" text-anchor="middle" class="t-b">LALR(1)</text><text x="300" y="62" text-anchor="middle" class="t-xs">Merged LR(1) cores</text>
+      <path class="sk" d="M380 47 H425" marker-end="url(#arr)"/><text x="402" y="38" text-anchor="middle" class="t-xs">&lt;</text>
+      <rect class="sk" x="430" y="25" width="150" height="44" rx="8"/><text x="505" y="45" text-anchor="middle" class="t-b">CLR(1)</text><text x="505" y="62" text-anchor="middle" class="t-xs">Full LR(1) items</text>
+    </svg>
+    <figcaption data-n="B10.1">Parsing power hierarchy: SLR &lt; LALR &lt; CLR</figcaption>
+  </figure>
+
+  <table class="hand">
+    <tr><th>Criterion</th><th>SLR (Simple LR)</th><th>CLR (Canonical LR)</th><th>LALR (Lookahead LR)</th></tr>
+    <tr><td><b>Items used</b></td><td>LR(0) items (no lookahead inside items).</td><td>LR(1) items <code>[A → α.β, a]</code> with 1-token lookahead.</td><td>LR(1) items whose LR(0) cores are identical are merged.</td></tr>
+    <tr><td><b>Reduce rule</b></td><td>Reduces <code>A → α</code> under <b>all</b> terminals in <code>FOLLOW(A)</code>.</td><td>Reduces <code>A → α</code> <b>only</b> under the exact lookahead <code>a</code>.</td><td>Reduces under the union of lookaheads of merged states.</td></tr>
+    <tr><td><b>Table size</b></td><td>Smallest (fewest states).</td><td>Largest (hundreds/thousands of states for real languages).</td><td>Same number of states as SLR (very compact).</td></tr>
+    <tr><td><b>Parsing power</b></td><td>Least powerful; fails with SR/RR conflicts on some grammars.</td><td><b>Most powerful</b>; recognizes all LR(1) grammars.</td><td>More powerful than SLR; merging never creates SR conflicts, though it can create RR conflicts.</td></tr>
+  </table>
+  <div class="tip">Yacc/Bison uses <b>LALR(1)</b> because it gives near-CLR power with SLR's compact table size!</div>
+</section>
+
+<!-- ============================ B11 ============================ -->
+<section data-tag="B11" data-title="Compare AST, Polish notation, and three-address code" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 5, pp. 53–54); Compiler Design Handbook.pdf (pp. 84–86); Unit-5.pdf (pp. 4–8)">
+  <h2 class="q-title"><span class="qn">B11</span>Compare abstract syntax trees, Polish notation, and three-address code as intermediate representations.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 5 · Intermediate Code Generation</span></div>
+
+  <div class="def" data-label="Overview">
+    After syntax and semantic analysis, a compiler translates the source program into an <span class="hl">intermediate representation (IR)</span>. The three common IR forms are <b>Abstract Syntax Trees (AST)</b>, <b>Polish (Postfix) Notation</b>, and <b>Three-Address Code (TAC)</b>.
+  </div>
+
+  <h3><span class="num">1</span>Example: <code>a := b * -c + b * -c</code></h3>
+  <figure class="fig">
+    <svg viewBox="0 0 600 175">
+      <text x="145" y="18" text-anchor="middle" class="t-b">AST (Syntax Tree)</text>
+      <text x="145" y="42" text-anchor="middle">:=</text>
+      <path class="sk-thin" d="M135 48 L85 75"/><path class="sk-thin" d="M155 48 L205 75"/>
+      <text x="80" y="90" text-anchor="middle">a</text><text x="208" y="90" text-anchor="middle">+</text>
+      <path class="sk-thin" d="M198 96 L155 122"/><path class="sk-thin" d="M218 96 L260 122"/>
+      <text x="152" y="136" text-anchor="middle">*</text><text x="262" y="136" text-anchor="middle">*</text>
+      <path class="sk-thin" d="M145 142 L125 162"/><path class="sk-thin" d="M159 142 L178 162"/>
+      <text x="120" y="172" text-anchor="middle" class="t-xs">b</text><text x="182" y="172" text-anchor="middle" class="t-xs">-c</text>
+      <path class="sk-thin" d="M255 142 L235 162"/><path class="sk-thin" d="M269 142 L288 162"/>
+      <text x="230" y="172" text-anchor="middle" class="t-xs">b</text><text x="292" y="172" text-anchor="middle" class="t-xs">-c</text>
+
+      <path class="sk-dash" d="M325 10 V165"/>
+      <text x="465" y="25" text-anchor="middle" class="t-b">Linear Forms</text>
+      <text x="345" y="55" class="t-s"><b>Polish (Postfix):</b></text>
+      <text x="345" y="75" class="t-xs">a b c uminus * b c uminus * + assign</text>
+      <text x="345" y="108" class="t-s"><b>Three-Address Code:</b></text>
+      <text x="345" y="128" class="t-xs">t1 = -c ; t2 = b * t1</text>
+      <text x="345" y="145" class="t-xs">t3 = -c ; t4 = b * t3</text>
+      <text x="345" y="162" class="t-xs">t5 = t2 + t4 ; a = t5</text>
+    </svg>
+    <figcaption data-n="B11.1">AST, Postfix, and Three-Address Code for a := b * -c + b * -c (Unit 5, pp. 53–54)</figcaption>
+  </figure>
+
+  <h3><span class="num">2</span>Comparison</h3>
+  <table class="hand">
+    <tr><th>Feature</th><th>AST</th><th>Polish Notation</th><th>Three-Address Code</th></tr>
+    <tr><td><b>Structure</b></td><td>Hierarchical tree (operators = internal nodes, operands = leaves).</td><td>Linear string (operators follow operands, no parentheses).</td><td>Sequence of instructions with ≤3 operands and explicit temporaries.</td></tr>
+    <tr><td><b>Level</b></td><td>High-level (close to source).</td><td>Mid-level linear form.</td><td>Low-level (close to machine code).</td></tr>
+    <tr><td><b>Best used for</b></td><td>Semantic checking &amp; tree walks.</td><td>Stack-based expression evaluation.</td><td>Code optimization &amp; target code generation.</td></tr>
+  </table>
+  <div class="remember">Tree = <b>AST</b>; Stack string = <b>Polish</b>; Assembly-like = <b>TAC</b>.</div>
+</section>
+
+<!-- ============================ B12 ============================ -->
+<section data-tag="B12" data-title="Shift-reduce and reduce-reduce conflicts" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design Handbook.pdf (Unit 3, pp. 65–66)">
+  <h2 class="q-title"><span class="qn">B12</span>Explain shift-reduce and reduce-reduce conflicts and discuss how they arise during parsing.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+
+  <div class="def" data-label="Definition">
+    A <span class="hl">conflict</span> occurs in a bottom-up (LR) parsing table when a state has <b>more than one valid action</b> for the same lookahead symbol, so the parser cannot make a deterministic choice.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 105">
+      <rect class="sk" x="20" y="18" width="265" height="72" rx="8"/>
+      <text x="152" y="40" text-anchor="middle" class="t-b">Shift-Reduce (SR) Conflict</text>
+      <text x="152" y="60" text-anchor="middle" class="t-xs">Item 1: A → α . a β  (wants SHIFT a)</text>
+      <text x="152" y="78" text-anchor="middle" class="t-xs">Item 2: B → γ .      (wants REDUCE)</text>
+
+      <rect class="sk-shade" x="315" y="18" width="265" height="72" rx="8"/>
+      <text x="447" y="40" text-anchor="middle" class="t-b">Reduce-Reduce (RR) Conflict</text>
+      <text x="447" y="60" text-anchor="middle" class="t-xs">Item 1: A → α .  (wants REDUCE A→α)</text>
+      <text x="447" y="78" text-anchor="middle" class="t-xs">Item 2: B → β .  (wants REDUCE B→β)</text>
+    </svg>
+    <figcaption data-n="B12.1">How SR and RR conflicts appear inside an LR state</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>Shift-Reduce (SR) Conflict</h3>
+  <ul>
+    <li><b>How it arises:</b> A state contains both a shift item <code>A → α . a β</code> and a completed item <code>B → γ .</code> where <code>a</code> is in the lookahead set (e.g., <code>FOLLOW(B)</code> in SLR). The parser does not know whether to <b>shift</b> <code>a</code> or <b>reduce</b> <code>γ</code> to <code>B</code>.</li>
+    <li><b>Example:</b> In <code>E → E + E | E * E | id</code>, after seeing <code>E + E</code> with lookahead <code>*</code>, the parser can either reduce <code>E + E</code> or shift <code>*</code>.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Reduce-Reduce (RR) Conflict</h3>
+  <ul>
+    <li><b>How it arises:</b> A state contains two completed items <code>A → α .</code> and <code>B → β .</code> that share a common lookahead terminal. The parser cannot decide which rule to reduce by.</li>
+    <li><b>Cause:</b> Overlapping grammar rules or merging two CLR states with conflicting lookaheads during LALR table construction.</li>
+  </ul>
+  <div class="tip">Note from handbook: If an LR(0) table has no SR or RR conflict, the grammar is LR(0). Conflicts are fixed by rewriting the grammar or adding precedence/associativity rules.</div>
+</section>
+
+<!-- ============================ B13 ============================ -->
+<section data-tag="B13" data-title="Common basic-block optimizations and their benefits" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 8, pp. 92–93); Unit-7 - Code Optimization.pdf (pp. 15–16)">
+  <h2 class="q-title"><span class="qn">B13</span>Discuss common basic-block optimizations and explain their benefits.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 7 &amp; 8 · Code Optimization</span></div>
+
+  <div class="def" data-label="Overview">
+    Local optimizations improve a <span class="hl">basic block</span> without changing the final values it computes. The notes group them into two classes: <b>Structure-Preserving Transformations</b> and <b>Algebraic Transformations</b>.
+  </div>
+
+  <h3><span class="num">1</span>Structure-Preserving Transformations</h3>
+  <ol>
+    <li><b>Common Sub-expression Elimination:</b> If an expression is computed more than once and its operands haven't changed, reuse the first value.<br>
+      <i>Example:</i> In <code>a := b+c; b := a-d; c := b+c; d := a-d</code>, the last line becomes <code>d := b</code> (reusing <code>a-d</code>).</li>
+    <li><b>Dead-Code Elimination:</b> Remove statements that compute a variable <code>x</code> whose value is never used afterward (<code>x</code> is dead).</li>
+    <li><b>Renaming of Temporary Variables:</b> Replace a temporary <code>t</code> with a fresh name <code>u</code> to remove false dependencies and enable reordering.</li>
+    <li><b>Interchange of Independent Statements:</b> Two adjacent statements <code>t1 := b + c</code> and <code>t2 := x + y</code> can be swapped if neither uses the variable defined by the other.</li>
+  </ol>
+
+  <h3><span class="num">2</span>Algebraic Transformations</h3>
+  <ul>
+    <li><b>Identity elimination:</b> Delete useless operations like <code>x := x + 0</code> or <code>x := x * 1</code>.</li>
+    <li><b>Reduction in strength:</b> Replace expensive operations with cheaper ones (e.g., <code>x ** 2 → x * x</code>, or <code>2 * x → x + x</code>).</li>
+  </ul>
+
+  <div class="tip"><b>Benefits:</b> Fewer instructions, fewer temporary variables/registers needed, faster execution, and smaller target code size.</div>
+</section>
+
+<!-- ============================ B14 ============================ -->
+<section data-tag="B14" data-title="DAG representation of a basic block" data-group="Set B · 5 Marks (1–24)" data-src="Unit-8 - Code Generation.pdf (pp. 42–43); Compiler Design - All Units Notes.pdf (Unit 8, pp. 95–96)">
+  <h2 class="q-title"><span class="qn">B14</span>Explain the representation of a basic block using a directed acyclic graph (DAG).</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 8 · Code Generation</span></div>
+
+  <div class="def" data-label="Definition">
+    A <span class="hl">Directed Acyclic Graph (DAG)</span> for a basic block is a graph that shows how the value computed by each statement is used by later statements, while automatically merging <span class="hl">common sub-expressions</span> into a single shared node.
+  </div>
+
+  <h3><span class="num">1</span>Structure &amp; Construction Rules</h3>
+  <ul>
+    <li><b>Leaves:</b> Labeled with unique identifiers (variable names or constants) representing initial values entering the block.</li>
+    <li><b>Interior nodes:</b> Labeled with an operator symbol, with children pointing to the operand nodes.</li>
+    <li><b>Attached labels:</b> Each node holds a list of identifiers currently holding that value. If a node with the same operator and children already exists, <b>reuse it</b> and attach the new identifier!</li>
+  </ul>
+
+  <h3><span class="num">2</span>Worked Example (Unit 8, p. 42)</h3>
+  <div class="grid2">
+    <div class="calc">
+      <div>(1) t1 := 4 * i</div>
+      <div>(2) t2 := a[t1]</div>
+      <div>(3) t3 := 4 * i</div>
+      <div>(4) t4 := b[t3]</div>
+      <div>(5) t5 := t2 * t4</div>
+    </div>
+    <div class="calc">
+      <div>(6) t6 := prod + t5</div>
+      <div>(7) prod := t6</div>
+      <div>(8) t7 := i + 1</div>
+      <div>(9) i := t7</div>
+      <div>(10) if i &lt;= 20 goto (1)</div>
+    </div>
+  </div>
+  <p>Notice how <code>4 * i</code> appears twice (statements 1 and 3). In the DAG, a single <code>*</code> node is created with leaves <code>4</code> and <code>i</code>, and <b>both <code>t1</code> and <code>t3</code></b> are attached to it — automatically eliminating the duplicate multiplication!</p>
+
+  <h3><span class="num">3</span>Applications of DAG</h3>
+  <ol>
+    <li>Detecting common sub-expressions.</li>
+    <li>Finding which names are used inside the block but computed outside it.</li>
+    <li>Finding which statements compute values used outside the block.</li>
+  </ol>
+</section>
+
+<!-- ============================ B15 ============================ -->
+<section data-tag="B15" data-title="Token recognition and role of a lexical analyzer" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 2, pp. 9–10, Fig. 2.1); Compiler Design Handbook.pdf (pp. 13–15)">
+  <h2 class="q-title"><span class="qn">B15</span>Explain token recognition and the role of a lexical analyzer in a compiler.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <div class="def" data-label="Role">
+    The <span class="hl">lexical analyzer (scanner)</span> is the first phase of a compiler. It reads source characters, groups them into meaningful sequences called <span class="hl">lexemes</span>, and sends <span class="hl">tokens</span> to the parser whenever the parser calls <code>getNextToken()</code>.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 130">
+      <text x="50" y="52" text-anchor="middle" class="t-s">Source</text><text x="50" y="70" text-anchor="middle" class="t-s">program</text>
+      <path class="sk" d="M84 55 H122" marker-end="url(#arr)"/>
+      <rect class="sk" x="126" y="30" width="140" height="50" rx="8"/><text x="196" y="52" text-anchor="middle" class="t-b">Lexical</text><text x="196" y="70" text-anchor="middle" class="t-b">Analyzer</text>
+      <path class="sk" d="M266 44 H360" marker-end="url(#arr)"/><text x="313" y="36" text-anchor="middle" class="t-xs">token</text>
+      <path class="sk" d="M360 66 H266" marker-end="url(#arr)"/><text x="313" y="84" text-anchor="middle" class="t-xs">getNextToken</text>
+      <rect class="sk" x="364" y="30" width="120" height="50" rx="8"/><text x="424" y="60" text-anchor="middle" class="t-b">Parser</text>
+      <path class="sk" d="M484 55 H522" marker-end="url(#arr)"/><text x="556" y="59" text-anchor="middle" class="t-s">Parse tree</text>
+      <rect class="sk-shade" x="240" y="96" width="120" height="28" rx="6"/><text x="300" y="114" text-anchor="middle" class="t-xs">Symbol Table</text>
+    </svg>
+    <figcaption data-n="B15.1">Interaction of Lexical Analyzer, Parser, and Symbol Table (Fig. 2.1 of notes)</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>Token, Pattern &amp; Lexeme</h3>
+  <ul>
+    <li><b>Token:</b> Pair <code>(token-name, attribute-value)</code> (e.g., <code>id</code>, <code>num</code>, <code>relop</code>).</li>
+    <li><b>Pattern:</b> Rule describing the set of strings for a token (written as a regular expression).</li>
+    <li><b>Lexeme:</b> Actual character sequence in source code matching a pattern (e.g., <code>total</code>, <code>12.5</code>).</li>
+  </ul>
+
+  <h3><span class="num">2</span>Key Functions of the Lexical Analyzer</h3>
+  <ol>
+    <li><b>Token recognition:</b> Uses transition diagrams / DFAs to match lexemes and return tokens.</li>
+    <li><b>Stripping comments &amp; whitespace:</b> Removes blanks, tabs, newlines, and comments.</li>
+    <li><b>Symbol table &amp; error tracking:</b> Inserts identifiers into the symbol table and tracks line numbers so parser error messages point to the exact line.</li>
+  </ol>
+  <div class="remember">Separating lexical analysis from parsing makes the compiler <b>simpler, faster, and more portable</b>.</div>
+</section>
+
+<!-- ============================ B16 ============================ -->
+<section data-tag="B16" data-title="Cousins of a compiler" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 1, p. 5); Compiler Design Handbook.pdf (pp. 7–8)">
+  <h2 class="q-title"><span class="qn">B16</span>Describe the major language translators and compiler-related tools commonly called the cousins of a compiler.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Introduction to Compiler</span></div>
+
+  <div class="def" data-label="Definition">
+    The <span class="hl">cousins of a compiler</span> are the related language-processing tools that work before or after the compiler to turn a high-level skeletal source program into a running executable in memory.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 95">
+      <rect class="sk" x="10" y="25" width="110" height="44" rx="8"/><text x="65" y="52" text-anchor="middle" class="t-s">Preprocessor</text>
+      <path class="sk" d="M120 47 H144" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="148" y="25" width="100" height="44" rx="8"/><text x="198" y="52" text-anchor="middle" class="t-b">Compiler</text>
+      <path class="sk" d="M248 47 H272" marker-end="url(#arr)"/>
+      <rect class="sk" x="276" y="25" width="104" height="44" rx="8"/><text x="328" y="52" text-anchor="middle" class="t-s">Assembler</text>
+      <path class="sk" d="M380 47 H404" marker-end="url(#arr)"/>
+      <rect class="sk" x="408" y="25" width="176" height="44" rx="8"/><text x="496" y="52" text-anchor="middle" class="t-s">Linker / Loader</text>
+    </svg>
+    <figcaption data-n="B16.1">Language-processing pipeline showing the cousins of a compiler</figcaption>
+  </figure>
+
+  <ol>
+    <li><b>Preprocessor:</b> Runs before the compiler. It collects source modules stored in separate files, expands macros (e.g., <code>#define</code>), and includes header files (e.g., <code>#include</code>) to produce a modified source program.</li>
+    <li><b>Assembler:</b> Takes the assembly-language code produced by the compiler and translates it into relocatable machine code (object files).</li>
+    <li><b>Linker:</b> Resolves external references and combines multiple relocatable object files and library routines into a single executable file.</li>
+    <li><b>Loader:</b> Loads the linked executable into main memory, adjusts relocatable addresses, and transfers control to start execution.</li>
+  </ol>
+  <div class="remember">Order of cousins: <b>P → C → A → L → L</b> (Preprocessor → Compiler → Assembler → Linker → Loader).</div>
+</section>
+
+<!-- ============================ B17 ============================ -->
+<section data-tag="B17" data-title="Operator-precedence parsing and suitable grammars" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design Handbook.pdf (Unit 3, pp. 55–57); Compiler Design - All Units Notes.pdf (Unit 3, pp. 36–38)">
+  <h2 class="q-title"><span class="qn">B17</span>Explain operator-precedence parsing and identify the type of grammar for which it is suitable.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+
+  <div class="def" data-label="Suitable Grammar">
+    An <span class="hl">operator-precedence parser</span> is a bottom-up shift-reduce parser designed for <span class="hl">operator grammars</span>. A grammar is an operator grammar if: (1) <b>no production has an empty RHS (ε)</b>, and (2) <b>no production has two adjacent non-terminals</b> (like <code>AB</code>).
+  </div>
+
+  <h3><span class="num">1</span>Three Precedence Relations</h3>
+  <p>For any pair of terminals <code>a</code> and <code>b</code>, the parser defines three relations:</p>
+  <ul>
+    <li><code>a &lt;· b</code> : <code>a</code> <b>yields precedence to</b> <code>b</code> (shift <code>b</code>).</li>
+    <li><code>a ·= b</code> : <code>a</code> <b>has same precedence as</b> <code>b</code> (e.g., <code>( ·= )</code>).</li>
+    <li><code>a ·&gt; b</code> : <code>a</code> <b>takes precedence over</b> <code>b</code> (reduce the handle on the stack).</li>
+  </ul>
+
+  <h3><span class="num">2</span>Example Table (for <code>E → E + E | E * E | id</code>)</h3>
+  <table class="hand">
+    <tr><th></th><th>id</th><th>+</th><th>*</th><th>$</th></tr>
+    <tr><td><b>id</b></td><td>—</td><td>·&gt;</td><td>·&gt;</td><td>·&gt;</td></tr>
+    <tr><td><b>+</b></td><td>&lt;·</td><td>·&gt;</td><td>&lt;·</td><td>·&gt;</td></tr>
+    <tr><td><b>*</b></td><td>&lt;·</td><td>·&gt;</td><td>·&gt;</td><td>·&gt;</td></tr>
+    <tr><td><b>$</b></td><td>&lt;·</td><td>&lt;·</td><td>&lt;·</td><td>Accept</td></tr>
+  </table>
+
+  <h3><span class="num">3</span>How It Works</h3>
+  <ul>
+    <li>Uniquely among bottom-up parsers, it can parse <b>ambiguous operator grammars</b> once precedence/associativity relations are placed in the table (or encoded into integer precedence functions <code>f(a)</code> and <code>g(b)</code> to save <code>O(n²)</code> space).</li>
+    <li>When <code>top &lt;· input</code> or <code>top ·= input</code>, it shifts; when <code>top ·&gt; input</code>, it pops and reduces the handle between <code>&lt;·</code> and <code>·&gt;</code>.</li>
+  </ul>
+  <div class="remember">No <code>ε</code> and no adjacent non-terminals (<code>AB</code>) = Operator Grammar!</div>
+</section>
+
+<!-- ============================ B18 ============================ -->
+<section data-tag="B18" data-title="Type checking and detecting semantic errors" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design Handbook.pdf (pp. 98–99); Compiler Design - All Units Notes.pdf (Unit 1 &amp; 4, pp. 3, 51)">
+  <h2 class="q-title"><span class="qn">B18</span>Discuss type checking and its role in detecting semantic errors during compilation.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 &amp; 4 · Semantic Analysis</span></div>
+
+  <div class="def" data-label="Definition">
+    <span class="hl">Type checking</span> is a semantic analysis task that verifies whether the operands of every operator, assignment, and expression have <span class="hl">compatible data types</span> according to the rules of the source language.
+  </div>
+
+  <h3><span class="num">1</span>How Type Checking Works with the Symbol Table</h3>
+  <ul>
+    <li>When variables are declared, their types (<code>int, real, String, array</code>) are stored in the <b>symbol table</b>.</li>
+    <li>During semantic analysis, the type checker looks up each identifier's type and checks every operation in the syntax tree.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Role in Detecting Semantic Errors (Examples from Notes)</h3>
+  <ol>
+    <li><b>Incompatible operand types:</b> Detects illegal operations such as:<br>
+      <code>String s = "..."; int a = 5 - s;</code> → Error: the <code>-</code> operator does not support arguments of type <code>String</code>.</li>
+    <li><b>Undeclared or out-of-scope names:</b> Catches variables used before declaration or outside their valid scope.</li>
+    <li><b>Implicit type conversion (coercion):</b> When valid mixed types appear (e.g., <code>a := a + b * c * 2</code> where <code>a, b, c</code> are <code>real</code> and <code>2</code> is <code>int</code>), the semantic analyzer inserts an <code>inttofloat</code> node so the arithmetic is type-compatible.</li>
+  </ol>
+  <div class="tip">In exams, always write the <code>inttofloat</code> tree example from Unit 1 or the <code>5 - s</code> example from the Handbook!</div>
+  <div class="conclusion">Type checking ensures semantic correctness before intermediate code generation and catches type mismatches early at compile time.</div>
+</section>
+
+<!-- ============================ B19 ============================ -->
+<section data-tag="B19" data-title="Recursive-descent parser and applicability conditions" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 31–32); Compiler Design Handbook.pdf (pp. 38, 45–48)">
+  <h2 class="q-title"><span class="qn">B19</span>Describe the working of a recursive-descent parser and state the conditions under which it is applicable.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Top-Down Parsing</span></div>
+
+  <div class="def" data-label="Definition">
+    A <span class="hl">recursive-descent parser</span> is a top-down parser constructed from a collection of mutually recursive procedures, where <span class="hl">each non-terminal has its own procedure</span>.
+  </div>
+
+  <h3><span class="num">1</span>Working (with Example)</h3>
+  <p>Consider the non-left-recursive expression grammar:</p>
+  <div class="calc">
+    <div>E → T E' &nbsp;&nbsp;|&nbsp;&nbsp; E' → + T E' | ε</div>
+    <div>T → F T' &nbsp;&nbsp;|&nbsp;&nbsp; T' → * F T' | ε &nbsp;&nbsp;|&nbsp;&nbsp; F → id | ( E )</div>
+  </div>
+  <ol>
+    <li>Parsing begins by calling the procedure for the start symbol <code>E()</code>.</li>
+    <li>Inside <code>E()</code>, it calls <code>T()</code> and then <code>E'()</code>.</li>
+    <li>Inside <code>E'()</code>, if the lookahead token is <code>+</code>, it matches <code>+</code> (advancing the input pointer), calls <code>T()</code>, and recursively calls <code>E'()</code>; otherwise it takes the <code>ε</code> branch.</li>
+  </ol>
+
+  <h3><span class="num">2</span>Conditions for Applicability (without Backtracking)</h3>
+  <ol>
+    <li><b>No Left Recursion:</b> Productions like <code>A → Aα | β</code> cause infinite recursion and must be converted to <code>A → βA'</code>, <code>A' → αA' | ε</code>.</li>
+    <li><b>Left-Factored Grammar:</b> Common prefixes (<code>A → αβ<sub>1</sub> | αβ<sub>2</sub></code>) must be factored into <code>A → αA'</code>, <code>A' → β<sub>1</sub> | β<sub>2</sub></code>.</li>
+    <li><b>Unambiguous &amp; LL(1):</b> Every alternative must be distinguishable using a single lookahead token.</li>
+  </ol>
+  <div class="remember">Recursive-descent = 1 function per non-terminal; needs <b>no left recursion</b> + <b>left factoring</b>.</div>
+</section>
+
+<!-- ============================ B20 ============================ -->
+<section data-tag="B20" data-title="Structural representation of finite automata" data-group="Set B · 5 Marks (1–24)" data-src="Unit-2 - Lexical Analyzer.pdf (pp. 40–41); Compiler Design - All Units Notes.pdf (Unit 2, p. 16)">
+  <h2 class="q-title"><span class="qn">B20</span>Explain the structural representation of finite automata and illustrate how states and transitions represent a language.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <div class="def" data-label="5-Tuple Mathematical Model">
+    A <span class="hl">Finite Automaton (FA)</span> is a recognizer that answers "Yes" or "No" for each input string. Mathematically, it is a 5-tuple <span class="hl">M = (S, Σ, δ, s<sub>0</sub>, F)</span>:
+  </div>
+  <ul>
+    <li><b>S:</b> Finite set of states.</li>
+    <li><b>Σ:</b> Finite set of input symbols (alphabet).</li>
+    <li><b>δ (move):</b> Transition function mapping <code>(state, input symbol) → next state(s)</code>.</li>
+    <li><b>s<sub>0</sub>:</b> Initial (start) state (<code>s<sub>0</sub> ∈ S</code>).</li>
+    <li><b>F:</b> Set of final / accepting states (<code>F ⊆ S</code>).</li>
+  </ul>
+
+  <h3><span class="num">1</span>Graphical &amp; Tabular Representation</h3>
+  <p>In a <b>transition graph</b>, states are circles, the start state has an incoming arrow, accepting states have a <b>double circle</b>, and transitions are directed edges labeled with symbols from Σ. In a <b>transition table</b>, rows are states and columns are input symbols.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 105">
+      <path class="sk" d="M40 52 H90" marker-end="url(#arr)"/><text x="55" y="42" class="t-xs">start</text>
+      <circle class="sk" cx="115" cy="52" r="22"/><text x="115" y="57" text-anchor="middle">0</text>
+      <path class="sk" d="M137 52 H210" marker-end="url(#arr)"/><text x="173" y="42" text-anchor="middle" class="t-s">a</text>
+      <circle class="sk" cx="235" cy="52" r="22"/><text x="235" y="57" text-anchor="middle">1</text>
+      <path class="sk" d="M257 52 H330" marker-end="url(#arr)"/><text x="293" y="42" text-anchor="middle" class="t-s">b</text>
+      <circle class="sk" cx="355" cy="52" r="22"/><text x="355" y="57" text-anchor="middle">2</text>
+      <path class="sk" d="M377 52 H450" marker-end="url(#arr)"/><text x="413" y="42" text-anchor="middle" class="t-s">b</text>
+      <circle class="sk" cx="475" cy="52" r="22"/><circle class="sk-thin" cx="475" cy="52" r="17"/><text x="475" y="57" text-anchor="middle">3</text>
+      <path class="sk-thin" d="M105 32 C95 7, 135 7, 125 32" marker-end="url(#arr)"/><text x="115" y="14" text-anchor="middle" class="t-xs">a, b</text>
+    </svg>
+    <figcaption data-n="B20.1">NFA for (a|b)*abb — states 0→1→2→3 accept any string ending in abb</figcaption>
+  </figure>
+  <p><b>How it represents a language:</b> Starting at state <code>0</code>, each input symbol moves the automaton along a labeled edge. A string is in the language if and only if there is a path from <code>s<sub>0</sub></code> to a double-circled accepting state in <code>F</code>.</p>
+</section>
+
+<!-- ============================ B21 ============================ -->
+<section data-tag="B21" data-title="Syntax-directed definitions and attribute evaluation orders" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3-II, pp. 45–49); Unit-3 - Parsing Theory - Part-2.pdf (pp. 3–24)">
+  <h2 class="q-title"><span class="qn">B21</span>Explain syntax-directed definitions and describe different evaluation orders for their attributes.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Syntax-Directed Translation</span></div>
+
+  <div class="def" data-label="Definition">
+    A <span class="hl">Syntax-Directed Definition (SDD)</span> is a context-free grammar where each grammar symbol has <span class="hl">attributes</span> and each production has <span class="hl">semantic rules</span>. A parse tree showing computed attribute values at every node is called an <b>annotated parse tree</b>.
+  </div>
+
+  <h3><span class="num">1</span>Two Types of Attributes</h3>
+  <ul>
+    <li><b>Synthesized attribute:</b> Computed from the attributes of the node's <b>children</b> (passes information bottom-up).</li>
+    <li><b>Inherited attribute:</b> Computed from the attributes of the node's <b>parent and/or siblings</b> (passes information top-down or left-to-right).</li>
+  </ul>
+
+  <h3><span class="num">2</span>Attribute Evaluation Orders</h3>
+  <ol>
+    <li><b>Dependency Graph &amp; Topological Order:</b> A directed graph draws an edge from <code>c<sub>i</sub></code> to <code>b</code> whenever semantic rule <code>b = f(c<sub>1</sub>,…,c<sub>k</sub>)</code> is used. Any <b>topological sort</b> of an acyclic dependency graph gives a valid evaluation order.</li>
+    <li><b>S-attributed Definitions (Bottom-Up):</b> Use <i>only synthesized</i> attributes. Always evaluated bottom-up (post-order traversal) — e.g., desk calculator <code>E.val = E<sub>1</sub>.val + T.val</code>.</li>
+    <li><b>L-attributed Definitions (Left-to-Right):</b> In <code>A → X<sub>1</sub> X<sub>2</sub> … X<sub>n</sub></code>, each inherited attribute of <code>X<sub>j</sub></code> depends only on inherited attributes of <code>A</code> and attributes of symbols <code>X<sub>1</sub>…X<sub>j-1</sub></code> to its left. Evaluated in one left-to-right depth-first pass.</li>
+  </ol>
+  <div class="remember"><b>S</b>-attributed = <b>S</b>ynthesized only (bottom-up); <b>L</b>-attributed = <b>L</b>eft-to-right (top-down + left siblings).</div>
+</section>
+
+<!-- ============================ B22 ============================ -->
+<section data-tag="B22" data-title="Steps to convert a regular expression into a finite automaton" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design Handbook.pdf (Unit 2, pp. 23–26); Unit-2 - Lexical Analyzer.pdf (pp. 42–44)">
+  <h2 class="q-title"><span class="qn">B22</span>Explain the steps involved in converting a regular expression into a finite automaton.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <div class="def" data-label="Thompson's Construction">
+    <span class="hl">Thompson's Construction</span> converts any regular expression <code>R</code> into an equivalent NFA with ε-transitions by breaking <code>R</code> into subexpressions and combining their NFAs using five standard rules.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 165">
+      <text x="15" y="22" class="t-b">1. ε or a:</text>
+      <circle class="sk" cx="115" cy="18" r="12"/><text x="115" y="22" text-anchor="middle" class="t-xs">i</text>
+      <path class="sk" d="M127 18 H185" marker-end="url(#arr)"/><text x="156" y="12" text-anchor="middle" class="t-xs">ε / a</text>
+      <circle class="sk" cx="198" cy="18" r="12"/><circle class="sk-thin" cx="198" cy="18" r="9"/><text x="198" y="22" text-anchor="middle" class="t-xs">f</text>
+
+      <text x="275" y="22" class="t-b">2. Concat (st):</text>
+      <rect class="sk" x="385" y="6" width="56" height="24" rx="4"/><text x="413" y="22" text-anchor="middle" class="t-xs">N(s)</text>
+      <path class="sk" d="M441 18 H465" marker-end="url(#arr)"/>
+      <rect class="sk" x="468" y="6" width="56" height="24" rx="4"/><text x="496" y="22" text-anchor="middle" class="t-xs">N(t)</text>
+
+      <text x="15" y="88" class="t-b">3. Union (s|t):</text>
+      <circle class="sk" cx="120" cy="85" r="12"/><text x="120" y="89" text-anchor="middle" class="t-xs">i</text>
+      <path class="sk-thin" d="M132 80 L165 62" marker-end="url(#arr)"/><text x="144" y="66" class="t-xs">ε</text>
+      <path class="sk-thin" d="M132 90 L165 108" marker-end="url(#arr)"/><text x="144" y="110" class="t-xs">ε</text>
+      <rect class="sk" x="168" y="48" width="55" height="24" rx="4"/><text x="195" y="64" text-anchor="middle" class="t-xs">N(s)</text>
+      <rect class="sk" x="168" y="96" width="55" height="24" rx="4"/><text x="195" y="112" text-anchor="middle" class="t-xs">N(t)</text>
+      <path class="sk-thin" d="M223 62 L255 80" marker-end="url(#arr)"/><text x="242" y="66" class="t-xs">ε</text>
+      <path class="sk-thin" d="M223 108 L255 90" marker-end="url(#arr)"/><text x="242" y="110" class="t-xs">ε</text>
+      <circle class="sk" cx="268" cy="85" r="12"/><circle class="sk-thin" cx="268" cy="85" r="9"/><text x="268" y="89" text-anchor="middle" class="t-xs">f</text>
+
+      <text x="315" y="88" class="t-b">4. Star (s*):</text>
+      <circle class="sk" cx="405" cy="85" r="12"/><text x="405" y="89" text-anchor="middle" class="t-xs">i</text>
+      <path class="sk-thin" d="M417 85 H445" marker-end="url(#arr)"/><text x="431" y="79" class="t-xs">ε</text>
+      <rect class="sk" x="448" y="72" width="55" height="26" rx="4"/><text x="475" y="89" text-anchor="middle" class="t-xs">N(s)</text>
+      <path class="sk-thin" d="M503 85 H532" marker-end="url(#arr)"/><text x="517" y="79" class="t-xs">ε</text>
+      <circle class="sk" cx="545" cy="85" r="12"/><circle class="sk-thin" cx="545" cy="85" r="9"/><text x="545" y="89" text-anchor="middle" class="t-xs">f</text>
+      <path class="sk-thin" d="M495 72 C495 50, 455 50, 455 72" marker-end="url(#arr)"/><text x="475" y="50" text-anchor="middle" class="t-xs">ε (repeat)</text>
+      <path class="sk-thin" d="M405 97 C405 132, 545 132, 545 97" marker-end="url(#arr)"/><text x="475" y="138" text-anchor="middle" class="t-xs">ε (bypass 0 times)</text>
+    </svg>
+    <figcaption data-n="B22.1">Thompson's construction building blocks (Handbook pp. 24–25; Unit 2, pp. 43–44)</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>Step-by-Step Procedure</h3>
+  <ol>
+    <li><b>Base cases:</b> Build a 2-state NFA for <code>ε</code> and for each alphabet symbol <code>a ∈ Σ</code>.</li>
+    <li><b>Union (<code>s | t</code>):</b> Create new start state <code>i</code> and final state <code>f</code>, branching with <code>ε</code> into <code>N(s)</code> and <code>N(t)</code> and merging back with <code>ε</code>.</li>
+    <li><b>Concatenation (<code>st</code>):</b> Connect the final state of <code>N(s)</code> directly to the start state of <code>N(t)</code>.</li>
+    <li><b>Kleene star (<code>s*</code>):</b> Add <code>ε</code>-bypass from <code>i → f</code> (0 repetitions) and an <code>ε</code>-loopback inside <code>N(s)</code> (1 or more repetitions).</li>
+    <li><b>(Optional) Convert NFA to DFA:</b> Run <b>subset construction</b> to remove ε-transitions and nondeterminism.</li>
+  </ol>
+</section>
+
+<!-- ============================ B23 ============================ -->
+<section data-tag="B23" data-title="Algebraic laws of regular expressions" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design Handbook.pdf (pp. 18–19); Unit-2 - Lexical Analyzer.pdf (pp. 20–24)" data-srcnote="Grounded in the PDFs' regular expression rules, language operations (Union, Concatenation, Kleene/Positive closure), and operator precedence/associativity.">
+  <h2 class="q-title"><span class="qn">B23</span>Describe the main algebraic laws of regular expressions and explain how they help simplify expressions.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <div class="def" data-label="Foundation from Notes">
+    In the notes, regular expressions are built from <code>∅</code>, <code>ε</code>, and symbols <code>a ∈ Σ</code> using three language operations: <b>Union (<code>|</code> or <code>+</code>)</b>, <b>Concatenation</b>, and <b>Kleene closure (<code>*</code>)</b>, with precedence <code>* &gt; Concatenation &gt; |</code> (all left-associative).
+  </div>
+
+  <h3><span class="num">1</span>Main Algebraic Laws</h3>
+  <table class="hand">
+    <tr><th>Law</th><th>Identity</th><th>Meaning from language operations</th></tr>
+    <tr><td><b>Commutativity (Union)</b></td><td><code>r | s = s | r</code></td><td><code>L(r) ∪ L(s) = L(s) ∪ L(r)</code></td></tr>
+    <tr><td><b>Associativity</b></td><td><code>(r | s) | t = r | (s | t)</code><br><code>(rs)t = r(st)</code></td><td>Grouping of union or concatenation does not change the language.</td></tr>
+    <tr><td><b>Identity</b></td><td><code>r | ∅ = r</code> &amp; <code>rε = εr = r</code></td><td>Union with empty set or concatenating empty string leaves <code>r</code> unchanged.</td></tr>
+    <tr><td><b>Annihilator</b></td><td><code>r∅ = ∅r = ∅</code></td><td>Concatenating with empty language yields empty language.</td></tr>
+    <tr><td><b>Distributivity</b></td><td><code>r(s | t) = rs | rt</code><br><code>(s | t)r = sr | tr</code></td><td>Concatenation distributes over union.</td></tr>
+    <tr><td><b>Idempotence &amp; Closure</b></td><td><code>r | r = r</code>, <code>(r*)* = r*</code>, <code>ε* = ε</code>, <code>r<sup>+</sup> = rr*</code></td><td>Duplicate unions and nested stars collapse.</td></tr>
+  </table>
+
+  <h3><span class="num">2</span>How They Help Simplify Expressions</h3>
+  <ul>
+    <li>Removes redundant <code>ε</code> and <code>∅</code> terms (e.g., <code>aε | ∅ → a</code>).</li>
+    <li>Collapses repeated alternatives and nested Kleene stars (e.g., <code>(a*)* | a* → a*</code>).</li>
+    <li>Factors common prefixes/suffixes using distributivity (e.g., <code>ab | ac → a(b | c)</code>), producing shorter regular expressions and smaller NFAs/DFAs.</li>
+  </ul>
+</section>
+
+<!-- ============================ B24 ============================ -->
+<section data-tag="B24" data-title="LL(1) parser and role of FIRST and FOLLOW sets" data-group="Set B · 5 Marks (1–24)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 32–34, Fig. 3.1.4); Compiler Design Handbook.pdf (pp. 48–52)">
+  <h2 class="q-title"><span class="qn">B24</span>Explain the basic idea of an LL(1) parser and the role of FIRST and FOLLOW sets.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Top-Down Parsing</span></div>
+
+  <div class="def" data-label="Definition">
+    An <span class="hl">LL(1) parser</span> is a non-recursive predictive top-down parser: <b>L</b> = scans input Left-to-right, <b>L</b> = constructs Leftmost derivation, <b>(1)</b> = uses 1 lookahead symbol.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 115">
+      <rect class="sk" x="20" y="18" width="130" height="36" rx="6"/><text x="85" y="41" text-anchor="middle" class="t-s">Input (a + b $)</text>
+      <path class="sk" d="M150 36 H220" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="224" y="14" width="160" height="48" rx="8"/><text x="304" y="36" text-anchor="middle" class="t-b">Predictive Parsing</text><text x="304" y="53" text-anchor="middle" class="t-b">Program</text>
+      <path class="sk" d="M384 36 H450" marker-end="url(#arr)"/><text x="515" y="41" text-anchor="middle" class="t-s">Output</text>
+      <rect class="sk" x="45" y="74" width="110" height="32" rx="6"/><text x="100" y="95" text-anchor="middle" class="t-s">Stack ($ S)</text>
+      <path class="sk-thin" d="M155 90 H260 V64" marker-end="url(#arr)"/>
+      <rect class="sk" x="340" y="74" width="150" height="32" rx="6"/><text x="415" y="95" text-anchor="middle" class="t-s">Parsing Table M[A,a]</text>
+      <path class="sk-thin" d="M340 90 H304 V64" marker-end="url(#arr)"/>
+    </svg>
+    <figcaption data-n="B24.1">Model of a non-recursive LL(1) predictive parser (Fig. 3.1.4 of notes)</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>Role of FIRST and FOLLOW Sets</h3>
+  <ul>
+    <li><b><code>FIRST(α)</code>:</b> Set of terminals that can appear as the first symbol of any string derived from <code>α</code> (plus <code>ε</code> if <code>α ⇒* ε</code>).
+      <br><i>Role in table M:</i> For each terminal <code>a ∈ FIRST(α)</code>, add production <code>A → α</code> to <code>M[A, a]</code>.</li>
+    <li><b><code>FOLLOW(A)</code>:</b> Set of terminals that can appear immediately to the right of <code>A</code> in some sentential form (plus <code>$</code> if <code>A</code> can be rightmost).
+      <br><i>Role in table M:</i> When <code>ε ∈ FIRST(α)</code>, add <code>A → α</code> to <code>M[A, b]</code> for every <code>b ∈ FOLLOW(A)</code> so the parser knows when to apply an <code>ε</code>-production.</li>
+  </ul>
+  <div class="remember"><b>FIRST</b> fills normal entries; <b>FOLLOW</b> fills <code>ε</code>-production entries!</div>
+</section>
+
+<!-- =====================================================================
+     SET C — 10 MARKS QUESTIONS (C1–C20)
+     ===================================================================== -->
+
+<!-- ============================ C1 ============================ -->
+<section data-tag="C1" data-title="Lexical analysis comprehensively" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 2, pp. 9–19); Compiler Design Handbook.pdf (pp. 13–29); Unit-2.pdf (pp. 34–64)">
+  <h2 class="q-title"><span class="qn">C1</span>Explain lexical analysis comprehensively. Discuss the role of the lexical analyzer, input buffering, token recognition, DFA, regular-expression-to-DFA conversion, and NFA-to-DFA conversion.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <div class="def" data-label="Definition">
+    <span class="hl">Lexical analysis (scanning)</span> is the first phase of a compiler. It reads the raw character stream of the source program, strips whitespace and comments, and groups characters into meaningful units called <span class="hl">lexemes</span> to return <span class="hl">tokens</span> to the parser.
+  </div>
+
+  <h3><span class="num">1</span>Role of the Lexical Analyzer</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 600 120">
+      <text x="50" y="48" text-anchor="middle" class="t-s">Source</text><text x="50" y="66" text-anchor="middle" class="t-s">program</text>
+      <path class="sk" d="M84 52 H122" marker-end="url(#arr)"/>
+      <rect class="sk" x="126" y="27" width="140" height="50" rx="8"/><text x="196" y="49" text-anchor="middle" class="t-b">Lexical</text><text x="196" y="67" text-anchor="middle" class="t-b">Analyzer</text>
+      <path class="sk" d="M266 41 H360" marker-end="url(#arr)"/><text x="313" y="33" text-anchor="middle" class="t-xs">token</text>
+      <path class="sk" d="M360 63 H266" marker-end="url(#arr)"/><text x="313" y="81" text-anchor="middle" class="t-xs">getNextToken</text>
+      <rect class="sk" x="364" y="27" width="120" height="50" rx="8"/><text x="424" y="57" text-anchor="middle" class="t-b">Parser</text>
+      <path class="sk" d="M484 52 H522" marker-end="url(#arr)"/><text x="556" y="56" text-anchor="middle" class="t-s">Parse tree</text>
+      <rect class="sk-shade" x="240" y="90" width="120" height="26" rx="6"/><text x="300" y="108" text-anchor="middle" class="t-xs">Symbol Table</text>
+    </svg>
+    <figcaption data-n="C1.1">Lexical analyzer and parser interaction (Fig. 2.1 of notes)</figcaption>
+  </figure>
+  <ul>
+    <li><b>Produces tokens:</b> Sends <code>(token-name, attribute-value)</code> to the parser whenever <code>getNextToken()</code> is called.</li>
+    <li><b>Strips comments &amp; whitespace:</b> Removes blanks, tabs, newlines, and comments so the parser stays simple.</li>
+    <li><b>Tracks line numbers &amp; symbol table:</b> Records identifiers in the symbol table and counts newlines so error messages report exact line numbers.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Input Buffering (Buffer Pairs &amp; Sentinels)</h3>
+  <p>Reading one character per OS call is slow, and lookahead is needed (e.g., <code>&lt;</code> vs <code>&lt;=</code> vs <code>&lt;&gt;</code>). The scanner uses a <b>two-half buffer</b> of size <code>2N</code> with two pointers: <code>lexemeBegin</code> (start of current lexeme) and <code>forward</code> (scans ahead). Placing an <code>eof</code> <b>sentinel</b> at the end of each half combines the end-of-buffer check and character check into one test.</p>
+
+  <h3><span class="num">3</span>Token Recognition (Token, Pattern, Lexeme &amp; Transition Diagrams)</h3>
+  <ul>
+    <li><b>Token:</b> Category name + optional attribute (e.g., <code>&lt;id, ptr&gt;</code>, <code>&lt;relop, LE&gt;</code>).</li>
+    <li><b>Pattern:</b> Rule describing valid strings for a token (written as a regular expression).</li>
+    <li><b>Lexeme:</b> Actual source substring matching the pattern (e.g., <code>total</code>, <code>12.5</code>).</li>
+    <li>Patterns are compiled into <b>transition diagrams</b> (stylized flowcharts). An accepting state with <code>*</code> retracts <code>forward</code> by 1 character when lookahead overshoots.</li>
+  </ul>
+
+  <h3><span class="num">4</span>DFA &amp; NFA-to-DFA Conversion (Subset Construction)</h3>
+  <p>A <b>DFA</b> has exactly one transition per state per symbol and no ε-transitions, so it scans in linear time. To convert an NFA <code>N</code> to an equivalent DFA <code>D</code>:</p>
+  <ol>
+    <li>Start state of DFA: <code>A = ε-closure(s<sub>0</sub>)</code>.</li>
+    <li>For each unmarked DFA state <code>T</code> and each symbol <code>a ∈ Σ</code>: compute <code>U = ε-closure(move(T, a))</code>, add <code>U</code> if new, and set <code>Dtran[T, a] = U</code>.</li>
+    <li>Any DFA state containing at least one NFA accepting state is accepting.</li>
+  </ol>
+
+  <h3><span class="num">5</span>Regular-Expression-to-DFA Conversion</h3>
+  <ul>
+    <li><b>Two-step (via NFA):</b> Convert RE → ε-NFA using <b>Thompson's construction</b> (rules for <code>ε, a, s|t, st, s*</code>), then ε-NFA → DFA using <b>subset construction</b>, and optionally minimize states by partitioning.</li>
+    <li><b>Direct RE → DFA (without NFA):</b> Augment the RE with <code>#</code> (e.g., <code>(a+b)*abb#</code>), build its syntax tree, compute <code>nullable</code>, <code>firstpos</code>, <code>lastpos</code>, and <code>followpos</code>, and build DFA states directly from <code>firstpos(root)</code> and <code>followpos(p)</code>.</li>
+  </ul>
+
+  <div class="tip">For 10 marks, hit all 5 pillars in order: <b>Role → Buffering → Tokens → NFA-to-DFA → RE-to-DFA</b>.</div>
+  <div class="remember">Pipeline hook: <b>RE → (Thompson) → ε-NFA → (Subset) → DFA → (Scan) → Tokens</b>.</div>
+  <div class="conclusion">Lexical analysis combines buffered I/O with RE-derived DFAs to turn raw source code into a clean token stream in linear time.</div>
+</section>
+
+<!-- ============================ C2 ============================ -->
+<section data-tag="C2" data-title="Context-free grammars and syntax analysis" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 26–28); Compiler Design Handbook.pdf (pp. 35, 41–45)">
+  <h2 class="q-title"><span class="qn">C2</span>Explain context-free grammars and syntax analysis. Discuss grammar writing, derivations, parse trees, ambiguity, and the need for parsing in compiler construction.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 3 · Syntax Analysis</span></div>
+
+  <div class="def" data-label="Context-Free Grammar">
+    A <span class="hl">Context-Free Grammar (CFG)</span> is a 4-tuple <span class="hl">G = (V, T, P, S)</span> where <code>V</code> is a finite set of non-terminals, <code>T</code> is a finite set of terminals (tokens), <code>P</code> is a set of productions <code>A → α</code>, and <code>S ∈ V</code> is the start symbol.
+  </div>
+
+  <h3><span class="num">1</span>Need for Parsing in Compiler Construction</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 600 95">
+      <rect class="sk" x="15" y="22" width="120" height="46" rx="8"/><text x="75" y="50" text-anchor="middle" class="t-s">Token Stream</text>
+      <path class="sk" d="M135 45 H195" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="200" y="18" width="175" height="54" rx="8"/><text x="287" y="42" text-anchor="middle" class="t-b">Syntax Analyzer</text><text x="287" y="60" text-anchor="middle" class="t-xs">(Parser + CFG)</text>
+      <path class="sk" d="M375 45 H435" marker-end="url(#arr)"/>
+      <rect class="sk" x="440" y="22" width="140" height="46" rx="8"/><text x="510" y="50" text-anchor="middle" class="t-s">Parse Tree</text>
+    </svg>
+    <figcaption data-n="C2.1">Role of the parser in the compiler front end</figcaption>
+  </figure>
+  <ul>
+    <li>Regular expressions (used by the scanner) cannot check nested structures like balanced parentheses <code>((...))</code>, <code>if-else</code> nesting, or operator precedence.</li>
+    <li>The <span class="hl">parser (syntax analyzer)</span> verifies that the token stream conforms to the language's CFG, reports syntax errors clearly, and builds a <b>parse tree</b> for semantic analysis and code generation.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Grammar Writing (Precedence &amp; Associativity)</h3>
+  <ul>
+    <li>To capture operator precedence, place higher-precedence operators deeper in the grammar.</li>
+    <li>For left-associative <code>+</code> and <code>*</code> (with <code>*</code> higher than <code>+</code>), write:<br>
+      <code>E → E + T | T</code> &nbsp;&nbsp; <code>T → T * F | F</code> &nbsp;&nbsp; <code>F → id | ( E )</code>.</li>
+  </ul>
+
+  <h3><span class="num">3</span>Derivations (LMD &amp; RMD) and Parse Trees</h3>
+  <p>A <b>derivation</b> replaces one non-terminal at a time using productions (<code>⇒</code>):</p>
+  <div class="grid2">
+    <div class="calc">
+      <div><b>Leftmost Derivation (LMD) for id + id * id:</b></div>
+      <div>E ⇒ E + T ⇒ T + T ⇒ F + T ⇒ id + T</div>
+      <div>⇒ id + T * F ⇒ id + F * F ⇒ id + id * F ⇒ id + id * id</div>
+    </div>
+    <div class="calc">
+      <div><b>Rightmost Derivation (RMD) for id + id * id:</b></div>
+      <div>E ⇒ E + T ⇒ E + T * F ⇒ E + T * id</div>
+      <div>⇒ E + F * id ⇒ E + id * id ⇒ T + id * id ⇒ F + id * id ⇒ id + id * id</div>
+    </div>
+  </div>
+  <p>A <b>parse tree</b> is the graphical picture of a derivation: root = <code>S</code>, interior nodes = non-terminals, leaves left-to-right = the derived string.</p>
+
+  <h3><span class="num">4</span>Ambiguity in Grammars</h3>
+  <p>A grammar is <span class="hl">ambiguous</span> if at least one string has <b>two or more parse trees</b> (or two LMDs). For example, <code>E → E + E | E * E | id</code> gives two trees for <code>id + id * id</code> (one doing <code>+</code> first, one doing <code>*</code> first). Compilers remove ambiguity by rewriting grammars with precedence levels or supplying disambiguating rules.</p>
+
+  <div class="remember"><b>CFG = (V, T, P, S)</b>. 1 string + 2 parse trees = Ambiguous!</div>
+  <div class="conclusion">CFGs formally define hierarchical program syntax, and parsing turns token streams into unambiguous parse trees for later compiler phases.</div>
+</section>
+
+<!-- ============================ C3 ============================ -->
+<section data-tag="C3" data-title="Relationship between LA, SA, SDT, and ICG" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (pp. 2–4, 9, 26, 45–54); Compiler Design Handbook.pdf (pp. 3–5, 13, 35, 74, 83)">
+  <h2 class="q-title"><span class="qn">C3</span>Discuss the relationship between lexical analysis, syntax analysis, syntax-directed translation, and intermediate code generation. Explain how errors or outputs from one phase affect subsequent phases.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 1–5 · Front-End Pipeline</span></div>
+
+  <div class="def" data-label="Front-End Pipeline">
+    The compiler front end is a coordinated pipeline where each phase consumes the structured output of the previous phase and relies on the <b>Symbol Table</b> and <b>Error Handler</b>.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 105">
+      <rect class="sk" x="8" y="20" width="118" height="48" rx="6"/><text x="67" y="42" text-anchor="middle" class="t-xs">1. Lexical</text><text x="67" y="58" text-anchor="middle" class="t-xs">Analysis</text>
+      <path class="sk" d="M126 44 H152" marker-end="url(#arr)"/>
+      <rect class="sk" x="156" y="20" width="118" height="48" rx="6"/><text x="215" y="42" text-anchor="middle" class="t-xs">2. Syntax</text><text x="215" y="58" text-anchor="middle" class="t-xs">Analysis</text>
+      <path class="sk" d="M274 44 H300" marker-end="url(#arr)"/>
+      <rect class="sk" x="304" y="20" width="128" height="48" rx="6"/><text x="368" y="42" text-anchor="middle" class="t-xs">3. SDT &amp;</text><text x="368" y="58" text-anchor="middle" class="t-xs">Semantic Check</text>
+      <path class="sk" d="M432 44 H458" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="462" y="20" width="130" height="48" rx="6"/><text x="527" y="42" text-anchor="middle" class="t-xs">4. Intermediate</text><text x="527" y="58" text-anchor="middle" class="t-xs">Code (TAC)</text>
+      <text x="139" y="88" text-anchor="middle" class="t-xs">tokens</text>
+      <text x="287" y="88" text-anchor="middle" class="t-xs">parse tree</text>
+      <text x="445" y="88" text-anchor="middle" class="t-xs">attributes</text>
+    </svg>
+    <figcaption data-n="C3.1">Data and error propagation across the four front-end phases</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>Lexical Analysis → Syntax Analysis</h3>
+  <ul>
+    <li><b>Output passed:</b> Stream of tokens <code>(token-name, attribute)</code> and symbol-table entries for identifiers.</li>
+    <li><b>Effect of errors:</b> If the scanner encounters an illegal character or unclosed string and fails to recover cleanly, it passes garbage or missing tokens to the parser, triggering cascading syntax errors.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Syntax Analysis → Syntax-Directed Translation (SDT)</h3>
+  <ul>
+    <li><b>Output passed:</b> Parse tree (or sequence of shift/reduce or predictive derivations) that drives semantic rule evaluation.</li>
+    <li><b>Effect of errors:</b> A syntax error (e.g., missing <code>;</code> or unmatched <code>)</code>) breaks the parse tree structure. Until panic-mode or phrase-level recovery resynchronizes the parser, SDT rules cannot evaluate attributes on the broken subtree.</li>
+  </ul>
+
+  <h3><span class="num">3</span>SDT &amp; Semantic Analysis → Intermediate Code Generation</h3>
+  <ul>
+    <li><b>Output passed:</b> Annotated parse tree / AST with verified types, symbol-table offsets, and synthesized <code>.place</code> / <code>.code</code> attributes.</li>
+    <li><b>Effect of errors:</b> Semantic errors (undeclared variable, type mismatch like <code>5 - "abc"</code>) prevent valid type attributes and coercion (<code>inttofloat</code>), halting or invalidating three-address code generation for that expression.</li>
+  </ul>
+
+  <h3><span class="num">4</span>Worked Trace: <code>a := a + b * c * 2</code></h3>
+  <p>Scanner emits <code>id1 := id1 + id2 * id3 * 2</code> → Parser builds the expression tree → SDT/Semantic inserts <code>inttoreal(2)</code> → ICG emits <code>t1 = inttoreal(2); t2 = id3 * t1; ...</code>.</p>
+  <div class="remember"><b>Tokens → Parse Tree → Attributes/Types → TAC</b>. Errors upstream cascade downstream unless recovered!</div>
+</section>
+
+<!-- ============================ C4 ============================ -->
+<section data-tag="C4" data-title="Compare top-down parsing methods" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 28–34); Compiler Design Handbook.pdf (pp. 35–52)">
+  <h2 class="q-title"><span class="qn">C4</span>Compare top-down parsing methods, including backtracking, recursive-descent parsing, and LL(1) parsing. Explain the conditions, strengths, and limitations of each.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 3 · Top-Down Parsing</span></div>
+
+  <div class="def" data-label="Top-Down Parsing">
+    <span class="hl">Top-down parsing</span> attempts to build a parse tree for the input string starting from the root (start symbol <code>S</code>) down to the leaves, effectively finding a <span class="hl">leftmost derivation</span>.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 100">
+      <rect class="sk-shade" x="220" y="10" width="160" height="30" rx="6"/><text x="300" y="30" text-anchor="middle" class="t-b">Top-Down Parsing</text>
+      <path class="sk-thin" d="M250 40 L100 62"/><path class="sk-thin" d="M300 40 V62"/><path class="sk-thin" d="M350 40 L500 62"/>
+      <rect class="sk" x="20" y="62" width="160" height="30" rx="6"/><text x="100" y="82" text-anchor="middle" class="t-s">Backtracking</text>
+      <rect class="sk" x="215" y="62" width="170" height="30" rx="6"/><text x="300" y="82" text-anchor="middle" class="t-s">Recursive Descent</text>
+      <rect class="sk" x="420" y="62" width="160" height="30" rx="6"/><text x="500" y="82" text-anchor="middle" class="t-s">Predictive LL(1)</text>
+    </svg>
+    <figcaption data-n="C4.1">Classification of top-down parsing methods</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>Top-Down Parsing with Backtracking (Brute-Force)</h3>
+  <ul>
+    <li><b>How it works:</b> Tries productions for a non-terminal in order; if a branch fails to match the input, it resets the input pointer and tries the next alternative (e.g., trying <code>cAd</code> with <code>A → ab | a</code> on input <code>cad</code>).</li>
+    <li><b>Conditions:</b> Must not have left recursion.</li>
+    <li><b>Strengths:</b> Can handle grammars with common prefixes without left factoring.</li>
+    <li><b>Limitations:</b> Very slow (exponential worst-case time), hard to undo semantic actions, and gives poor error messages.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Recursive-Descent Parsing</h3>
+  <ul>
+    <li><b>How it works:</b> Uses one mutually recursive procedure per non-terminal (e.g., <code>E()</code>, <code>E'()</code>, <code>T()</code>, <code>F()</code>).</li>
+    <li><b>Conditions (to run without backtracking):</b> No left recursion (<code>A → Aα | β</code> converted to <code>A → βA'</code>, <code>A' → αA' | ε</code>) and grammar must be left-factored.</li>
+    <li><b>Strengths:</b> Easy to hand-code and attach semantic actions directly.</li>
+    <li><b>Limitations:</b> Function-call overhead; manual error recovery; fails on non-LL(1) grammars.</li>
+  </ul>
+
+  <h3><span class="num">3</span>LL(1) Predictive Parsing</h3>
+  <ul>
+    <li><b>How it works:</b> Non-recursive, table-driven parser using an explicit stack, input buffer, and parsing table <code>M[A, a]</code> built from <code>FIRST</code> and <code>FOLLOW</code> sets.</li>
+    <li><b>Conditions:</b> Grammar must be unambiguous, free of left recursion, left-factored, and have no multiply-defined entries in <code>M[A, a]</code>.</li>
+    <li><b>Strengths:</b> Fast <b>O(n)</b> linear time, zero backtracking, clean table-driven error recovery.</li>
+    <li><b>Limitations:</b> Covers a smaller class of grammars than LR parsers; removing left recursion alters grammar structure.</li>
+  </ul>
+
+  <table class="hand">
+    <tr><th>Feature</th><th>Backtracking</th><th>Recursive Descent</th><th>LL(1) Predictive</th></tr>
+    <tr><td><b>Backtracking?</b></td><td>Yes</td><td>No (if LL(1))</td><td>No</td></tr>
+    <tr><td><b>Implementation</b></td><td>Trial &amp; error</td><td>Recursive functions</td><td>Explicit stack + Table M</td></tr>
+    <tr><td><b>Speed</b></td><td>Slow (exponential)</td><td>Fast O(n)</td><td>Fastest O(n)</td></tr>
+  </table>
+</section>
+
+<!-- ============================ C5 ============================ -->
+<section data-tag="C5" data-title="Operator-precedence parsing in detail" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design Handbook.pdf (Unit 3, pp. 55–57); Compiler Design - All Units Notes.pdf (Unit 3, pp. 36–38)">
+  <h2 class="q-title"><span class="qn">C5</span>Explain operator-precedence parsing. Discuss precedence relations, parser operation, and the advantages and limitations of this technique.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+
+  <div class="def" data-label="Operator Grammar">
+    An <span class="hl">operator-precedence parser</span> is a bottom-up shift-reduce parser for <span class="hl">operator grammars</span> — grammars where no production has <code>ε</code> on the RHS and no two non-terminals appear side by side (e.g., <code>E → E + E | E * E | id</code>).
+  </div>
+
+  <h3><span class="num">1</span>Precedence Relations &amp; Precedence Functions</h3>
+  <p>Three disjoint relations are defined between pairs of terminals <code>a, b</code>:</p>
+  <ul>
+    <li><code>a &lt;· b</code> : <code>a</code> yields precedence to <code>b</code> (shift <code>b</code>).</li>
+    <li><code>a ·= b</code> : <code>a</code> has the same precedence as <code>b</code> (e.g., <code>( ·= )</code>).</li>
+    <li><code>a ·&gt; b</code> : <code>a</code> takes precedence over <code>b</code> (reduce handle).</li>
+  </ul>
+  <p>To avoid storing an <code>n × n</code> table (<code>O(n²)</code> space), relations can be encoded using two integer <b>precedence functions</b> <code>f(a)</code> and <code>g(b)</code> such that <code>f(a) &lt; g(b)</code> when <code>a &lt;· b</code>, <code>f(a) = g(b)</code> when <code>a ·= b</code>, and <code>f(a) &gt; g(b)</code> when <code>a ·&gt; b</code>.</p>
+
+  <h3><span class="num">2</span>Precedence Table &amp; Worked Parse (<code>id + id * id</code>)</h3>
+  <table class="hand">
+    <tr><th></th><th>id</th><th>+</th><th>*</th><th>$</th></tr>
+    <tr><td><b>id</b></td><td>—</td><td>·&gt;</td><td>·&gt;</td><td>·&gt;</td></tr>
+    <tr><td><b>+</b></td><td>&lt;·</td><td>·&gt;</td><td>&lt;·</td><td>·&gt;</td></tr>
+    <tr><td><b>*</b></td><td>&lt;·</td><td>·&gt;</td><td>·&gt;</td><td>·&gt;</td></tr>
+    <tr><td><b>$</b></td><td>&lt;·</td><td>&lt;·</td><td>&lt;·</td><td>Accept</td></tr>
+  </table>
+
+  <h3><span class="num">3</span>Parser Operation (Algorithm)</h3>
+  <ol>
+    <li>Let <code>a</code> be the topmost terminal on the stack and <code>b</code> be the current input symbol.</li>
+    <li>If <code>a &lt;· b</code> or <code>a ·= b</code>: <b>shift</b> <code>b</code> onto the stack and advance the input pointer.</li>
+    <li>If <code>a ·&gt; b</code>: <b>reduce</b> — pop stack symbols until the topmost terminal <code>c</code> satisfies <code>c &lt;·</code> the most recently popped terminal; that popped handle is reduced.</li>
+    <li>If both stack and input contain only <code>$</code>, <b>accept</b>; otherwise call error recovery.</li>
+  </ol>
+
+  <h3><span class="num">4</span>Advantages &amp; Limitations</h3>
+  <div class="grid2">
+    <div>
+      <b>Advantages:</b>
+      <ul>
+        <li>Simple, fast, and easy to implement by hand.</li>
+        <li>Can parse <b>ambiguous expression grammars</b> directly once precedence rules are given.</li>
+      </ul>
+    </div>
+    <div>
+      <b>Limitations:</b>
+      <ul>
+        <li>Cannot easily distinguish unary vs. binary operators using the same symbol (e.g., unary <code>-</code> vs binary <code>-</code>).</li>
+        <li>Cannot handle <code>ε</code>-productions or non-operator grammars.</li>
+        <li>Covers a much smaller class of grammars than LR parsers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ C6 ============================ -->
+<section data-tag="C6" data-title="Intermediate code generation and comparison of forms" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 5, pp. 53–54); Compiler Design Handbook.pdf (pp. 83–86); Unit-5.pdf (pp. 3–8)">
+  <h2 class="q-title"><span class="qn">C6</span>Explain intermediate code generation and compare AST, Polish notation, and three-address code. Illustrate the forms using a suitable expression.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 5 · Intermediate Code Generation</span></div>
+
+  <div class="def" data-label="Why Intermediate Code?">
+    <span class="hl">Intermediate code generation</span> translates the syntax tree into a machine-independent intermediate representation (IR) that sits between the front end and the back end.
+  </div>
+
+  <h3><span class="num">1</span>Benefits of Intermediate Code</h3>
+  <ul>
+    <li><b>Portability / Retargeting:</b> To support <i>m</i> languages on <i>n</i> machines, using a shared IR needs only <i>m</i> front ends + <i>n</i> back ends (instead of <i>m × n</i> compilers).</li>
+    <li><b>Machine-independent optimization:</b> Optimizers can improve the IR before target code generation.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Three Intermediate Forms Illustrated on <code>a := b * -c + b * -c</code></h3>
+  <figure class="fig">
+    <svg viewBox="0 0 600 175">
+      <text x="145" y="18" text-anchor="middle" class="t-b">1. Abstract Syntax Tree (AST)</text>
+      <text x="145" y="42" text-anchor="middle">:=</text>
+      <path class="sk-thin" d="M135 48 L85 75"/><path class="sk-thin" d="M155 48 L205 75"/>
+      <text x="80" y="90" text-anchor="middle">a</text><text x="208" y="90" text-anchor="middle">+</text>
+      <path class="sk-thin" d="M198 96 L155 122"/><path class="sk-thin" d="M218 96 L260 122"/>
+      <text x="152" y="136" text-anchor="middle">*</text><text x="262" y="136" text-anchor="middle">*</text>
+      <path class="sk-thin" d="M145 142 L125 162"/><path class="sk-thin" d="M159 142 L178 162"/>
+      <text x="120" y="172" text-anchor="middle" class="t-xs">b</text><text x="182" y="172" text-anchor="middle" class="t-xs">-c</text>
+      <path class="sk-thin" d="M255 142 L235 162"/><path class="sk-thin" d="M269 142 L288 162"/>
+      <text x="230" y="172" text-anchor="middle" class="t-xs">b</text><text x="292" y="172" text-anchor="middle" class="t-xs">-c</text>
+
+      <path class="sk-dash" d="M325 10 V165"/>
+      <text x="465" y="25" text-anchor="middle" class="t-b">2. Polish &amp; 3. TAC</text>
+      <text x="345" y="55" class="t-s"><b>Polish (Postfix):</b></text>
+      <text x="345" y="75" class="t-xs">a b c uminus * b c uminus * + assign</text>
+      <text x="345" y="108" class="t-s"><b>Three-Address Code:</b></text>
+      <text x="345" y="128" class="t-xs">t1 = -c ; t2 = b * t1</text>
+      <text x="345" y="145" class="t-xs">t3 = -c ; t4 = b * t3</text>
+      <text x="345" y="162" class="t-xs">t5 = t2 + t4 ; a = t5</text>
+    </svg>
+    <figcaption data-n="C6.1">AST, Polish notation, and Three-Address Code for a := b * -c + b * -c</figcaption>
+  </figure>
+
+  <h3><span class="num">3</span>Detailed Comparison</h3>
+  <table class="hand">
+    <tr><th>Criterion</th><th>Abstract Syntax Tree (AST)</th><th>Polish (Postfix) Notation</th><th>Three-Address Code (TAC)</th></tr>
+    <tr><td><b>Structure</b></td><td>Tree: operators at internal nodes, operands at leaves.</td><td>Linear string: operands precede their operator; no parentheses.</td><td>Linear sequence of <code>a := b op c</code> instructions.</td></tr>
+    <tr><td><b>Temporaries</b></td><td>Implicit in tree edges.</td><td>Implicit on an evaluation stack.</td><td>Explicit compiler temporaries (<code>t1, t2…</code>).</td></tr>
+    <tr><td><b>Control flow</b></td><td>Requires extra node types for loops/branches.</td><td>Awkward for jumps and branches.</td><td>Supports <code>goto</code>, <code>if relop goto</code>, and calls directly.</td></tr>
+    <tr><td><b>Best use</b></td><td>High-level semantic checks &amp; type checking.</td><td>Simple expression evaluation.</td><td>Machine-independent optimization &amp; code generation.</td></tr>
+  </table>
+  <div class="remember">Always use <code>a := b * -c + b * -c</code> from Unit 5 — it shows AST, Postfix, and TAC side by side!</div>
+</section>
+
+<!-- ============================ C7 ============================ -->
+<section data-tag="C7" data-title="Finite automata and regular expressions in detail" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design Handbook.pdf (pp. 17–27); Unit-2 - Lexical Analyzer.pdf (pp. 16–24, 40–44); Compiler Design - All Units Notes.pdf (pp. 12–19)">
+  <h2 class="q-title"><span class="qn">C7</span>Discuss finite automata and regular expressions in detail. Explain structural representations, the central concepts of automata theory, algebraic laws, applications of regular expressions, and conversion of regular expressions into finite automata.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <h3><span class="num">1</span>Central Concepts of Automata Theory</h3>
+  <ul>
+    <li><b>Alphabet (Σ):</b> Finite non-empty set of symbols (e.g., <code>Σ = {0, 1}</code>).</li>
+    <li><b>String:</b> Finite sequence of symbols over Σ (e.g., <code>"0101"</code>; empty string <code>ε</code> has length 0). Parts of a string include prefix, suffix, substring, and subsequence.</li>
+    <li><b>Language (L):</b> Set of strings over Σ. Language operations: <b>Union</b> (<code>L ∪ M</code>), <b>Concatenation</b> (<code>LM</code>), <b>Kleene Closure</b> (<code>L*</code>, 0 or more times), and <b>Positive Closure</b> (<code>L<sup>+</sup></code>, 1 or more times).</li>
+  </ul>
+
+  <h3><span class="num">2</span>Structural Representations of Finite Automata</h3>
+  <p>A Finite Automaton is a 5-tuple <code>M = (S, Σ, δ, s<sub>0</sub>, F)</code> (states, alphabet, transition function, start state, accepting states), drawn as a <b>transition diagram</b> (double circle = accepting) or written as a <b>transition table</b>. An <b>NFA</b> allows multiple edges per symbol and <code>ε</code>-transitions; a <b>DFA</b> has exactly one edge per symbol from each state.</p>
+
+  <h3><span class="num">3</span>Regular Expressions, Algebraic Laws &amp; Applications</h3>
+  <ul>
+    <li><b>RE Rules:</b> <code>∅, ε, a ∈ Σ</code> are REs; if <code>r, s</code> are REs then <code>r|s</code>, <code>rs</code>, <code>r*</code>, and <code>(r)</code> are REs (precedence: <code>* &gt; concat &gt; |</code>).</li>
+    <li><b>Algebraic Laws:</b> Follow from set operations on languages — Commutativity (<code>r|s = s|r</code>), Associativity, Identity (<code>r|∅ = r</code>, <code>rε = r</code>), Annihilator (<code>r∅ = ∅</code>), Distributivity (<code>r(s|t) = rs|rt</code>), and Closure identities (<code>(r*)* = r*</code>, <code>ε* = ε</code>). These simplify expressions and shrink automata.</li>
+    <li><b>Applications:</b> Token specification in compilers (Lex/Flex), pattern matching in text editors, and input validation.</li>
+  </ul>
+
+  <h3><span class="num">4</span>Converting Regular Expressions into Finite Automata (Thompson's Construction)</h3>
+  <p>Build sub-NFAs recursively for <code>ε</code>, <code>a</code>, <code>s|t</code> (parallel <code>ε</code> branches), <code>st</code> (series connection), and <code>s*</code> (<code>ε</code>-bypass + loopback), then optionally apply <b>subset construction</b> (<code>ε-closure(move(T, a))</code>) to obtain a deterministic DFA.</p>
+</section>
+
+<!-- ============================ C8 ============================ -->
+<section data-tag="C8" data-title="Three-address code in detail (Quadruples, Triples, Indirect Triples)" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 5, pp. 54–56); Unit-5 - Intermediate Code Generation.pdf (pp. 7–14)">
+  <h2 class="q-title"><span class="qn">C8</span>Describe three-address code in detail. Explain its statement types and implementation using quadruples, triples, or indirect triples.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 5 · Intermediate Code Generation</span></div>
+
+  <div class="def" data-label="Definition">
+    <span class="hl">Three-address code (TAC)</span> is a sequence of intermediate instructions of the general form <code>a := b op c</code>, where at most three operands (two sources, one result) appear in any statement.
+  </div>
+
+  <h3><span class="num">1</span>Statement Types in Three-Address Code</h3>
+  <ol>
+    <li><b>Binary assignment:</b> <code>x := y op z</code> &nbsp;|&nbsp; <b>Unary assignment:</b> <code>x := op y</code> &nbsp;|&nbsp; <b>Copy:</b> <code>x := y</code>.</li>
+    <li><b>Jumps:</b> Unconditional <code>goto L</code> and conditional <code>if x relop y goto L</code>.</li>
+    <li><b>Procedure calls:</b> <code>param x</code>, <code>call p, n</code>, <code>return y</code>.</li>
+    <li><b>Indexed &amp; pointer statements:</b> <code>x := y[i]</code>, <code>x[i] := y</code>, <code>x := &amp;y</code>, <code>x := *y</code>, <code>*x := y</code>.</li>
+  </ol>
+
+  <h3><span class="num">2</span>Three Implementations for <code>x := -a * b + -a * b</code></h3>
+  <p>First, write the TAC: <code>(0) t1 = -a</code>, <code>(1) t2 = t1 * b</code>, <code>(2) t3 = -a</code>, <code>(3) t4 = t3 * b</code>, <code>(4) t5 = t2 + t4</code>, <code>(5) x = t5</code>.</p>
+  <table class="hand">
+    <tr><th>#</th><th>Quadruples (op, arg1, arg2, res)</th><th>Triples (op, arg1, arg2)</th><th>Indirect Triples (Ptr → Triple)</th></tr>
+    <tr><td>(0)</td><td>(uminus, a, —, t1)</td><td>(uminus, a, —)</td><td>(0) → (11) (uminus, a, —)</td></tr>
+    <tr><td>(1)</td><td>(*, t1, b, t2)</td><td>(*, (0), b)</td><td>(1) → (12) (*, (11), b)</td></tr>
+    <tr><td>(2)</td><td>(uminus, a, —, t3)</td><td>(uminus, a, —)</td><td>(2) → (13) (uminus, a, —)</td></tr>
+    <tr><td>(3)</td><td>(*, t3, b, t4)</td><td>(*, (2), b)</td><td>(3) → (14) (*, (13), b)</td></tr>
+    <tr><td>(4)</td><td>(+, t2, t4, t5)</td><td>(+, (1), (3))</td><td>(4) → (15) (+, (12), (14))</td></tr>
+    <tr><td>(5)</td><td>(:=, t5, —, x)</td><td>(:=, x, (4))</td><td>(5) → (16) (:=, x, (15))</td></tr>
+  </table>
+
+  <h3><span class="num">3</span>Comparison of the Three Representations</h3>
+  <ul>
+    <li><b>Quadruples:</b> Explicit <code>result</code> field; easy to move statements during optimization, but temporaries occupy symbol-table entries.</li>
+    <li><b>Triples:</b> No <code>result</code> field (refers to statement index <code>(0), (1)…</code>); saves symbol-table space, but moving statements breaks indices.</li>
+    <li><b>Indirect Triples:</b> Uses a separate pointer array to list execution order; gives both space savings and easy reordering!</li>
+  </ul>
+</section>
+
+<!-- ============================ C9 ============================ -->
+<section data-tag="C9" data-title="Complete path from source program to optimized intermediate code" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (pp. 2–4, 53–56, 68–70, 90–93); Unit-6.pdf (pp. 6–11); Unit-8.pdf (pp. 2–5)">
+  <h2 class="q-title"><span class="qn">C9</span>Discuss the complete path from a source program to optimized intermediate code, emphasizing semantic checking, run-time considerations, and basic-block optimization.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 1, 5, 6, 7 &amp; 8 · End-to-End IR</span></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 90">
+      <rect class="sk" x="8" y="20" width="98" height="44" rx="6"/><text x="57" y="46" text-anchor="middle" class="t-xs">Lex &amp; Parse</text>
+      <path class="sk" d="M106 42 H128" marker-end="url(#arr)"/>
+      <rect class="sk" x="132" y="20" width="110" height="44" rx="6"/><text x="187" y="46" text-anchor="middle" class="t-xs">Semantic Check</text>
+      <path class="sk" d="M242 42 H264" marker-end="url(#arr)"/>
+      <rect class="sk" x="268" y="20" width="102" height="44" rx="6"/><text x="319" y="46" text-anchor="middle" class="t-xs">Run-Time Info</text>
+      <path class="sk" d="M370 42 H392" marker-end="url(#arr)"/>
+      <rect class="sk" x="396" y="20" width="82" height="44" rx="6"/><text x="437" y="46" text-anchor="middle" class="t-xs">TAC Gen</text>
+      <path class="sk" d="M478 42 H500" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="504" y="20" width="88" height="44" rx="6"/><text x="548" y="46" text-anchor="middle" class="t-xs">Block Opt</text>
+    </svg>
+    <figcaption data-n="C9.1">Complete path from source program to optimized intermediate code</figcaption>
+  </figure>
+
+  <ol>
+    <li><b>Lexical &amp; Syntax Analysis:</b> The scanner breaks the source program into tokens and records identifiers in the symbol table. The parser verifies CFG syntax and builds a parse tree.</li>
+    <li><b>Semantic Checking (Type Checking &amp; Coercion):</b> The semantic analyzer checks declarations, scope, and <span class="hl">type compatibility</span>. It catches errors like <code>5 - "abc"</code> and inserts implicit conversions (such as <code>inttofloat</code>) where needed.</li>
+    <li><b>Run-Time Considerations:</b> Declarations compute data widths (<code>int=4, real=8</code>) and relative offsets (<code>offset = offset + T.width</code>) inside <span class="hl">activation records</span>. Procedures, recursion, and dynamic objects determine whether static, stack, or heap allocation and call-by-value/reference parameter passing are used.</li>
+    <li><b>Intermediate Code Generation:</b> Syntax-directed translation schemes emit machine-independent <b>three-address code</b> (stored as quadruples, triples, or indirect triples) for declarations, assignments, arrays, and control flow.</li>
+    <li><b>Basic-Block Partitioning &amp; Optimization:</b> TAC is partitioned into <span class="hl">basic blocks</span> at leaders (first statement, jump targets, statements after jumps). Building a <b>DAG</b> per block enables <b>common sub-expression elimination</b>, <b>dead-code elimination</b>, <b>temporary renaming</b>, and <b>algebraic simplification / strength reduction</b>, yielding compact, optimized IR.</li>
+  </ol>
+</section>
+
+<!-- ============================ C10 ============================ -->
+<section data-tag="C10" data-title="SDDs, evaluation orders, and semantic translation" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 3-II, pp. 45–50); Unit-3 - Parsing Theory - Part-2.pdf (pp. 3–26)">
+  <h2 class="q-title"><span class="qn">C10</span>Explain syntax-directed definitions and evaluation orders. Discuss how syntax-directed translation supports semantic processing and translation of programming-language constructs.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 3 · Syntax-Directed Translation</span></div>
+
+  <div class="def" data-label="Syntax-Directed Definition">
+    A <span class="hl">Syntax-Directed Definition (SDD)</span> generalizes a CFG by associating <b>attributes</b> with each grammar symbol and <b>semantic rules</b> with each production.
+  </div>
+
+  <h3><span class="num">1</span>Synthesized vs. Inherited Attributes</h3>
+  <table class="hand">
+    <tr><th>Synthesized Attribute</th><th>Inherited Attribute</th></tr>
+    <tr><td>Computed from attributes of <b>children</b> in the parse tree.</td><td>Computed from attributes of <b>parent and/or siblings</b>.</td></tr>
+    <tr><td>Passes information <b>bottom-up</b> (e.g., <code>E.val</code> in expressions).</td><td>Passes information <b>top-down / left-to-right</b> (e.g., <code>L.in</code> in declarations).</td></tr>
+  </table>
+
+  <h3><span class="num">2</span>Evaluation Orders</h3>
+  <ol>
+    <li><b>Dependency Graph &amp; Topological Sort:</b> Directed edges connect every attribute <code>c<sub>i</sub></code> to <code>b</code> when <code>b = f(c<sub>1</sub>,…,c<sub>k</sub>)</code>. Any topological ordering of an acyclic dependency graph is valid.</li>
+    <li><b>S-Attributed SDDs:</b> Use only synthesized attributes; evaluated bottom-up in one pass (ideal for LR parsers).</li>
+    <li><b>L-Attributed SDDs:</b> Inherited attributes of <code>X<sub>j</sub></code> depend only on <code>A</code> and left siblings <code>X<sub>1</sub>…X<sub>j-1</sub></code>; evaluated in one left-to-right depth-first pass (ideal for LL parsers).</li>
+  </ol>
+
+  <h3><span class="num">3</span>Translating Programming-Language Constructs</h3>
+  <ul>
+    <li><b>Type Declarations (Inherited):</b> In <code>D → T L { L.in = T.type }</code>, <code>L → L<sub>1</sub>, id { L<sub>1</sub>.in = L.in; addtype(id.entry, L.in) }</code>, inherited <code>.in</code> distributes the type to every variable in the declaration list.</li>
+    <li><b>Syntax Trees &amp; TAC (Synthesized):</b> Translation schemes embed <code>{ ... }</code> semantic actions using <code>mknode(op, left, right)</code> / <code>mkleaf</code> to build ASTs, or <code>newtemp()</code> / <code>gen()</code> to emit three-address code and compute memory offsets (<code>offset = offset + T.width</code>).</li>
+  </ul>
+</section>
+
+<!-- ============================ C11 ============================ -->
+<section data-tag="C11" data-title="LR parsing and comparison of SLR, CLR, and LALR" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 39–43, Fig. 3.1.6); Compiler Design Handbook.pdf (pp. 58–72)">
+  <h2 class="q-title"><span class="qn">C11</span>Discuss LR parsing and compare SLR, canonical LR (CLR), and LALR parsers. Explain the basic construction and operation of LR parsing tables.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+
+  <div class="def" data-label="LR(k) Parsing">
+    <span class="hl">LR(k) parsing</span> is the most powerful non-backtracking shift-reduce bottom-up parsing method. <b>L</b> = left-to-right scan, <b>R</b> = rightmost derivation in reverse, <b>k</b> = number of lookahead symbols.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 120">
+      <rect class="sk" x="20" y="18" width="130" height="36" rx="6"/><text x="85" y="41" text-anchor="middle" class="t-s">Input (a1 a2 $)</text>
+      <path class="sk" d="M150 36 H225" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="230" y="14" width="150" height="48" rx="8"/><text x="305" y="36" text-anchor="middle" class="t-b">LR Parsing</text><text x="305" y="53" text-anchor="middle" class="t-b">Program</text>
+      <path class="sk" d="M380 36 H455" marker-end="url(#arr)"/><text x="515" y="41" text-anchor="middle" class="t-s">Output</text>
+      <rect class="sk" x="45" y="78" width="110" height="32" rx="6"/><text x="100" y="99" text-anchor="middle" class="t-s">Stack ($ S0)</text>
+      <path class="sk-thin" d="M155 94 H265 V64" marker-end="url(#arr)"/>
+      <rect class="sk" x="340" y="78" width="160" height="32" rx="6"/><text x="420" y="99" text-anchor="middle" class="t-s">Action &amp; Goto Table</text>
+      <path class="sk-thin" d="M340 94 H305 V64" marker-end="url(#arr)"/>
+    </svg>
+    <figcaption data-n="C11.1">Model of an LR parser (Fig. 3.1.6 of notes)</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>Operation of an LR Parser</h3>
+  <p>The driver looks up <code>Action[top_state, lookahead]</code>: (1) <b>Shift <i>j</i></b> pushes the input symbol and state <i>j</i>; (2) <b>Reduce <i>A → β</i></b> pops <code>|β|</code> symbols/states, reads <code>Goto[new_top, A]</code>, and pushes <i>A</i> and that state; (3) <b>Accept</b> finishes; (4) <b>Error</b> calls error recovery.</p>
+
+  <h3><span class="num">2</span>Basic Construction of LR Parsing Tables</h3>
+  <ol>
+    <li>Create the <b>augmented grammar</b> by adding <code>S' → S</code>.</li>
+    <li>Build the canonical collection of item sets (<code>I<sub>0</sub>, I<sub>1</sub>, …</code>) using <code>closure(I)</code> and <code>goto(I, X)</code>.</li>
+    <li>Fill <code>Action</code> and <code>Goto</code>:
+      <ul>
+        <li>If <code>A → α.aβ ∈ I<sub>i</sub></code> and <code>goto(I<sub>i</sub>, a) = I<sub>j</sub></code>: set <code>Action[i, a] = shift j</code>.</li>
+        <li>If <code>A → α. ∈ I<sub>i</sub></code>: set <code>Action[i, a] = reduce A → α</code> (for <code>a ∈ FOLLOW(A)</code> in SLR, or exact lookahead <code>a</code> in CLR/LALR).</li>
+        <li>If <code>S' → S. ∈ I<sub>i</sub></code>: set <code>Action[i, $] = accept</code>.</li>
+        <li>For non-terminal <code>A</code>, if <code>goto(I<sub>i</sub>, A) = I<sub>j</sub></code>: set <code>Goto[i, A] = j</code>.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3><span class="num">3</span>Comparison: SLR vs. CLR vs. LALR</h3>
+  <table class="hand">
+    <tr><th>Feature</th><th>SLR(1)</th><th>CLR(1)</th><th>LALR(1)</th></tr>
+    <tr><td><b>Items</b></td><td>LR(0) items</td><td>LR(1) items with lookahead</td><td>Merged LR(1) items with same core</td></tr>
+    <tr><td><b>Table size</b></td><td>Smallest</td><td>Largest</td><td>Same as SLR</td></tr>
+    <tr><td><b>Parsing power</b></td><td>Weakest (most conflicts)</td><td><b>Strongest</b> (all LR(1) grammars)</td><td>Between SLR &amp; CLR (industry standard)</td></tr>
+  </table>
+</section>
+
+<!-- ============================ C12 ============================ -->
+<section data-tag="C12" data-title="Error detection, recovery, and symbol table in front end" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 4, pp. 51–52; Unit 1, p. 5); Compiler Design Handbook.pdf (pp. 96–105)">
+  <h2 class="q-title"><span class="qn">C12</span>Explain error detection and recovery in language processing. Discuss the role of a symbol table and describe how these facilities support the compiler front end.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 1 &amp; 4 · Error Recovery &amp; Symbol Table</span></div>
+
+  <h3><span class="num">1</span>Types of Errors in Language Processing</h3>
+  <ol>
+    <li><b>Lexical errors:</b> Illegal characters, misspelled keywords, or unclosed string constants.</li>
+    <li><b>Syntax errors:</b> Missing semicolons, unbalanced parentheses, or misplaced operators (detected by parser).</li>
+    <li><b>Semantic errors:</b> Type mismatches (<code>5 - "abc"</code>), undeclared variables, or wrong argument counts.</li>
+  </ol>
+
+  <h3><span class="num">2</span>Four Error Recovery Strategies</h3>
+  <table class="hand">
+    <tr><th>Strategy</th><th>How it works</th></tr>
+    <tr><td><b>1. Panic Mode</b></td><td>Discards input tokens one by one until a synchronizing token (like <code>;</code> or <code>end</code>) is found. Simple and never loops infinitely.</td></tr>
+    <tr><td><b>2. Phrase-Level</b></td><td>Makes a local edit on the remaining input (e.g., inserting a missing <code>;</code> or deleting an extra comma) so parsing can continue.</td></tr>
+    <tr><td><b>3. Error Productions</b></td><td>Augments the grammar with rules for common mistakes so the parser can catch them and print a helpful message.</td></tr>
+    <tr><td><b>4. Global Correction</b></td><td>Finds the minimum number of edits to turn the invalid input into a valid program (theoretically optimal, too expensive in practice).</td></tr>
+  </table>
+
+  <h3><span class="num">3</span>Role of the Symbol Table</h3>
+  <ul>
+    <li>A central data structure storing every identifier's <b>name, data type, scope, storage class, and memory offset</b> (e.g., <code>&lt;salary, int, static&gt;</code>).</li>
+    <li>Supports <code>insert()</code> and <code>lookup()</code> (typically via hash tables or linked lists).</li>
+  </ul>
+
+  <h3><span class="num">4</span>How They Support the Compiler Front End</h3>
+  <p>The <b>Error Handler</b> prevents the front end from crashing on the first mistake and lets it report multiple errors in one pass. The <b>Symbol Table</b> lets the scanner record identifiers, lets the parser/semantic analyzer verify declarations, scope, and type compatibility, and feeds offsets to intermediate code generation.</p>
+</section>
+
+<!-- ============================ C13 ============================ -->
+<section data-tag="C13" data-title="Construct and explain an FA-based token recognizer" data-group="Set C · 10 Marks (1–20)" data-src="Unit-2 - Lexical Analyzer.pdf (pp. 34–37); Compiler Design - All Units Notes.pdf (Unit 2, pp. 15–16)">
+  <h2 class="q-title"><span class="qn">C13</span>Construct and explain a finite-automaton-based token recognizer for a suitable set of tokens. Describe how the recognizer processes input and identifies lexemes.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 2 · Lexical Analysis</span></div>
+
+  <p>Let us construct a finite-automaton (transition-diagram) recognizer for two common token sets from the notes: <b>Relational Operators (<code>relop</code>)</b> and <b>Identifiers / Keywords (<code>id</code>)</b>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 220">
+      <text x="15" y="18" class="t-b">A. Relational Operators (relop)</text>
+      <circle class="sk" cx="45" cy="82" r="18"/><text x="45" y="87" text-anchor="middle">0</text>
+      <path class="sk" d="M63 75 L135 42" marker-end="url(#arr)"/><text x="92" y="51" class="t-s">&lt;</text>
+      <circle class="sk" cx="155" cy="37" r="18"/><text x="155" y="42" text-anchor="middle">1</text>
+      <path class="sk" d="M173 33 H245" marker-end="url(#arr)"/><text x="208" y="27" class="t-s">=</text>
+      <circle class="sk" cx="265" cy="33" r="15"/><circle class="sk-thin" cx="265" cy="33" r="11"/><text x="265" y="38" text-anchor="middle">2</text><text x="330" y="38" class="t-xs">return (relop, LE)</text>
+
+      <path class="sk" d="M172 45 L245 68" marker-end="url(#arr)"/><text x="210" y="52" class="t-s">&gt;</text>
+      <circle class="sk" cx="265" cy="72" r="15"/><circle class="sk-thin" cx="265" cy="72" r="11"/><text x="265" y="77" text-anchor="middle">3</text><text x="330" y="77" class="t-xs">return (relop, NE)</text>
+
+      <path class="sk" d="M63 82 H135" marker-end="url(#arr)"/><text x="98" y="77" class="t-s">=</text>
+      <circle class="sk" cx="155" cy="90" r="15"/><circle class="sk-thin" cx="155" cy="90" r="11"/><text x="155" y="95" text-anchor="middle">5</text><text x="215" y="95" class="t-xs">return (relop, EQ)</text>
+
+      <path class="sk" d="M63 91 L135 130" marker-end="url(#arr)"/><text x="92" y="122" class="t-s">&gt;</text>
+      <circle class="sk" cx="155" cy="134" r="18"/><text x="155" y="139" text-anchor="middle">6</text>
+      <path class="sk" d="M173 134 H245" marker-end="url(#arr)"/><text x="208" y="128" class="t-s">=</text>
+      <circle class="sk" cx="265" cy="134" r="15"/><circle class="sk-thin" cx="265" cy="134" r="11"/><text x="265" y="139" text-anchor="middle">7</text><text x="330" y="139" class="t-xs">return (relop, GE)</text>
+      <text x="475" y="42" class="t-xs">other from 1 → 4* (LT)</text>
+      <text x="475" y="62" class="t-xs">other from 6 → 8* (GT)</text>
+
+      <path class="sk-dash" d="M15 162 H585"/>
+      <text x="15" y="180" class="t-b">B. Identifier / Keyword (letter (letter | digit)*)</text>
+      <circle class="sk" cx="65" cy="202" r="15"/><text x="65" y="207" text-anchor="middle">9</text>
+      <path class="sk" d="M80 202 H165" marker-end="url(#arr)"/><text x="122" y="196" text-anchor="middle" class="t-xs">letter</text>
+      <circle class="sk" cx="182" cy="202" r="15"/><text x="182" y="207" text-anchor="middle">10</text>
+      <path class="sk-thin" d="M174 188 C166 168, 198 168, 190 188" marker-end="url(#arr)"/><text x="182" y="170" text-anchor="middle" class="t-xs">letter | digit</text>
+      <path class="sk" d="M197 202 H285" marker-end="url(#arr)"/><text x="240" y="196" text-anchor="middle" class="t-xs">other</text>
+      <circle class="sk" cx="302" cy="202" r="15"/><circle class="sk-thin" cx="302" cy="202" r="11"/><text x="302" y="207" text-anchor="middle">11*</text>
+      <text x="435" y="207" text-anchor="middle" class="t-xs">retract(), return (getToken(), installID())</text>
+    </svg>
+    <figcaption data-n="C13.1">FA-based token recognizer for relop and id (Unit 2, pp. 16, 35)</figcaption>
+  </figure>
+
+  <h3><span class="num">1</span>How the Recognizer Processes Input &amp; Identifies Lexemes</h3>
+  <ol>
+    <li><b>Pointers initialized:</b> Both <code>lexemeBegin</code> and <code>forward</code> point to the first unread character in the input buffer.</li>
+    <li><b>Transition execution:</b> Starting at state <code>0</code>, <code>forward</code> reads characters one by one.
+      <ul>
+        <li>On <code>&lt;</code> → state <code>1</code>. Next char <code>=</code> → state <code>2</code> returns <code>(relop, LE)</code>. Next char <code>&gt;</code> → state <code>3</code> returns <code>(relop, NE)</code>.</li>
+        <li>On any <code>other</code> char → state <code>4*</code>. The <code>*</code> means <b>retract</b> <code>forward</code> by 1 character so that extra character is not lost, then return <code>(relop, LT)</code>.</li>
+      </ul>
+    </li>
+    <li><b>Identifier vs. Keyword check:</b> If state <code>0</code> fails for <code>relop</code>, the scanner resets <code>forward</code> to <code>lexemeBegin</code> and tries state <code>9</code> (identifier). State <code>10</code> loops over letters/digits until <code>other</code> leads to <code>11*</code>, retracts 1 char, checks the symbol table (keywords like <code>if, else</code> are pre-loaded), and returns either the keyword token or <code>(id, ptr)</code>.</li>
+  </ol>
+  <div class="tip">Always explain the <b><code>*</code> (retract)</b> on accepting states — examiners specifically look for how lookahead characters are put back!</div>
+</section>
+
+<!-- ============================ C14 ============================ -->
+<section data-tag="C14" data-title="Bottom-up parsing in detail" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 3, pp. 35–36); Compiler Design Handbook.pdf (pp. 52–54, 65–66)">
+  <h2 class="q-title"><span class="qn">C14</span>Explain bottom-up parsing in detail. Discuss handles, handle pruning, stack-based shift-reduce parsing, and conflicts encountered during parsing.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
+
+  <div class="def" data-label="Bottom-Up Parsing">
+    <span class="hl">Bottom-up parsing</span> builds a parse tree starting from the leaves (input tokens) and working up to the root (start symbol <code>S</code>), tracing a <span class="hl">rightmost derivation in reverse</span>.
+  </div>
+
+  <h3><span class="num">1</span>Handles &amp; Handle Pruning</h3>
+  <p>A <span class="hl">handle</span> of a right-sentential form is a substring matching the RHS of a production <code>A → β</code> whose reduction to <code>A</code> represents one step along the reverse of a rightmost derivation. <span class="hl">Handle pruning</span> repeatedly replaces the handle with <code>A</code> until only the start symbol <code>S</code> remains.</p>
+
+  <h3><span class="num">2</span>Stack-Based Shift-Reduce Parsing</h3>
+  <p>Uses a stack (initialized to <code>$</code>) and an input buffer (ending in <code>$</code>) with four actions: <b>Shift</b> (push next input token), <b>Reduce</b> (pop handle <code>β</code>, push <code>A</code>), <b>Accept</b> (<code>$S</code> on stack, <code>$</code> in input), and <b>Error</b>.</p>
+  <table class="hand">
+    <tr><th>Stack</th><th>Input</th><th>Action (Grammar: E → E+E | E*E | id)</th></tr>
+    <tr><td>$</td><td>id1 + id2 * id3 $</td><td>Shift id1</td></tr>
+    <tr><td>$ id1</td><td>+ id2 * id3 $</td><td>Reduce E → id (handle: id1)</td></tr>
+    <tr><td>$ E + id2</td><td>* id3 $</td><td>Reduce E → id (handle: id2)</td></tr>
+    <tr><td>$ E + E * id3</td><td>$</td><td>Reduce E → id (handle: id3)</td></tr>
+    <tr><td>$ E + E * E</td><td>$</td><td>Reduce E → E * E, then E → E + E → <b>Accept</b></td></tr>
+  </table>
+
+  <h3><span class="num">3</span>Conflicts Encountered During Parsing</h3>
+  <ul>
+    <li><b>Shift-Reduce (SR) Conflict:</b> Parser cannot decide whether to shift the next input symbol or reduce the handle on top of the stack (e.g., <code>E → E + E | E * E | id</code> or dangling-else).</li>
+    <li><b>Reduce-Reduce (RR) Conflict:</b> Two different completed productions match on the stack top with the same lookahead, so the parser cannot choose which rule to reduce by.</li>
+  </ul>
+</section>
+
+<!-- ============================ C15 ============================ -->
+<section data-tag="C15" data-title="Code generation and code optimization" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 8, pp. 89–96); Unit-8 - Code Generation.pdf (pp. 9, 36–43)">
+  <h2 class="q-title"><span class="qn">C15</span>Explain code generation and code optimization. Discuss DAG representation of basic blocks, optimization of basic blocks, register allocation, and register assignment.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 7 &amp; 8 · Optimization &amp; Code Generation</span></div>
+
+  <h3><span class="num">1</span>Code Optimization &amp; Code Generation</h3>
+  <p><b>Code optimization</b> improves intermediate code so the target program runs faster or uses less memory without changing its output. <b>Code generation</b> translates the optimized IR into target machine instructions, handling instruction selection, evaluation order, and register usage.</p>
+
+  <h3><span class="num">2</span>DAG Representation of Basic Blocks</h3>
+  <p>A <span class="hl">DAG</span> represents computations inside a basic block: leaves are initial values, interior nodes are operators, and identical sub-expressions share one node (e.g., <code>4 * i</code> computed twice in a loop shares one <code>*</code> node labeled <code>t1, t3</code>). DAGs reveal common sub-expressions, live values on exit, and dead code.</p>
+
+  <h3><span class="num">3</span>Optimization of Basic Blocks</h3>
+  <ul>
+    <li><b>Structure-preserving transformations:</b> Common sub-expression elimination (reuse <code>a-d</code>), dead-code elimination (drop unused assignments), renaming temporaries, and interchanging independent statements.</li>
+    <li><b>Algebraic transformations:</b> Remove identities (<code>x + 0</code>, <code>x * 1</code>) and apply strength reduction (<code>x ** 2 → x * x</code>).</li>
+  </ul>
+
+  <h3><span class="num">4</span>Register Allocation &amp; Register Assignment</h3>
+  <ul>
+    <li><b>Register Allocation (Which variables?):</b> Selects variables to keep in registers using loop usage counts (<code>∑ (use(x,B) + 2·live(x,B))</code>) or <b>graph coloring</b> on an interference graph.</li>
+    <li><b>Register Assignment (Which exact register?):</b> Maps each allocated variable to a specific physical register (<code>R0, R1, …</code>). In nested loops, variables allocated in inner loop <code>L2</code> are loaded on entry to <code>L2</code> and stored on exit.</li>
+  </ul>
+</section>
+
+<!-- ============================ C16 ============================ -->
+<section data-tag="C16" data-title="Run-time environment, type checking, and storage allocation" data-group="Set C · 10 Marks (1–20)" data-src="Unit-6 - Run Time Memory Management.pdf (pp. 5–11); Compiler Design - All Units Notes.pdf (pp. 68–71); Compiler Design Handbook.pdf (pp. 98–99, 105–106)">
+  <h2 class="q-title"><span class="qn">C16</span>Describe the run-time environment of a compiler. Explain type checking, storage organization, and storage allocation strategies with suitable examples.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 6 · Run-Time Environment</span></div>
+
+  <h3><span class="num">1</span>Type Checking &amp; Compile-Time Data Layout</h3>
+  <ul>
+    <li><b>Type checking</b> verifies at compile time that every operator and assignment has compatible operand types (e.g., rejecting <code>int a = 5 - "abc"</code>, or inserting <code>inttofloat</code> for mixed <code>int/real</code> math).</li>
+    <li>Using the variable's type from the symbol table (<code>int = 4</code>, <code>real = 8</code>, arrays), the compiler computes the exact size and relative offset of local data inside a procedure's activation record.</li>
+  </ul>
+
+  <h3><span class="num">2</span>Run-Time Storage Organization &amp; Activation Record</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 600 130">
+      <rect class="sk" x="15" y="20" width="85" height="62" rx="6"/><text x="57" y="55" text-anchor="middle" class="t-xs">Code Area</text>
+      <rect class="sk" x="100" y="20" width="90" height="62" rx="6"/><text x="145" y="55" text-anchor="middle" class="t-xs">Static Data</text>
+      <rect class="sk-shade" x="190" y="20" width="85" height="62" rx="6"/><text x="232" y="55" text-anchor="middle" class="t-xs">Stack →</text>
+      <rect class="sk-shade" x="275" y="20" width="85" height="62" rx="6"/><text x="317" y="55" text-anchor="middle" class="t-xs">← Heap</text>
+
+      <path class="sk-dash" d="M380 10 V120"/>
+      <text x="485" y="18" text-anchor="middle" class="t-b">Activation Record</text>
+      <rect class="sk" x="405" y="25" width="160" height="92" rx="6"/>
+      <text x="485" y="42" text-anchor="middle" class="t-xs">Return value &amp; Actual params</text>
+      <text x="485" y="59" text-anchor="middle" class="t-xs">Control link &amp; Access link</text>
+      <text x="485" y="76" text-anchor="middle" class="t-xs">Saved machine status</text>
+      <text x="485" y="93" text-anchor="middle" class="t-xs">Local variables</text>
+      <text x="485" y="110" text-anchor="middle" class="t-xs">Temporaries</text>
+    </svg>
+    <figcaption data-n="C16.1">Run-time memory layout (left) and fields of an activation record (right, Unit 6, pp. 6–8)</figcaption>
+  </figure>
+
+  <h3><span class="num">3</span>Storage Allocation Strategies with Examples</h3>
+  <table class="hand">
+    <tr><th>Strategy</th><th>How it works</th><th>Example &amp; Limitation</th></tr>
+    <tr><td><b>1. Static Allocation</b></td><td>Memory addresses are fixed at compile time; bindings never change at run time.</td><td>Global variables or Fortran-77 locals. Fast, but <b>no recursion</b> or dynamic sizes.</td></tr>
+    <tr><td><b>2. Stack Allocation</b></td><td>Pushes an activation record on procedure call and pops on return (LIFO).</td><td>Recursive C function <code>fact(n)</code>. Cannot retain locals after return.</td></tr>
+    <tr><td><b>3. Heap Allocation</b></td><td>Allocates/frees variable-sized blocks in any order from the heap at run time.</td><td>Dynamic objects (<code>malloc</code> / <code>new</code>) that outlive their caller.</td></tr>
+  </table>
+</section>
+
+<!-- ============================ C17 ============================ -->
+<section data-tag="C17" data-title="Illustrative compiler front-end workflow for arithmetic expressions" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (pp. 2–4, 26–34, 45–54); Compiler Design Handbook.pdf (pp. 3–5, 48–52)">
+  <h2 class="q-title"><span class="qn">C17</span>Design a small illustrative compiler front-end workflow for arithmetic expressions. Include tokenization, grammar, parsing, syntax-directed translation, and three-address code generation.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 1–5 · Front-End Design</span></div>
+
+  <p>Let us design the complete front-end workflow for the arithmetic statement: <mark>a := b + c * 2</mark> (where <code>a, b, c</code> are <code>real</code>).</p>
+
+  <h3><span class="num">1</span>Tokenization (Lexical Analysis)</h3>
+  <p>Using regular definitions <code>letter(letter|digit)*</code> and <code>digit+</code>, the scanner produces tokens and enters <code>a, b, c</code> into the symbol table:</p>
+  <div class="calc">
+    <div>&lt;id, 1&gt;  &lt;:=&gt;  &lt;id, 2&gt;  &lt;+&gt;  &lt;id, 3&gt;  &lt;*&gt;  &lt;num, 2&gt;</div>
+  </div>
+
+  <h3><span class="num">2</span>Unambiguous Grammar (CFG)</h3>
+  <div class="calc">
+    <div>S → id := E &nbsp;&nbsp;|&nbsp;&nbsp; E → E + T | T &nbsp;&nbsp;|&nbsp;&nbsp; T → T * F | F &nbsp;&nbsp;|&nbsp;&nbsp; F → id | num | ( E )</div>
+  </div>
+
+  <h3><span class="num">3</span>Parsing (Syntax Analysis)</h3>
+  <p>Eliminating left recursion gives an LL(1) grammar (<code>E → T E'</code>, <code>E' → + T E' | ε</code>, etc.), or an SLR parser can parse it directly bottom-up. The parse tree groups <code>c * 2</code> under <code>T</code> before adding <code>b</code> under <code>E</code>.</p>
+
+  <h3><span class="num">4</span>Syntax-Directed Translation (SDT) Rules</h3>
+  <table class="hand">
+    <tr><th>Production</th><th>Semantic Action</th></tr>
+    <tr><td><code>F → id | num</code></td><td><code>{ F.place = id.entry / num.val }</code></td></tr>
+    <tr><td><code>T → T<sub>1</sub> * F</code></td><td><code>{ T.place = newtemp(); gen(T.place ':= ' T<sub>1</sub>.place ' * ' F.place); }</code></td></tr>
+    <tr><td><code>E → E<sub>1</sub> + T</code></td><td><code>{ E.place = newtemp(); gen(E.place ':= ' E<sub>1</sub>.place ' + ' T.place); }</code></td></tr>
+    <tr><td><code>S → id := E</code></td><td><code>{ gen(id.place ':= ' E.place); }</code></td></tr>
+  </table>
+
+  <h3><span class="num">5</span>Generated Three-Address Code (with Semantic <code>inttoreal</code>)</h3>
+  <div class="calc">
+    <div>t1 := inttoreal(2)</div>
+    <div>t2 := id3 * t1</div>
+    <div>t3 := id2 + t2</div>
+    <div>id1 := t3</div>
+  </div>
+  <div class="remember">5 stages in order: <b>Tokens → CFG → Parse Tree → SDT Rules → TAC</b>.</div>
+</section>
+
+<!-- ============================ C18 ============================ -->
+<section data-tag="C18" data-title="Identify basic blocks, construct DAG, and optimize" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 8, pp. 90–96); Unit-8 - Code Generation.pdf (pp. 42–43)">
+  <h2 class="q-title"><span class="qn">C18</span>Given a suitable sequence of statements, identify its basic blocks and construct a DAG. Explain the optimizations that can be applied within the blocks.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 7 &amp; 8 · Basic Blocks &amp; DAG</span></div>
+
+  <h3><span class="num">1</span>Three-Address Sequence &amp; Basic Block Partitioning (Unit 8, p. 91)</h3>
+  <div class="grid2">
+    <div class="calc">
+      <div>(1) prod := 0</div>
+      <div>(2) i := 1</div>
+      <div>(3) t1 := 4 * i</div>
+      <div>(4) t2 := a[t1]</div>
+      <div>(5) t3 := 4 * i</div>
+      <div>(6) t4 := b[t3]</div>
+    </div>
+    <div class="calc">
+      <div>(7) t5 := t2 * t4</div>
+      <div>(8) t6 := prod + t5</div>
+      <div>(9) prod := t6</div>
+      <div>(10) t7 := i + 1</div>
+      <div>(11) i := t7</div>
+      <div>(12) if i &lt;= 20 goto (3)</div>
+    </div>
+  </div>
+  <ul>
+    <li><b>Leaders:</b> Statement (1) (first statement) and Statement (3) (target of <code>goto (3)</code>).</li>
+    <li><b>Basic Block B1:</b> Statements <code>(1)–(2)</code>. &nbsp;|&nbsp; <b>Basic Block B2:</b> Statements <code>(3)–(12)</code>.</li>
+  </ul>
+
+  <h3><span class="num">2</span>DAG for Basic Block B2</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 600 185">
+      <circle class="sk" cx="150" cy="40" r="16"/><text x="150" y="45" text-anchor="middle" class="t-b">+</text><text x="195" y="45" class="t-xs">t6, prod</text>
+      <path class="sk-thin" d="M138 52 L80 85"/><path class="sk-thin" d="M162 52 L220 85"/>
+      <text x="65" y="98" text-anchor="middle" class="t-xs">prod<sub>0</sub></text>
+      <circle class="sk" cx="220" cy="95" r="16"/><text x="220" y="100" text-anchor="middle" class="t-b">*</text><text x="245" y="100" class="t-xs">t5</text>
+      <path class="sk-thin" d="M208 107 L160 135"/><path class="sk-thin" d="M232 107 L280 135"/>
+      <text x="150" y="148" text-anchor="middle" class="t-xs">a[ ] (t2)</text>
+      <text x="290" y="148" text-anchor="middle" class="t-xs">b[ ] (t4)</text>
+      <path class="sk-thin" d="M165 154 L220 172"/><path class="sk-thin" d="M275 154 L220 172"/>
+      <rect class="sk-shade" x="180" y="160" width="80" height="22" rx="4"/><text x="220" y="175" text-anchor="middle" class="t-xs">4 * i (t1, t3)</text>
+
+      <path class="sk-dash" d="M365 10 V175"/>
+      <circle class="sk" cx="460" cy="45" r="16"/><text x="460" y="50" text-anchor="middle" class="t-b">&lt;=</text><text x="515" y="50" class="t-xs">goto (3)</text>
+      <path class="sk-thin" d="M448 58 L415 95"/><path class="sk-thin" d="M472 58 L515 95"/>
+      <circle class="sk" cx="415" cy="108" r="16"/><text x="415" y="113" text-anchor="middle" class="t-b">+</text><text x="455" y="113" class="t-xs">t7, i</text>
+      <text x="520" y="113" text-anchor="middle" class="t-xs">20</text>
+      <path class="sk-thin" d="M405 122 L390 155"/><path class="sk-thin" d="M425 122 L445 155"/>
+      <text x="390" y="170" text-anchor="middle" class="t-xs">i<sub>0</sub></text><text x="445" y="170" text-anchor="middle" class="t-xs">1</text>
+    </svg>
+    <figcaption data-n="C18.1">DAG for Basic Block B2 showing shared 4 * i node (t1, t3) and merged prod, i labels</figcaption>
+  </figure>
+
+  <h3><span class="num">3</span>Optimizations Applied Within the Block</h3>
+  <ol>
+    <li><b>Common sub-expression elimination:</b> <code>4 * i</code> is computed once in <code>t1</code> and reused for <code>b[t1]</code>, eliminating <code>t3 := 4 * i</code>.</li>
+    <li><b>Copy propagation / elimination:</b> <code>prod := t6</code> and <code>i := t7</code> are folded into <code>prod := prod + t5</code> and <code>i := i + 1</code>.</li>
+    <li><b>Dead-code elimination &amp; algebraic identities:</b> Unused temporaries (<code>t3, t6, t7</code>) and identities (<code>+ 0, * 1</code>) are removed.</li>
+  </ol>
+</section>
+
+<!-- ============================ C19 ============================ -->
+<section data-tag="C19" data-title="How REs, FAs, and CFGs complement one another" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (pp. 9, 12–19, 26–28); Compiler Design Handbook.pdf (pp. 13–14, 18–27, 41–42); Unit-2.pdf (pp. 3–4, 40)">
+  <h2 class="q-title"><span class="qn">C19</span>Explain how regular expressions, finite automata, and context-free grammars complement one another in compiler construction.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 2 &amp; 3 · Formalisms in Compilers</span></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 95">
+      <rect class="sk" x="15" y="20" width="160" height="50" rx="8"/><text x="95" y="42" text-anchor="middle" class="t-b">Regular Expressions</text><text x="95" y="60" text-anchor="middle" class="t-xs">specify tokens</text>
+      <path class="sk" d="M175 45 H215" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="220" y="20" width="160" height="50" rx="8"/><text x="300" y="42" text-anchor="middle" class="t-b">Finite Automata</text><text x="300" y="60" text-anchor="middle" class="t-xs">recognize tokens (O(n))</text>
+      <path class="sk" d="M380 45 H420" marker-end="url(#arr)"/>
+      <rect class="sk" x="425" y="20" width="160" height="50" rx="8"/><text x="505" y="42" text-anchor="middle" class="t-b">Context-Free Grammar</text><text x="505" y="60" text-anchor="middle" class="t-xs">parse nested syntax</text>
+    </svg>
+    <figcaption data-n="C19.1">How RE, FA, and CFG work together in the compiler front end</figcaption>
+  </figure>
+
+  <ol>
+    <li><b>Regular Expressions (Declarative Token Specification):</b> REs concisely describe flat lexical patterns (identifiers, numbers, operators, keywords) without recursion.</li>
+    <li><b>Finite Automata (Operational Token Recognition):</b> REs are compiled via Thompson's construction + subset construction into DFAs that scan characters in <code>O(n)</code> time to emit tokens.</li>
+    <li><b>Context-Free Grammars (Hierarchical Syntax):</b> FAs cannot count or match arbitrarily nested constructs like <code>((a + b) * c)</code> or nested <code>if-else</code> blocks. CFGs handle recursive nesting and drive LL/LR parsers to build parse trees.</li>
+    <li><b>Why Combine All Three?</b> Splitting lexical rules (RE → FA) from grammatical rules (CFG → Parser) keeps the grammar clean, speeds up compilation (most time is spent scanning characters), and improves portability and error reporting.</li>
+  </ol>
+</section>
+
+<!-- ============================ C20 ============================ -->
+<section data-tag="C20" data-title="Language translators and complete compilation process" data-group="Set C · 10 Marks (1–20)" data-src="Compiler Design - All Units Notes.pdf (Unit 1, pp. 1–7, Fig. 1.2); Compiler Design Handbook.pdf (pp. 2–11)">
+  <h2 class="q-title"><span class="qn">C20</span>Describe language translators and the complete compilation process. Explain the phases of a compiler using a suitable source statement and show the information passed between phases.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 1 · Introduction to Compiler</span></div>
+
+  <h3><span class="num">1</span>Language Translators</h3>
+  <p>A <span class="hl">translator</span> converts a program written in a source language into an equivalent target language program. Major translators include: <b>Compilers</b> (translate whole high-level program to machine/assembly code), <b>Interpreters</b> (execute statement-by-statement without saving object code), <b>Assemblers</b> (assembly → machine code), and <b>Preprocessors / Linkers / Loaders</b> (cousins of a compiler).</p>
+
+  <h3><span class="num">2</span>Complete Compilation Process for <mark>a := a + b * c * 2</mark></h3>
+  <figure class="fig">
+    <svg viewBox="0 0 600 115">
+      <rect class="sk" x="10" y="15" width="90" height="36" rx="6"/><text x="55" y="38" text-anchor="middle" class="t-xs">Lexical</text>
+      <path class="sk" d="M100 33 H114" marker-end="url(#arr)"/>
+      <rect class="sk" x="116" y="15" width="90" height="36" rx="6"/><text x="161" y="38" text-anchor="middle" class="t-xs">Syntax</text>
+      <path class="sk" d="M206 33 H220" marker-end="url(#arr)"/>
+      <rect class="sk" x="222" y="15" width="90" height="36" rx="6"/><text x="267" y="38" text-anchor="middle" class="t-xs">Semantic</text>
+      <path class="sk" d="M312 33 H326" marker-end="url(#arr)"/>
+      <rect class="sk" x="328" y="15" width="84" height="36" rx="6"/><text x="370" y="38" text-anchor="middle" class="t-xs">ICG (TAC)</text>
+      <path class="sk" d="M412 33 H426" marker-end="url(#arr)"/>
+      <rect class="sk" x="428" y="15" width="80" height="36" rx="6"/><text x="468" y="38" text-anchor="middle" class="t-xs">Optimize</text>
+      <path class="sk" d="M508 33 H522" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="524" y="15" width="68" height="36" rx="6"/><text x="558" y="38" text-anchor="middle" class="t-xs">Code Gen</text>
+      <rect class="sk-shade" x="110" y="72" width="170" height="28" rx="6"/><text x="195" y="90" text-anchor="middle" class="t-xs">Symbol Table (all phases)</text>
+      <rect class="sk-shade" x="320" y="72" width="170" height="28" rx="6"/><text x="405" y="90" text-anchor="middle" class="t-xs">Error Handler (all phases)</text>
+    </svg>
+    <figcaption data-n="C20.1">Information flow across all six compiler phases</figcaption>
+  </figure>
+
+  <ol>
+    <li><b>Lexical Analysis:</b> Outputs token stream <code>id1 := id1 + id2 * id3 * 2</code> and inserts <code>a, b, c</code> into the symbol table.</li>
+    <li><b>Syntax Analysis:</b> Outputs a syntax/parse tree enforcing <code>*</code> precedence over <code>+</code>.</li>
+    <li><b>Semantic Analysis:</b> Checks types and outputs an annotated tree with <code>inttoreal(2)</code> so <code>2</code> matches real operands.</li>
+    <li><b>Intermediate Code Generation:</b> Outputs three-address code:<br>
+      <code>t1 = inttoreal(2); t2 = id3 * t1; t3 = t2 * id2; t4 = t3 + id1; id1 = t4</code></li>
+    <li><b>Code Optimization:</b> Outputs simplified TAC:<br>
+      <code>t1 = id3 * 2.0; t2 = id2 * t1; id1 = id1 + t2</code></li>
+    <li><b>Code Generation:</b> Outputs target machine instructions:<br>
+      <code>MOV id3, R1; MUL #2.0, R1; MOV id2, R2; MUL R2, R1; MOV id1, R2; ADD R2, R1; MOV R1, id1</code></li>
+  </ol>
+  <div class="remember">Always trace <code>a := a + b * c * 2</code> — it is the exact example in Unit 1 (pp. 2–4)!</div>
+</section>
+
+<!-- ============================ REVISION ============================ -->
+<section data-tag="★" data-title="Quick Revision Sheet" data-group="Revision" data-src="All Compiler Design PDFs (Units 1–8)">
+  <h2 class="q-title"><span class="qn">★</span>Quick Revision Sheet</h2>
+  <div class="q-meta"><span class="marks">revise 5 min before exam</span></div>
+  <table class="hand">
+    <tr><th>Topic</th><th>Key line to write</th></tr>
+    <tr><td>Phases (Unit 1)</td><td>Lexical → Syntax → Semantic → Intermediate Code → Optimization → Code Gen (+ Symbol Table, Error Handler)</td></tr>
+    <tr><td>Cousins (Unit 1)</td><td>Preprocessor, Assembler, Linker, Loader (P → C → A → L → L)</td></tr>
+    <tr><td>Lexical (Unit 2)</td><td>Tokens/lexemes/patterns; buffer pair + eof sentinels; RE → NFA (Thompson) → DFA (Subset)</td></tr>
+    <tr><td>CFG &amp; Ambiguity (Unit 3)</td><td>G = (V, T, P, S); LMD vs RMD; ambiguous = ≥2 parse trees for 1 string</td></tr>
+    <tr><td>Top-Down (Unit 3)</td><td>Recursive Descent &amp; LL(1) using FIRST &amp; FOLLOW; no left recursion, left-factored</td></tr>
+    <tr><td>Bottom-Up (Unit 3)</td><td>Handle pruning, Shift-Reduce, Operator Precedence, LR (SLR &lt; LALR &lt; CLR); SR &amp; RR conflicts</td></tr>
+    <tr><td>SDD (Unit 3-II)</td><td>Synthesized (bottom-up, S-attributed) vs Inherited (top-down/left, L-attributed); Dependency graph</td></tr>
+    <tr><td>Errors (Unit 4)</td><td>Lexical, Syntax, Semantic; Panic mode, Phrase-level, Error productions, Global correction</td></tr>
+    <tr><td>ICG (Unit 5)</td><td>AST, Polish (Postfix), Three-Address Code (Quadruples, Triples, Indirect Triples)</td></tr>
+    <tr><td>Run-Time (Unit 6)</td><td>Code, Static Data, Stack (Activation Records), Heap; Static vs Stack vs Heap allocation</td></tr>
+    <tr><td>Optimization &amp; Code Gen (Unit 7–8)</td><td>Basic blocks, DAGs, Common sub-expression &amp; dead-code elimination; Register Allocation vs Assignment</td></tr>
+  </table>
+</section>
+
+<!-- ============================ SOURCE INDEX ============================ -->
+<section data-tag="§" data-title="Source Notes Index" data-group="Revision">
+  <h2 class="q-title"><span class="qn">§</span>Source Notes Index</h2>
+  <div class="q-meta"><span class="marks">where every answer came from</span></div>
+  <p>Every answer in this book is taken from the PDFs in your <b>notes/compiler-design/</b> folder.</p>
+  <table class="hand">
+    <tr><th>Note (PDF)</th><th>Units &amp; Topics Covered</th></tr>
+    <tr><td>Compiler Design - All Units Notes.pdf</td><td>Units 1–8 (pp. 1–100): Phases, Cousins, Lexical, RE/NFA/DFA, CFG, LL(1), LR/SLR/CLR/LALR, SDD, Errors, TAC, Run-Time, Basic Blocks, DAG, Register Allocation</td></tr>
+    <tr><td>Compiler Design Handbook.pdf</td><td>Units 1–6 (pp. 1–107): Translators, Compiler vs Interpreter, Buffering, RE &amp; Thompson's, CFG, Operator Precedence, LR Conflicts, Polish Notation, Type Checking, Symbol Table</td></tr>
+    <tr><td>Unit-1 to Unit-8 Lecture PDFs</td><td>Unit-1 (Intro), Unit-2 (Lexical/Subset), Unit-3 (Parsing/SDD), Unit-4 (Errors), Unit-5 (ICG), Unit-6 (Run-Time Memory), Unit-7 (Optimization), Unit-8 (Code Gen &amp; DAG)</td></tr>
+  </table>
+</section>
+<!-- ============================ BACK COVER ============================ -->
+<section data-kind="raw" data-title="The End">
+<div class="page endcover">
+  <div class="cover-inner end-inner">
+    <img class="csk csk-e1" alt="" />
+    <img class="csk csk-e2" alt="" />
+    <img class="csk csk-e3" alt="" />
+    <img class="csk csk-e4" alt="" />
+    <img class="csk csk-e5" alt="" />
+
+    <div class="end-center">
+      <div class="end-title">All the <span>best!</span></div>
+      <div class="end-sub">Define → Explain → Draw → Example → Conclude.</div>
+    </div>
+
+    <div class="brand"><span class="by">Created by</span><span class="name">Ronit Kaushal</span><img class="cover-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal logo" width="112" height="46" /></div>
+  </div>
+</div>
+</section>
+
+</div>
+
+<script src="assets/lib/jquery.min.js"></script>
+<script src="assets/lib/turn.min.js?v=4"></script>
+<script src="assets/js/book.js?v=26"></script>
+</body>
+</html>

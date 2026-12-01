@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  if ("GestureEvent" in window || /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    document.documentElement.classList.add("no-rough");
+  }
+</script>
+<title>Advanced Embedded System — Exam Prep Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/webp" href="assets/img/RonitLogodark.webp" />
+<link rel="stylesheet" href="assets/css/style.css?v=27" />
+</head>
+<body data-footer="CS725 · Exam Prep Notes" data-store="aes-book-page">
+
+<div class="loader" id="loader">binding pages…</div>
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="nav-left">
+    <a class="brand" href="books.html" title="All exam books">
+      <img class="brand-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal" width="58" height="24" />
+      <span class="brand-div"></span>
+      AES Exam Book
+    </a>
+    <span class="slash">/</span>
+    <span class="pill hide-sm">5 marks each</span>
+    <span class="slash s2">/</span>
+    <span class="crumb" id="crumb">Cover</span>
+  </div>
+  <div class="nav-right">
+    <a class="btn hide-sm" href="books.html" title="Choose another exam book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>All books</a>
+    <button class="btn hide-sm" id="printBtn" title="Print / Save as PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Print
+    </button>
+    <button class="btn primary" id="tocBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      Contents <kbd style="border-color:#bbb;color:#555">T</kbd>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="book-wrap" id="bookWrap">
+    <div class="book" id="book"></div>
+  </div>
+</main>
+
+<div class="controls">
+  <button class="ctl" id="firstBtn" title="Cover (Home)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+  <button class="ctl" id="prevBtn" title="Previous page (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="counter" id="counter">—</div>
+  <button class="ctl" id="nextBtn" title="Next page (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="ctl" id="lastBtn" title="Last page (End)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg></button>
+  <button class="ctl" id="zoomBtn" title="Zoom (for small screens)"><span class="zoom-lbl" id="zoomLbl">1×</span></button>
+  <button class="ctl" id="tocBtn2" title="Contents (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+</div>
+
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> flip · click page · swipe</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Contents <button class="btn" id="closeDrawer" style="height:28px;padding:0 10px">Esc</button></h3>
+    <input class="search" id="search" placeholder="Search questions…" autocomplete="off" />
+  </div>
+  <nav class="toc" id="toc"></nav>
+</aside>
+
+<div id="measure"></div>
+
+<svg class="defs-svg" aria-hidden="true">
+  <defs>
+    <filter id="rough" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<div id="src">
+
+<section data-kind="raw" data-title="Cover">
+<div class="page cover">
+  <div class="cover-inner">
+    <div class="eyebrow">CS725 · Exam Preparation</div>
+    <h1><span>Advanced</span><span>Embedded</span></h1>
+    <div class="sub">8 questions. 5 marks each. Core syllabus notes.</div>
+    <img class="csk csk-f1" alt="" />
+    <img class="csk csk-f2" alt="" />
+    <img class="csk csk-f3" alt="" />
+    <img class="csk csk-f4" alt="" />
+    <img class="csk csk-f5" alt="" />
+    <div class="brand"><span class="by">Created by</span><span class="name">Ronit Kaushal</span><img class="cover-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal logo" width="112" height="46" /></div>
+  </div>
+</div>
+</section>
+<section data-kind="toc" data-title="Contents"></section>
+
+<section data-kind="flow" data-tag="✎" data-title="How to use this book">
+  <h2 class="q-title">How to write a 5-mark answer</h2>
+  <p class="q-meta">Read this once before you start. It takes 1 minute.</p>
+  <p>A 5-mark answer needs around <span class="hl">1.5 to 2 pages</span>. Examiners look for <b>definition + points + diagram/example + conclusion</b>. Every answer in this book follows that pattern.</p>
+  <h3>Symbols used</h3>
+  <table class="hand">
+    <tr><th>Symbol</th><th>Meaning</th></tr>
+    <tr><td>Boxed definition</td><td>Write this <b>word-for-word</b> as your first line.</td></tr>
+    <tr><td>✎ Exam tip</td><td>A small trick to get extra marks.</td></tr>
+    <tr><td>★ Remember</td><td>A one-line memory hook.</td></tr>
+    <tr><td><span class="hl">Highlighted</span></td><td>Keywords the examiner looks for.</td></tr>
+  </table>
+  <div class="remember">Define → Explain → Draw/Example → Conclude.</div>
+  <p class="small">Starter exam book for Advanced Embedded System covering definitions, real-time concepts, MCU vs MPU, I/O, interrupts, RTOS, watchdog and IoT nodes.</p>
+</section>
+
+<section data-tag="Q1" data-title="What is an Embedded System?" data-group="Unit 1 · Basics">
+  <h2 class="q-title"><span class="qn">Q1</span>What is an Embedded System?</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Introduction</span></div>
+  
+  <div class="def" data-label="Definition">
+    An <span class="hl">embedded system</span> is a specialised computer system designed to perform dedicated functions inside a larger mechanical or electrical system, often with real-time constraints.
+  </div>
+  <p><span class="ans">Ans.</span> Characteristics:</p>
+  <ul>
+    <li><b>Dedicated function</b> — not a general-purpose PC.</li>
+    <li><b>Resource constrained</b> — limited CPU, memory, power.</li>
+    <li><b>Reactive / real-time</b> — responds to sensors and events within deadlines.</li>
+    <li><b>Reliability</b> — must run for long periods without failure.</li>
+    <li><b>Hardware–software co-design</b> — MCU/SoC + firmware.</li>
+  </ul>
+  <h3>Examples</h3>
+  <p>ABS in cars, washing-machine controllers, smart watches, routers, medical monitors, industrial PLCs.</p>
+
+</section>
+
+<section data-tag="Q2" data-title="Hard vs Soft Real-Time Systems" data-group="Unit 1 · Basics">
+  <h2 class="q-title"><span class="qn">Q2</span>Hard vs Soft Real-Time Systems</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Real-time</span></div>
+  
+  <div class="def" data-label="Definition">
+    A <span class="hl">real-time system</span> must produce correct results within a specified time bound (deadline).
+  </div>
+  <table class="hand">
+    <tr><th>Type</th><th>Deadline miss</th><th>Example</th></tr>
+    <tr><td>Hard real-time</td><td>Catastrophic / useless</td><td>Airbag, pacemaker, ABS</td></tr>
+    <tr><td>Firm real-time</td><td>Result discarded; rare misses OK</td><td>Multimedia frame</td></tr>
+    <tr><td>Soft real-time</td><td>Degraded quality</td><td>UI animation, online game</td></tr>
+  </table>
+  <div class="remember">Hard = must never miss. Soft = better late than never (usually).</div>
+
+</section>
+
+<section data-tag="Q3" data-title="Microcontroller vs Microprocessor" data-group="Unit 1 · Hardware">
+  <h2 class="q-title"><span class="qn">Q3</span>Microcontroller vs Microprocessor</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · MCU vs MPU</span></div>
+  
+  <div class="def" data-label="Definition">
+    A <span class="hl">microcontroller (MCU)</span> integrates CPU, memory and peripherals on one chip for embedded control. A <span class="hl">microprocessor (MPU)</span> is mainly the CPU and needs external chips.
+  </div>
+  <table class="hand">
+    <tr><th>Point</th><th>Microcontroller</th><th>Microprocessor</th></tr>
+    <tr><td>Integration</td><td>CPU + RAM/ROM + I/O on-chip</td><td>CPU only (typically)</td></tr>
+    <tr><td>Cost / power</td><td>Lower for dedicated tasks</td><td>Higher system cost</td></tr>
+    <tr><td>Use</td><td>Embedded control</td><td>PCs, servers, complex OS</td></tr>
+    <tr><td>Design</td><td>Fewer external parts</td><td>Needs external memory/peripherals</td></tr>
+  </table>
+
+</section>
+
+<section data-tag="Q4" data-title="Sensors and Actuators" data-group="Unit 2 · I/O">
+  <h2 class="q-title"><span class="qn">Q4</span>Sensors and Actuators</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Interfacing</span></div>
+  
+  <div class="def" data-label="Definition">
+    A <span class="hl">sensor</span> converts a physical quantity into an electrical signal. An <span class="hl">actuator</span> converts an electrical command into physical action.
+  </div>
+  <ul>
+    <li><b>Sensors:</b> temperature (thermistor/LM35), light (LDR/photodiode), accelerometer, pressure, proximity.</li>
+    <li><b>Actuators:</b> motors, relays, solenoids, LEDs, buzzers, servos.</li>
+  </ul>
+  <p>Typical embedded loop: <b>Sense → Process → Actuate → Feedback</b>.</p>
+  <div class="tip">✎ Draw a block diagram: Sensor → ADC → MCU → Driver → Actuator.</div>
+
+</section>
+
+<section data-tag="Q5" data-title="Interrupts in Embedded Systems" data-group="Unit 2 · Internals">
+  <h2 class="q-title"><span class="qn">Q5</span>Interrupts in Embedded Systems</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Interrupts</span></div>
+  
+  <div class="def" data-label="Definition">
+    An <span class="hl">interrupt</span> is an asynchronous event that temporarily stops the main program so the CPU can run an Interrupt Service Routine (ISR).
+  </div>
+  <ol>
+    <li>Event occurs (timer, GPIO edge, UART RX).</li>
+    <li>CPU finishes current instruction (usually), saves context.</li>
+    <li>Jumps to ISR / vector.</li>
+    <li>ISR handles event quickly.</li>
+    <li>Restores context and resumes main program.</li>
+  </ol>
+  <div class="remember">Keep ISRs short. Heavy work belongs in the main loop / RTOS task.</div>
+
+</section>
+
+<section data-tag="Q6" data-title="RTOS — Need and Basic Concepts" data-group="Unit 3 · Software">
+  <h2 class="q-title"><span class="qn">Q6</span>RTOS — Need and Basic Concepts</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · RTOS</span></div>
+  
+  <div class="def" data-label="Definition">
+    A <span class="hl">Real-Time Operating System (RTOS)</span> manages tasks with predictable timing using scheduling, synchronisation and inter-task communication.
+  </div>
+  <p>Why use an RTOS in advanced embedded systems?</p>
+  <ul>
+    <li>Multiple concurrent activities (sensing, control, communication).</li>
+    <li>Priority-based scheduling for deadlines.</li>
+    <li>Cleaner design than one giant super-loop.</li>
+  </ul>
+  <h3>Core ideas to mention</h3>
+  <ul>
+    <li><b>Task / thread</b>, <b>priority</b>, <b>preemption</b></li>
+    <li><b>Semaphore / mutex</b> for shared resources</li>
+    <li><b>Queue / mailbox</b> for message passing</li>
+    <li><b>Determinism</b> and bounded latency</li>
+  </ul>
+
+</section>
+
+<section data-tag="Q7" data-title="Watchdog Timer" data-group="Unit 2 · Reliability">
+  <h2 class="q-title"><span class="qn">Q7</span>Watchdog Timer</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Reliability</span></div>
+  
+  <div class="def" data-label="Definition">
+    A <span class="hl">watchdog timer (WDT)</span> is a hardware timer that resets the system if software fails to “kick” it within a timeout — recovering from hangs.
+  </div>
+  <p>Use in safety-critical and unattended devices. Firmware must periodically refresh the WDT in the healthy path only.</p>
+
+</section>
+
+<section data-tag="Q8" data-title="IoT Embedded Node Architecture" data-group="Unit 3 · Advanced">
+  <h2 class="q-title"><span class="qn">Q8</span>IoT Embedded Node Architecture</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · IoT</span></div>
+  
+  <div class="def" data-label="Definition">
+    An <span class="hl">IoT embedded node</span> senses the environment, processes data locally, and communicates to a gateway or cloud.
+  </div>
+  <ol>
+    <li><b>Sensing layer</b> — sensors / ADC</li>
+    <li><b>Processing</b> — MCU/SoC firmware</li>
+    <li><b>Connectivity</b> — Wi-Fi, BLE, LoRa, cellular</li>
+    <li><b>Power</b> — battery, PMIC, sleep modes</li>
+    <li><b>Cloud / app</b> — dashboards, alerts, OTA updates</li>
+  </ol>
+  <div class="tip">✎ Mention power optimisation (sleep, duty cycle) for extra marks.</div>
+
+</section>
+
+<section data-kind="raw" data-title="The End">
+<div class="page endcover">
+  <div class="cover-inner end-inner">
+    <img class="csk csk-e1" alt="" />
+    <img class="csk csk-e2" alt="" />
+    <img class="csk csk-e3" alt="" />
+    <img class="csk csk-e4" alt="" />
+    <img class="csk csk-e5" alt="" />
+    <div class="end-center">
+      <div class="end-title">All the <span>best!</span></div>
+      <div class="end-sub">Define → Explain → Draw → Example → Conclude.</div>
+    </div>
+    <div class="brand"><span class="by">Created by</span><span class="name">Ronit Kaushal</span><img class="cover-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal logo" width="112" height="46" /></div>
+  </div>
+</div>
+</section>
+
+</div>
+
+<script src="assets/lib/jquery.min.js"></script>
+<script src="assets/lib/turn.min.js?v=4"></script>
+<script src="assets/js/book.js?v=26"></script>
+</body>
+</html>

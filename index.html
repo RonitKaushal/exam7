@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem 7 Exam — B.Tech IT</title>
+  <meta name="description" content="B.Tech Information Technology · Semester VII · SEE December 2026" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/webp" href="assets/img/RonitLogodark.webp" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="home-lock">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="sticker-bg" id="stickers" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-left">
+      <a class="brand" href="index.html" title="Home">
+        <img class="brand-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal" width="58" height="24" />
+        <span class="brand-div"></span>
+        Sem7 Exam
+      </a>
+      <span class="slash">/</span>
+      <span class="pill hide-sm">SEE · Dec 2026</span>
+      <span class="slash s2 hide-sm">/</span>
+      <span class="crumb hide-sm">Home</span>
+    </div>
+    <div class="nav-right">
+      <a class="btn hide-sm" href="calendar.html">Calendar</a>
+      <a class="btn primary" href="books.html">Books</a>
+      <a class="btn hide-sm" href="class-notes.html">Class notes</a>
+      <a class="btn hide-sm" href="teacher-notes.html">Teacher notes</a>
+    </div>
+  </header>
+
+  <main class="home-lock-shell" id="next-exam">
+    <section class="home-hero">
+      <div class="home-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="next-label">Next exam · starts in</span>
+      </div>
+      <h1 class="home-subject">
+        <code id="next-code">—</code>
+        <span id="next-name" data-short>Loading…</span>
+      </h1>
+      <p class="home-date" id="next-date">—</p>
+
+      <div class="countdown-hero" id="countdown" aria-live="polite">
+        <div class="cd-unit">
+          <span class="cd-value" id="cd-days">00</span>
+          <span class="cd-label">Days</span>
+        </div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-unit">
+          <span class="cd-value" id="cd-hours">00</span>
+          <span class="cd-label">Hours</span>
+        </div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-unit">
+          <span class="cd-value" id="cd-mins">00</span>
+          <span class="cd-label">Mins</span>
+        </div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-unit">
+          <span class="cd-value" id="cd-secs">00</span>
+          <span class="cd-label">Secs</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="home-quick" aria-label="Quick links">
+      <a href="calendar.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Calendar</span>
+      </a>
+      <a href="books.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Books</span>
+      </a>
+      <a href="class-notes.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Class notes</span>
+      </a>
+      <a href="teacher-notes.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>Teacher notes</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="js/exams.js"></script>
+  <script src="js/home-page.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

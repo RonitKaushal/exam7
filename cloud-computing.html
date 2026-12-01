@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  if ("GestureEvent" in window || /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    document.documentElement.classList.add("no-rough");
+  }
+</script>
+<title>Cloud Computing — Exam Prep Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/webp" href="assets/img/RonitLogodark.webp" />
+<link rel="stylesheet" href="assets/css/style.css?v=27" />
+</head>
+<body data-footer="CS727 · Exam Prep Notes" data-store="cloud-book-page">
+
+<div class="loader" id="loader">binding pages…</div>
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="nav-left">
+    <a class="brand" href="books.html" title="All exam books">
+      <img class="brand-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal" width="58" height="24" />
+      <span class="brand-div"></span>
+      Cloud Exam Book
+    </a>
+    <span class="slash">/</span>
+    <span class="pill hide-sm">5 marks each</span>
+    <span class="slash s2">/</span>
+    <span class="crumb" id="crumb">Cover</span>
+  </div>
+  <div class="nav-right">
+    <a class="btn hide-sm" href="books.html" title="Choose another exam book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>All books</a>
+    <button class="btn hide-sm" id="printBtn" title="Print / Save as PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Print
+    </button>
+    <button class="btn primary" id="tocBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      Contents <kbd style="border-color:#bbb;color:#555">T</kbd>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="book-wrap" id="bookWrap">
+    <div class="book" id="book"></div>
+  </div>
+</main>
+
+<div class="controls">
+  <button class="ctl" id="firstBtn" title="Cover (Home)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+  <button class="ctl" id="prevBtn" title="Previous page (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="counter" id="counter">—</div>
+  <button class="ctl" id="nextBtn" title="Next page (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="ctl" id="lastBtn" title="Last page (End)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg></button>
+  <button class="ctl" id="zoomBtn" title="Zoom (for small screens)"><span class="zoom-lbl" id="zoomLbl">1×</span></button>
+  <button class="ctl" id="tocBtn2" title="Contents (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+</div>
+
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> flip · click page · swipe</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Contents <button class="btn" id="closeDrawer" style="height:28px;padding:0 10px">Esc</button></h3>
+    <input class="search" id="search" placeholder="Search questions…" autocomplete="off" />
+  </div>
+  <nav class="toc" id="toc"></nav>
+</aside>
+
+<div id="measure"></div>
+
+<svg class="defs-svg" aria-hidden="true">
+  <defs>
+    <filter id="rough" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<div id="src">
+
+<section data-kind="raw" data-title="Cover">
+<div class="page cover">
+  <div class="cover-inner">
+    <div class="eyebrow">CS727 · Exam Preparation</div>
+    <h1><span>Cloud</span><span>Computing</span></h1>
+    <div class="sub">8 questions. 5 marks each. Core syllabus notes.</div>
+    <img class="csk csk-f1" alt="" />
+    <img class="csk csk-f2" alt="" />
+    <img class="csk csk-f3" alt="" />
+    <img class="csk csk-f4" alt="" />
+    <img class="csk csk-f5" alt="" />
+    <div class="brand"><span class="by">Created by</span><span class="name">Ronit Kaushal</span><img class="cover-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal logo" width="112" height="46" /></div>
+  </div>
+</div>
+</section>
+<section data-kind="toc" data-title="Contents"></section>
+
+<section data-kind="flow" data-tag="✎" data-title="How to use this book">
+  <h2 class="q-title">How to write a 5-mark answer</h2>
+  <p class="q-meta">Read this once before you start. It takes 1 minute.</p>
+  <p>A 5-mark answer needs around <span class="hl">1.5 to 2 pages</span>. Examiners look for <b>definition + points + diagram/example + conclusion</b>. Every answer in this book follows that pattern.</p>
+  <h3>Symbols used</h3>
+  <table class="hand">
+    <tr><th>Symbol</th><th>Meaning</th></tr>
+    <tr><td>Boxed definition</td><td>Write this <b>word-for-word</b> as your first line.</td></tr>
+    <tr><td>✎ Exam tip</td><td>A small trick to get extra marks.</td></tr>
+    <tr><td>★ Remember</td><td>A one-line memory hook.</td></tr>
+    <tr><td><span class="hl">Highlighted</span></td><td>Keywords the examiner looks for.</td></tr>
+  </table>
+  <div class="remember">Define → Explain → Draw/Example → Conclude.</div>
+  <p class="small">Starter exam book for Cloud Computing covering NIST traits, IaaS/PaaS/SaaS, deployment models, virtualization, containers, storage, scaling and security.</p>
+</section>
+
+<section data-tag="Q1" data-title="What is Cloud Computing?" data-group="Unit 1 · Basics">
+  <h2 class="q-title"><span class="qn">Q1</span>What is Cloud Computing?</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Introduction</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">Cloud computing</span> delivers computing resources (servers, storage, databases, networking, software) over the internet on a pay-as-you-go model, with on-demand self-service and rapid elasticity.
+  </div>
+  <h3>Essential characteristics (NIST-style)</h3>
+  <ol>
+    <li>On-demand self-service</li>
+    <li>Broad network access</li>
+    <li>Resource pooling</li>
+    <li>Rapid elasticity</li>
+    <li>Measured service</li>
+  </ol>
+
+</section>
+
+<section data-tag="Q2" data-title="Service Models — IaaS, PaaS, SaaS" data-group="Unit 1 · Models">
+  <h2 class="q-title"><span class="qn">Q2</span>Service Models — IaaS, PaaS, SaaS</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Service models</span></div>
+  
+  <div class="def" data-label="Definition">
+    Cloud <span class="hl">service models</span> describe how much of the stack the provider manages versus the customer.
+  </div>
+  <table class="hand">
+    <tr><th>Model</th><th>You manage</th><th>Example</th></tr>
+    <tr><td>IaaS</td><td>OS, runtime, apps, data</td><td>EC2, Compute Engine VMs</td></tr>
+    <tr><td>PaaS</td><td>Apps + data</td><td>App Engine, Heroku-like platforms</td></tr>
+    <tr><td>SaaS</td><td>Mostly just usage / config</td><td>Gmail, Office 365</td></tr>
+  </table>
+  <div class="remember">IaaS = rent machines. PaaS = rent platform. SaaS = rent software.</div>
+
+</section>
+
+<section data-tag="Q3" data-title="Deployment Models" data-group="Unit 1 · Models">
+  <h2 class="q-title"><span class="qn">Q3</span>Deployment Models</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Deployment</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">Deployment models</span> describe who owns and where the cloud infrastructure runs.
+  </div>
+  <ul>
+    <li><b>Public cloud</b> — shared by many customers (AWS, Azure, GCP).</li>
+    <li><b>Private cloud</b> — dedicated to one organisation.</li>
+    <li><b>Hybrid cloud</b> — mix of public + private with orchestration.</li>
+    <li><b>Community cloud</b> — shared by a community with common concerns.</li>
+  </ul>
+
+</section>
+
+<section data-tag="Q4" data-title="Virtualization" data-group="Unit 2 · Tech">
+  <h2 class="q-title"><span class="qn">Q4</span>Virtualization</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Virtualization</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">Virtualization</span> creates virtual versions of hardware resources so multiple isolated workloads can share one physical machine.
+  </div>
+  <p>Benefits: utilisation, isolation, faster provisioning, easier snapshots/migration.</p>
+  <h3>Hypervisor types</h3>
+  <ul>
+    <li><b>Type 1 (bare metal):</b> runs on hardware (ESXi, Xen, Hyper-V).</li>
+    <li><b>Type 2 (hosted):</b> runs on a host OS (VirtualBox, VMware Workstation).</li>
+  </ul>
+
+</section>
+
+<section data-tag="Q5" data-title="Containers vs Virtual Machines" data-group="Unit 2 · Tech">
+  <h2 class="q-title"><span class="qn">Q5</span>Containers vs Virtual Machines</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Containers</span></div>
+  
+  <div class="def" data-label="Definition">
+    A <span class="hl">container</span> packages an application with its dependencies and shares the host OS kernel. A <span class="hl">VM</span> virtualises hardware and runs a full guest OS.
+  </div>
+  <table class="hand">
+    <tr><th>Point</th><th>Container</th><th>VM</th></tr>
+    <tr><td>Size / start</td><td>Lightweight, fast</td><td>Heavier, slower boot</td></tr>
+    <tr><td>Isolation</td><td>Process-level</td><td>Stronger hardware-level</td></tr>
+    <tr><td>Use</td><td>Microservices, CI/CD</td><td>Full OS needs, strong isolation</td></tr>
+  </table>
+
+</section>
+
+<section data-tag="Q6" data-title="Cloud Storage Types" data-group="Unit 2 · Storage">
+  <h2 class="q-title"><span class="qn">Q6</span>Cloud Storage Types</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Storage</span></div>
+  
+  <div class="def" data-label="Definition">
+    Cloud storage provides durable, networked data persistence as object, block or file storage.
+  </div>
+  <ul>
+    <li><b>Object storage</b> — objects + metadata (S3-style). Great for backups, media, data lakes.</li>
+    <li><b>Block storage</b> — raw volumes attached to VMs (EBS-style).</li>
+    <li><b>File storage</b> — shared file systems (NFS-like).</li>
+  </ul>
+
+</section>
+
+<section data-tag="Q7" data-title="Load Balancing &amp; Scalability" data-group="Unit 3 · Architecture">
+  <h2 class="q-title"><span class="qn">Q7</span>Load Balancing &amp; Scalability</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Scale</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">Load balancing</span> distributes traffic across instances. <span class="hl">Scalability</span> is the ability to handle growth by adding resources.
+  </div>
+  <ul>
+    <li><b>Horizontal scaling (scale out):</b> add more instances.</li>
+    <li><b>Vertical scaling (scale up):</b> bigger machine.</li>
+    <li><b>Auto scaling:</b> adjust capacity from metrics (CPU, queue depth).</li>
+  </ul>
+  <div class="tip">✎ Draw users → load balancer → N app servers → database.</div>
+
+</section>
+
+<section data-tag="Q8" data-title="Cloud Security Essentials" data-group="Unit 3 · Security">
+  <h2 class="q-title"><span class="qn">Q8</span>Cloud Security Essentials</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · Security</span></div>
+  
+  <div class="def" data-label="Definition">
+    Cloud security is a <span class="hl">shared responsibility</span>: the provider secures the cloud; the customer secures what they put in the cloud.
+  </div>
+  <ul>
+    <li>Identity &amp; Access Management (IAM), least privilege</li>
+    <li>Encryption in transit and at rest</li>
+    <li>Network security groups / firewalls</li>
+    <li>Logging, monitoring, incident response</li>
+    <li>Compliance (data residency, audits)</li>
+  </ul>
+  <div class="remember">Shared responsibility model = favourite 5-mark question.</div>
+
+</section>
+
+<section data-kind="raw" data-title="The End">
+<div class="page endcover">
+  <div class="cover-inner end-inner">
+    <img class="csk csk-e1" alt="" />
+    <img class="csk csk-e2" alt="" />
+    <img class="csk csk-e3" alt="" />
+    <img class="csk csk-e4" alt="" />
+    <img class="csk csk-e5" alt="" />
+    <div class="end-center">
+      <div class="end-title">All the <span>best!</span></div>
+      <div class="end-sub">Define → Explain → Draw → Example → Conclude.</div>
+    </div>
+    <div class="brand"><span class="by">Created by</span><span class="name">Ronit Kaushal</span><img class="cover-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal logo" width="112" height="46" /></div>
+  </div>
+</div>
+</section>
+
+</div>
+
+<script src="assets/lib/jquery.min.js"></script>
+<script src="assets/lib/turn.min.js?v=4"></script>
+<script src="assets/js/book.js?v=26"></script>
+</body>
+</html>

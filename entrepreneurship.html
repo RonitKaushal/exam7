@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  if ("GestureEvent" in window || /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    document.documentElement.classList.add("no-rough");
+  }
+</script>
+<title>Management II (EBD) — Exam Prep Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/webp" href="assets/img/RonitLogodark.webp" />
+<link rel="stylesheet" href="assets/css/style.css?v=27" />
+</head>
+<body data-footer="EBD601 · Exam Prep Notes" data-store="ebd-book-page">
+
+<div class="loader" id="loader">binding pages…</div>
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="nav-left">
+    <a class="brand" href="books.html" title="All exam books">
+      <img class="brand-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal" width="58" height="24" />
+      <span class="brand-div"></span>
+      EBD Exam Book
+    </a>
+    <span class="slash">/</span>
+    <span class="pill hide-sm">5 marks each</span>
+    <span class="slash s2">/</span>
+    <span class="crumb" id="crumb">Cover</span>
+  </div>
+  <div class="nav-right">
+    <a class="btn hide-sm" href="books.html" title="Choose another exam book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>All books</a>
+    <button class="btn hide-sm" id="printBtn" title="Print / Save as PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Print
+    </button>
+    <button class="btn primary" id="tocBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      Contents <kbd style="border-color:#bbb;color:#555">T</kbd>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="book-wrap" id="bookWrap">
+    <div class="book" id="book"></div>
+  </div>
+</main>
+
+<div class="controls">
+  <button class="ctl" id="firstBtn" title="Cover (Home)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+  <button class="ctl" id="prevBtn" title="Previous page (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="counter" id="counter">—</div>
+  <button class="ctl" id="nextBtn" title="Next page (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="ctl" id="lastBtn" title="Last page (End)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg></button>
+  <button class="ctl" id="zoomBtn" title="Zoom (for small screens)"><span class="zoom-lbl" id="zoomLbl">1×</span></button>
+  <button class="ctl" id="tocBtn2" title="Contents (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+</div>
+
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> flip · click page · swipe</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Contents <button class="btn" id="closeDrawer" style="height:28px;padding:0 10px">Esc</button></h3>
+    <input class="search" id="search" placeholder="Search questions…" autocomplete="off" />
+  </div>
+  <nav class="toc" id="toc"></nav>
+</aside>
+
+<div id="measure"></div>
+
+<svg class="defs-svg" aria-hidden="true">
+  <defs>
+    <filter id="rough" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<div id="src">
+
+<section data-kind="raw" data-title="Cover">
+<div class="page cover">
+  <div class="cover-inner">
+    <div class="eyebrow">EBD601 · Exam Preparation</div>
+    <h1><span>Management</span><span>II · EBD</span></h1>
+    <div class="sub">8 questions. 5 marks each. From class notes.</div>
+    <img class="csk csk-f1" alt="" />
+    <img class="csk csk-f2" alt="" />
+    <img class="csk csk-f3" alt="" />
+    <img class="csk csk-f4" alt="" />
+    <img class="csk csk-f5" alt="" />
+    <div class="brand"><span class="by">Created by</span><span class="name">Ronit Kaushal</span><img class="cover-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal logo" width="112" height="46" /></div>
+  </div>
+</div>
+</section>
+<section data-kind="toc" data-title="Contents"></section>
+
+<section data-kind="flow" data-tag="✎" data-title="How to use this book">
+  <h2 class="q-title">How to write a 5-mark answer</h2>
+  <p class="q-meta">Read this once before you start. It takes 1 minute.</p>
+  <p>A 5-mark answer needs around <span class="hl">1.5 to 2 pages</span>. Examiners look for <b>definition + points + diagram/example + conclusion</b>. Every answer in this book follows that pattern.</p>
+  <h3>Symbols used</h3>
+  <table class="hand">
+    <tr><th>Symbol</th><th>Meaning</th></tr>
+    <tr><td>Boxed definition</td><td>Write this <b>word-for-word</b> as your first line.</td></tr>
+    <tr><td>✎ Exam tip</td><td>A small trick to get extra marks.</td></tr>
+    <tr><td>★ Remember</td><td>A one-line memory hook.</td></tr>
+    <tr><td><span class="hl">Highlighted</span></td><td>Keywords the examiner looks for.</td></tr>
+  </table>
+  <div class="remember">Define → Explain → Draw/Example → Conclude.</div>
+  <p class="small">Content drawn from EBD class notes: Introduction to Entrepreneurship, process, support system, factors, capital budgeting, payback, ARR and IPR.</p>
+</section>
+
+<section data-tag="Q1" data-title="What is Entrepreneurship?" data-group="Unit 1 · Basics">
+  <h2 class="q-title"><span class="qn">Q1</span>What is Entrepreneurship?</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Introduction</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">Entrepreneurship</span> is the process of identifying an opportunity, organising resources, taking calculated risk and creating a new venture that delivers value to customers and returns to the entrepreneur.
+  </div>
+  <p><span class="ans">Ans.</span> Entrepreneurship is not only starting a company. It is a <b>process</b> that includes:</p>
+  <ol>
+    <li><b>Opportunity recognition</b> — spotting a need or gap in the market.</li>
+    <li><b>Innovation</b> — a new product, service, process or business model.</li>
+    <li><b>Resource mobilisation</b> — people, capital, technology and networks.</li>
+    <li><b>Risk taking</b> — financial, career and personal risk with a plan to manage it.</li>
+    <li><b>Value creation</b> — customers get benefit; the venture earns profit / impact.</li>
+  </ol>
+  <h3>Entrepreneur vs Manager</h3>
+  <table class="hand">
+    <tr><th>Point</th><th>Entrepreneur</th><th>Manager</th></tr>
+    <tr><td>Focus</td><td>Creates opportunity</td><td>Runs existing systems</td></tr>
+    <tr><td>Risk</td><td>Owns the risk</td><td>Minimises operational risk</td></tr>
+    <tr><td>Reward</td><td>Profit / equity</td><td>Salary / incentives</td></tr>
+    <tr><td>Mindset</td><td>Innovation &amp; growth</td><td>Efficiency &amp; control</td></tr>
+  </table>
+  <div class="remember">Opportunity + resources + risk + value = entrepreneurship.</div>
+
+</section>
+
+<section data-tag="Q2" data-title="Process of Entrepreneurship" data-group="Unit 1 · Basics">
+  <h2 class="q-title"><span class="qn">Q2</span>Process of Entrepreneurship</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Process</span></div>
+  
+  <div class="def" data-label="Definition">
+    The <span class="hl">entrepreneurial process</span> is the sequence of stages from idea generation to venture growth and possible exit.
+  </div>
+  <p><span class="ans">Ans.</span> A useful exam-friendly process:</p>
+  <ol>
+    <li><b>Idea generation</b> — brainstorm, observe customers, scan trends.</li>
+    <li><b>Opportunity screening</b> — check feasibility, demand, competition, margins.</li>
+    <li><b>Business planning</b> — model, pricing, go-to-market, team, milestones.</li>
+    <li><b>Resource assembly</b> — founders, advisors, seed capital, tools.</li>
+    <li><b>Launch</b> — MVP / first customers, learn and iterate.</li>
+    <li><b>Growth &amp; scale</b> — systems, hiring, marketing, partnerships.</li>
+    <li><b>Harvest / exit</b> — reinvest, sell, IPO or succession (when relevant).</li>
+  </ol>
+  <div class="tip">✎ Draw this as a simple left-to-right flowchart in the exam for easy marks.</div>
+
+</section>
+
+<section data-tag="Q3" data-title="Entrepreneurship Support System" data-group="Unit 2 · Support">
+  <h2 class="q-title"><span class="qn">Q3</span>Entrepreneurship Support System</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Ecosystem</span></div>
+  
+  <div class="def" data-label="Definition">
+    An <span class="hl">entrepreneurship support system</span> is the network of institutions, policies, finance and infrastructure that helps startups form, survive and grow.
+  </div>
+  <p><span class="ans">Ans.</span> Key pillars of the support system:</p>
+  <ul>
+    <li><b>Government &amp; policy</b> — schemes, tax benefits, ease of doing business, incubators at universities.</li>
+    <li><b>Finance</b> — banks, NBFCs, angel investors, VCs, government funds, grants.</li>
+    <li><b>Incubators &amp; accelerators</b> — mentorship, workspace, networks (e.g. T-Hub style hubs).</li>
+    <li><b>Education &amp; training</b> — entrepreneurship courses, EDPs, skill programmes.</li>
+    <li><b>Infrastructure</b> — co-working, labs, digital payments, logistics.</li>
+    <li><b>Legal &amp; IPR support</b> — company registration, contracts, patents, trademarks.</li>
+  </ul>
+  <div class="remember">Policy + money + mentorship + infrastructure = support system.</div>
+
+</section>
+
+<section data-tag="Q4" data-title="Factors Affecting Entrepreneurship" data-group="Unit 1 · Basics">
+  <h2 class="q-title"><span class="qn">Q4</span>Factors Affecting Entrepreneurship</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Environment</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">Factors affecting entrepreneurship</span> are personal, social, economic and political conditions that encourage or discourage new venture creation.
+  </div>
+  <h3>Main factors</h3>
+  <table class="hand">
+    <tr><th>Type</th><th>Examples</th></tr>
+    <tr><td>Personal</td><td>Risk appetite, skills, experience, motivation</td></tr>
+    <tr><td>Social / cultural</td><td>Family support, status of business, networks</td></tr>
+    <tr><td>Economic</td><td>Capital access, market size, interest rates, demand</td></tr>
+    <tr><td>Technological</td><td>Digital tools, R&amp;D, internet reach</td></tr>
+    <tr><td>Political / legal</td><td>Stability, regulations, corruption, IPR laws</td></tr>
+  </table>
+  <p>In answers, always give <b>one Indian example</b> (UPI, startup India, campus incubators) to look applied.</p>
+
+</section>
+
+<section data-tag="Q5" data-title="Capital Budgeting — Meaning &amp; Need" data-group="Unit · Finance">
+  <h2 class="q-title"><span class="qn">Q5</span>Capital Budgeting — Meaning &amp; Need</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Finance · Capital Budgeting</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">Capital budgeting</span> is the process of evaluating and selecting long-term investment projects that need large capital outlay.
+  </div>
+  <p><span class="ans">Ans.</span> Why it matters for entrepreneurs:</p>
+  <ul>
+    <li>Decides whether a plant, product line or digital platform is worth funding.</li>
+    <li>Compares projects when capital is limited.</li>
+    <li>Links strategy to cash flows and risk.</li>
+  </ul>
+  <h3>Common techniques (write these names)</h3>
+  <ol>
+    <li><b>Payback period</b> — time to recover investment.</li>
+    <li><b>Average Rate of Return (ARR)</b> — accounting profit based.</li>
+    <li><b>NPV</b> — present value of cash inflows minus outflows.</li>
+    <li><b>IRR</b> — discount rate that makes NPV = 0.</li>
+  </ol>
+  <div class="tip">✎ If a numerical is given, always show formula → substitution → boxed answer.</div>
+
+</section>
+
+<section data-tag="Q6" data-title="Payback Period" data-group="Unit · Finance">
+  <h2 class="q-title"><span class="qn">Q6</span>Payback Period</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Finance · Payback</span></div>
+  
+  <div class="def" data-label="Definition">
+    The <span class="hl">payback period</span> is the time required for a project to recover its initial investment from cash inflows. Shorter payback is preferred.
+  </div>
+  <div class="formula"><span class="lbl">Equal annual cash inflows</span>Payback = Initial investment ÷ Annual cash inflow</div>
+  <p><b>Example:</b> Investment ₹10,00,000; annual inflow ₹2,50,000 → Payback = 10,00,000 ÷ 2,50,000 = <span class="answer-box">4 years</span>.</p>
+  <h3>Pros / cons</h3>
+  <ul>
+    <li><b>Pros:</b> simple, focuses on liquidity and risk.</li>
+    <li><b>Cons:</b> ignores time value of money (unless discounted) and cash flows after payback.</li>
+  </ul>
+
+</section>
+
+<section data-tag="Q7" data-title="Average Rate of Return (ARR)" data-group="Unit · Finance">
+  <h2 class="q-title"><span class="qn">Q7</span>Average Rate of Return (ARR)</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Finance · ARR</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">ARR</span> measures the average annual accounting profit as a percentage of the average (or initial) investment.
+  </div>
+  <div class="formula"><span class="lbl">ARR</span>ARR = (Average annual profit ÷ Average investment) × 100</div>
+  <p>Accept the project if ARR ≥ required / cut-off rate set by management.</p>
+  <div class="remember">ARR uses accounting profit — NPV/IRR use cash flows. Say this difference in the exam.</div>
+
+</section>
+
+<section data-tag="Q8" data-title="Intellectual Property Rights (IPR)" data-group="Unit · Legal">
+  <h2 class="q-title"><span class="qn">Q8</span>Intellectual Property Rights (IPR)</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Legal · IPR</span></div>
+  
+  <div class="def" data-label="Definition">
+    <span class="hl">Intellectual Property Rights</span> protect creations of the mind — inventions, brands, designs and creative works — so inventors can control and monetise them.
+  </div>
+  <table class="hand">
+    <tr><th>Type</th><th>Protects</th><th>Example</th></tr>
+    <tr><td>Patent</td><td>Invention / technical solution</td><td>New sensor design</td></tr>
+    <tr><td>Trademark</td><td>Brand name / logo</td><td>Startup brand mark</td></tr>
+    <tr><td>Copyright</td><td>Original creative work</td><td>Code, docs, videos</td></tr>
+    <tr><td>Design</td><td>Look / ornamental design</td><td>Product casing</td></tr>
+    <tr><td>Trade secret</td><td>Confidential know-how</td><td>Algorithm, recipe</td></tr>
+  </table>
+  <p>For startups, IPR helps fundraising, competitive moat and licensing revenue.</p>
+
+</section>
+
+<section data-kind="raw" data-title="The End">
+<div class="page endcover">
+  <div class="cover-inner end-inner">
+    <img class="csk csk-e1" alt="" />
+    <img class="csk csk-e2" alt="" />
+    <img class="csk csk-e3" alt="" />
+    <img class="csk csk-e4" alt="" />
+    <img class="csk csk-e5" alt="" />
+    <div class="end-center">
+      <div class="end-title">All the <span>best!</span></div>
+      <div class="end-sub">Define → Explain → Draw → Example → Conclude.</div>
+    </div>
+    <div class="brand"><span class="by">Created by</span><span class="name">Ronit Kaushal</span><img class="cover-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal logo" width="112" height="46" /></div>
+  </div>
+</div>
+</section>
+
+</div>
+
+<script src="assets/lib/jquery.min.js"></script>
+<script src="assets/lib/turn.min.js?v=4"></script>
+<script src="assets/js/book.js?v=26"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar — Sem 7 Exam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/webp" href="assets/img/RonitLogodark.webp" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="calendar-lock">
+  <div class="bg cal-bg" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-left">
+      <a class="brand" href="index.html" title="Home">
+        <img class="brand-logo" src="assets/img/RonitLogodark.webp" alt="Ronit Kaushal" width="58" height="24" />
+        <span class="brand-div"></span>
+        Sem7 Exam
+      </a>
+      <span class="slash">/</span>
+      <span class="pill hide-sm">SEE · Dec 2026</span>
+      <span class="slash s2 hide-sm">/</span>
+      <span class="crumb hide-sm">Calendar</span>
+    </div>
+    <div class="nav-right">
+      <a class="btn primary" href="calendar.html">Calendar</a>
+      <a class="btn hide-sm" href="books.html">Books</a>
+      <a class="btn hide-sm" href="class-notes.html">Class notes</a>
+      <a class="btn hide-sm" href="teacher-notes.html">Teacher notes</a>
+    </div>
+  </header>
+
+  <main class="cal-page">
+    <section class="cal-main">
+      <header class="cal-main-head">
+        <div class="cal-title-block">
+          <p class="cal-kicker">Semester End Examination · B.Tech IT</p>
+          <h1>December <span>2026</span></h1>
+        </div>
+        <div class="cal-main-meta">
+          <div class="cal-stat">
+            <span class="cal-stat-lbl">Shift</span>
+            <strong>1</strong>
+          </div>
+          <div class="cal-stat">
+            <span class="cal-stat-lbl">Timing</span>
+            <strong>10:00 – 13:00</strong>
+          </div>
+          <div class="cal-stat">
+            <span class="cal-stat-lbl">Papers</span>
+            <strong>5</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="cal-board" id="calendar-grid"></div>
+
+      <footer class="cal-key">
+        <span><i class="swatch exam"></i> Exam day</span>
+        <span><i class="swatch today"></i> Today</span>
+        <span><i class="swatch past"></i> Completed</span>
+      </footer>
+    </section>
+
+    <aside class="cal-side" aria-label="Exam schedule">
+      <header class="cal-side-head">
+        <div>
+          <h2>Schedule</h2>
+          <p id="side-summary">5 papers · Sem VII</p>
+        </div>
+        <span class="pill">Shift 1</span>
+      </header>
+      <div class="cal-side-list" id="exam-panel"></div>
+      <footer class="cal-side-foot">
+        <p>IAR · OCoE · SEE Dec 2026</p>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="js/exams.js"></script>
+  <script src="js/calendar-page.js"></script>
+</body>
+</html>
