@@ -261,7 +261,7 @@
   <h2 class="q-title"><span class="qn">A7</span>What is storage allocation in a run-time environment?</h2>
   <div class="q-meta"><span class="marks">2 marks</span><span>Unit 6 · Run-Time Memory Management</span></div>
   <div class="def" data-label="Definition">
-    <span class="hl">Storage allocation</span> is how the compiler and run-time system reserve and manage RAM (from the run-time memory block) for program code, global variables, function calls, and dynamic objects while the program executes.
+    <span class="hl">Storage allocation</span> is how a program's memory is arranged and assigned to its code, global data, function calls, and dynamically created objects.
   </div>
   <ul>
     <li><b>Analogy:</b> Like booking rooms in a hotel — permanent staff get fixed rooms (<b>Static</b>), short-stay guests check in and out in order (<b>Stack</b>), and event halls are rented on demand for any duration (<b>Heap</b>).</li>
@@ -544,7 +544,7 @@
 
   <div class="tip">Draw the 4-box memory strip first (Code | Static | Stack → | ← Heap), then write 3 lines on each strategy!</div>
   <div class="remember"><b>C-S-S-H</b> = Code, Static, Stack, Heap. Strategies: <b>Static</b> (fixed), <b>Stack</b> (LIFO calls), <b>Heap</b> (any-time).</div>
-  <div class="conclusion">Run-time storage splits memory into Code, Static, Stack, and Heap areas, managed by static, stack, and heap allocation depending on variable lifetime.</div>
+  <div class="conclusion">A common run-time layout has Code, Static Data, Stack, and Heap areas. Static, stack, or heap allocation is chosen based on when data is created and how long it must live.</div>
 </section>
 
 <!-- ============================ B2 ============================ -->
@@ -709,8 +709,8 @@
     <figcaption data-n="B4.1">Two-half buffer pair with eof sentinels and two pointers</figcaption>
   </figure>
 
-  <div class="remember"><b>2 halves + 2 pointers + 2 eof sentinels</b> = fast scanning with half the checks!</div>
-  <div class="conclusion">Buffer pairs with sentinels minimize slow disk reads and cut boundary checks in half while enabling lookahead.</div>
+  <div class="remember"><b>2 halves + 2 pointers + sentinels</b> = fewer boundary checks and fast scanning.</div>
+  <div class="conclusion">Buffer pairs reduce slow disk reads, and sentinels make buffer-boundary checks simpler while allowing lookahead.</div>
 </section>
 
 <!-- ============================ B5 ============================ -->
@@ -1575,7 +1575,7 @@
       <div>⇒ E + F * id ⇒ E + id * id ⇒ T + id * id ⇒ F + id * id ⇒ id + id * id</div>
     </div>
   </div>
-  <p>A <b>parse tree</b> draws this derivation as a hierarchy: start symbol <code>S</code> at the root, non-terminals inside, and input tokens at the bottom leaves.</p>
+  <p>A <b>parse tree</b> draws this derivation as a hierarchy: the grammar's start symbol (here <code>E</code>) is at the root, non-terminals are inside, and input tokens are at the leaves.</p>
 
   <h3><span class="num">4</span>Ambiguity</h3>
   <p>A grammar is <span class="hl">ambiguous</span> if a single string has <b>2 or more parse trees</b> (e.g., <code>E → E+E | E*E | id</code> gives two trees for <code>id + id * id</code>). Ambiguity confuses evaluation order, so we rewrite grammars into unambiguous levels (like <code>E, T, F</code> above).</p>
@@ -1677,7 +1677,7 @@
     <tr><th>Feature</th><th>Backtracking</th><th>Recursive Descent</th><th>LL(1) Predictive</th></tr>
     <tr><td><b>Backtracking?</b></td><td>Yes (slow)</td><td>No (if LL(1))</td><td>No</td></tr>
     <tr><td><b>Built with</b></td><td>Trial &amp; error</td><td>Recursive functions</td><td>Stack + Table <code>M[A,a]</code></td></tr>
-    <tr><td><b>Speed</b></td><td>Exponential</td><td>Linear O(n)</td><td>Fastest Linear O(n)</td></tr>
+    <tr><td><b>Speed</b></td><td>May be exponential with repeated backtracking</td><td>Linear O(n) for suitable grammars</td><td>Linear O(n) with no backtracking</td></tr>
   </table>
 </section>
 
@@ -1714,7 +1714,7 @@
     <li>Look at <code>a</code> (topmost terminal on stack) and <code>b</code> (current input symbol).</li>
     <li>If <code>a &lt;· b</code> or <code>a ·= b</code>: <b>shift</b> <code>b</code> onto stack and advance input.</li>
     <li>If <code>a ·&gt; b</code>: <b>reduce</b> — pop stack symbols back until you find a terminal <code>c</code> with <code>c &lt;·</code> the last popped terminal; reduce that popped handle!</li>
-    <li>Repeat until stack and input both contain only <code>$</code> (<b>Accept</b>).</li>
+    <li>Accept when the stack has <code>$ E</code> (the bottom marker and start symbol) and the input is <code>$</code>.</li>
   </ol>
 
   <h3><span class="num">4</span>Advantages &amp; Limitations</h3>
@@ -1882,7 +1882,7 @@
   <ol>
     <li><b>Lexical &amp; Syntax Analysis:</b> The scanner converts characters into tokens and logs variable names in the symbol table. The parser checks CFG rules and builds the parse tree.</li>
     <li><b>Semantic Checking (Type Checking &amp; Coercion):</b> Walks the parse tree to verify declarations, scopes, and <span class="hl">type compatibility</span>. It blocks invalid operations (like <code>5 - "abc"</code>) and adds automatic type conversions (like <code>inttofloat</code>) so every expression is valid.</li>
-    <li><b>Run-Time Considerations:</b> Uses variable types (<code>int = 4</code>, <code>real = 8</code>) to compute memory sizes and relative offsets (<code>offset = offset + T.width</code>) inside <span class="hl">activation records</span>. Decides whether variables live in static memory, stack (for recursive calls), or heap (for dynamic objects), and handles call-by-value / call-by-reference parameters.</li>
+    <li><b>Run-Time Considerations:</b> Uses variable types and target-dependent type sizes to compute memory requirements and relative offsets (<code>offset = offset + T.width</code>) inside <span class="hl">activation records</span>. Decides whether variables live in static memory, stack (for recursive calls), or heap (for dynamic objects), and handles call-by-value / call-by-reference parameters.</li>
     <li><b>Intermediate Code Generation:</b> Uses SDT rules to emit machine-independent <b>three-address code</b> (stored as quadruples, triples, or indirect triples) for declarations, expressions, arrays, and loops.</li>
     <li><b>Basic-Block Partitioning &amp; Optimization:</b> Splits TAC at leaders (start line, jump targets, lines after jumps) into <span class="hl">basic blocks</span>. Then uses a <b>DAG</b> and local optimizations — <b>common sub-expression elimination</b>, <b>dead-code elimination</b>, <b>renaming temps</b>, and <b>algebraic simplification</b> — to produce lean, fast intermediate code!</li>
   </ol>
@@ -1925,7 +1925,7 @@
   <div class="q-meta"><span class="marks">10 marks</span><span>Unit 3 · Bottom-Up Parsing</span></div>
 
   <div class="def" data-label="LR(k) Parsing">
-    <span class="hl">LR(k) parsing</span> is the strongest non-backtracking bottom-up parsing technique: <b>L</b> = scans input <b>L</b>eft-to-right, <b>R</b> = builds a <b>R</b>ightmost derivation in reverse, and <b>k</b> = number of lookahead tokens.
+    <span class="hl">LR(k) parsing</span> is a powerful non-backtracking bottom-up parsing technique: <b>L</b> = scans input <b>L</b>eft-to-right, <b>R</b> = builds a <b>R</b>ightmost derivation in reverse, and <b>k</b> = number of lookahead tokens.
   </div>
 
   <figure class="fig">
@@ -1982,7 +1982,7 @@
 
   <h3><span class="num">1</span>Three Major Error Types</h3>
   <ol>
-    <li><b>Lexical errors:</b> Illegal characters (<code>$</code> or <code>@</code> outside strings), unclosed quotes, misspelled tokens.</li>
+    <li><b>Lexical errors:</b> Characters not allowed by the language, unclosed quotes, or malformed tokens.</li>
     <li><b>Syntax errors:</b> Missing semicolons, unmatched parentheses <code>(a + b</code>, missing <code>end</code>.</li>
     <li><b>Semantic errors:</b> Type mismatches (<code>5 - "abc"</code>), undeclared variables, wrong function arguments.</li>
   </ol>
@@ -1990,7 +1990,7 @@
   <h3><span class="num">2</span>Four Error Recovery Strategies</h3>
   <table class="hand">
     <tr><th>Strategy</th><th>How it works (in plain words)</th></tr>
-    <tr><td><b>1. Panic Mode</b></td><td>Skips bad input tokens until it hits a safe landmark like <code>;</code> or <code>end</code>. Simple and guaranteed never to get stuck in an infinite loop!</td></tr>
+    <tr><td><b>1. Panic Mode</b></td><td>Skips bad input tokens until it hits a safe landmark like <code>;</code> or <code>end</code>. The parser should discard input or change its stack so recovery can make progress.</td></tr>
     <tr><td><b>2. Phrase-Level</b></td><td>Makes a tiny local fix (like inserting a missing <code>;</code> or deleting an extra comma) so parsing continues cleanly.</td></tr>
     <tr><td><b>3. Error Productions</b></td><td>Adds common student mistakes directly into the grammar rules so the parser spots them and prints a helpful custom hint.</td></tr>
     <tr><td><b>4. Global Correction</b></td><td>Finds the smallest edit to make the whole program valid — great in theory, way too slow in real compilers.</td></tr>
@@ -2000,7 +2000,7 @@
   <p>A central data structure (often a hash table) storing every name's <b>identifier, data type, scope, storage class, and memory offset</b> (e.g., <code>&lt;salary, int, static&gt;</code>) via <code>insert()</code> and <code>lookup()</code>.</p>
 
   <h3><span class="num">4</span>How Both Facilities Support the Front End</h3>
-  <p>Together, they make the front end reliable and helpful: the <b>Symbol Table</b> lets the scanner log identifiers and lets semantic analysis verify types and scopes, while the <b>Error Handler</b> prevents cascading crashes and reports all mistakes in one compile!</p>
+  <p>Together, they make the front end more reliable: the <b>Symbol Table</b> lets the scanner record identifiers and lets semantic analysis check types and scopes, while the <b>Error Handler</b> reports errors and may allow compilation to continue to find further problems.</p>
 </section>
 
 <!-- ============================ C13 ============================ -->
@@ -2056,7 +2056,7 @@
     </li>
     <li><b>Matching <code>id</code> vs. Keywords:</b> If <code>relop</code> doesn't match, reset <code>forward</code> to <code>lexemeBegin</code> and start at state <code>9</code>. Read one <code>letter</code> to reach state <code>10</code>, loop on letters/digits, and when an <code>other</code> character appears, move to <code>11*</code>, retract 1 step, check the symbol table (keywords like <code>if, else</code> are pre-stored), and return either the keyword or <code>(id, ptr)</code>!</li>
   </ol>
-  <div class="tip">Always explain the <b><code>*</code> = retract 1 character</b> rule — it is the key detail examiners look for!</div>
+  <div class="tip">When the transition diagram marks an accepting state with <b><code>*</code></b>, explain that the scanner retracts one lookahead character.</div>
 </section>
 
 <!-- ============================ C14 ============================ -->
@@ -2126,8 +2126,8 @@
 
   <h3><span class="num">1</span>Type Checking &amp; Compile-Time Layout</h3>
   <ul>
-    <li><b>Type checking</b> makes sure every operator gets matching data types (for example, blocking <code>int a = 5 - "abc"</code>, or adding <code>inttofloat</code> when mixing integers and reals).</li>
-    <li>Using each variable's type from the symbol table (<code>int = 4 bytes, real = 8 bytes</code>), the compiler calculates how much RAM each local variable needs and its exact offset inside a function's activation record.</li>
+    <li><b>Type checking</b> checks that operations use compatible types (for example, rejecting <code>5 - "abc"</code>, or converting an integer to real when the language allows mixed arithmetic).</li>
+    <li>Using each variable's type from the symbol table, the compiler calculates its size and offset in an activation record. Exact sizes, such as <code>int = 4 bytes</code> or <code>real = 8 bytes</code>, depend on the target system.</li>
   </ul>
 
   <h3><span class="num">2</span>Run-Time Storage Organization &amp; Activation Record</h3>
@@ -2157,7 +2157,7 @@
     <tr><td><b>2. Stack Allocation</b></td><td>Pushes an activation record on function call and pops it on return (LIFO).</td><td>Recursive C function <code>fact(n)</code>. Local values disappear after function returns.</td></tr>
     <tr><td><b>3. Heap Allocation</b></td><td>Allocates and frees chunks of memory in any order at run time.</td><td>Dynamic objects (<code>malloc</code> / <code>new</code>) whose life outlasts the function call.</td></tr>
   </table>
-  <div class="remember"><b>Memory = C-S-S-H</b> (Code, Static, Stack, Heap) · <b>Activation Record</b> = 7 boxes on the Stack!</div>
+  <div class="remember"><b>Memory = C-S-S-H</b> (Code, Static, Stack, Heap) · An activation record stores call data, links, saved state, locals, and temporaries.</div>
 </section>
 
 <!-- ============================ C17 ============================ -->
@@ -2297,8 +2297,8 @@
   <h3><span class="num">1</span>Language Translators</h3>
   <p>A <span class="hl">translator</span> converts a source-language program into an equivalent target-language program. The major translators are:</p>
   <ul>
-    <li><b>Compiler:</b> Translates the entire high-level program into machine/assembly code at once (fast execution, e.g., C).</li>
-    <li><b>Interpreter:</b> Translates and executes one statement at a time (no object file saved, e.g., BASIC/Python).</li>
+    <li><b>Compiler:</b> Translates source code into target code before execution (for example, a traditional C compiler).</li>
+    <li><b>Interpreter:</b> Executes a program by processing its instructions during execution; some interpreters first translate source into bytecode.</li>
     <li><b>Assembler:</b> Converts assembly language into relocatable machine code.</li>
     <li><b>Cousins (Preprocessor, Linker, Loader):</b> Prepare source files before compiling and link/load object files after compiling.</li>
   </ul>
@@ -2334,7 +2334,7 @@
     <li><b>Code Generation:</b> Outputs final machine assembly:<br>
       <code>MOV id3, R1; MUL #2.0, R1; MOV id2, R2; MUL R2, R1; MOV id1, R2; ADD R2, R1; MOV R1, id1</code></li>
   </ol>
-  <div class="remember">Trace <code>a := a + b * c * 2</code> step by step from Unit 1 (pp. 2–4) — guaranteed easy 10 marks!</div>
+  <div class="remember">Practice tracing <code>a := a + b * c * 2</code> through the phases; it ties the main compiler stages together.</div>
 </section>
 
 <!-- ============================ REVISION ============================ -->
