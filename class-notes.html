@@ -30,6 +30,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/webp" href="assets/img/RonitLogodark.webp" />
   <link rel="stylesheet" href="styles.css" />
+  <!-- PWA / Add to Home Screen -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#141414" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sem 7 Exam" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+  <!-- /PWA -->
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -73,5 +82,6 @@
   <script src="js/notes-data.js"></script>
   <script>renderNotesPage(CLASS_NOTES);</script>
   <script src="js/site.js"></script>
+<script src="js/pwa.js"></script>
 </body>
 </html>
