@@ -1,0 +1,18 @@
+# Sem 7 Exam — B.Tech IT (SEE Dec 2026)
+
+> Interactive exam preparation books, unit-wise class notes PDFs, and exam schedule for B.Tech Information Technology Semester VII, created by Ronit Kaushal.
+
+## Core Pages
+- [Home](https://ronitkaushal.github.io/exam7/): Overview, quick links, and upcoming exam countdown.
+- [Subject Books](https://ronitkaushal.github.io/exam7/books.html): Flip-page exam prep notebooks for all Sem 7 subjects.
+- [Exam Calendar](https://ronitkaushal.github.io/exam7/calendar.html): SEE December 2026 exam timetable.
+- [Class Notes](https://ronitkaushal.github.io/exam7/class-notes.html): Unit-wise lecture PDFs for Compiler Design, Project Management, and EBD601.
+- [Teacher Notes](https://ronitkaushal.github.io/exam7/teacher-notes.html): Faculty notes and important question banks.
+
+## Exam Prep Books
+- [Compiler Design (CS722)](https://ronitkaushal.github.io/exam7/compiler-design.html): 68 exam Q&As across Set A (2 marks), Set B (5 marks), and Set C (10 marks) covering lexical analysis, finite automata, regular expressions, CFGs, LL(1), LR/SLR/CLR/LALR parsing, syntax-directed translation, intermediate code (AST, Polish, TAC), run-time memory management, basic blocks, DAGs, and register allocation.
+- [Advanced Embedded System (CS725)](https://ronitkaushal.github.io/exam7/embedded-systems.html): Exam prep book with 5-mark answers.
+- [Project Management (PRM701)](https://ronitkaushal.github.io/exam7/project-management.html): 25 exam Q&As (5 marks each).
+- [Management II · EBD601](https://ronitkaushal.github.io/exam7/entrepreneurship.html): Entrepreneurship & Business Development exam prep book.
+- [Cloud Computing (CS727)](https://ronitkaushal.github.io/exam7/cloud-computing.html): Exam prep book with 5-mark answers.
+- [Data Analytics](https://ronitkaushal.github.io/exam7/data-analytics.html): Exam prep book with structured answers.

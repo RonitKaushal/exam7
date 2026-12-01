@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ronitkaushal.github.io/exam7/sitemap.xml
