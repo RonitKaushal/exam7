@@ -59,7 +59,7 @@
       AES Exam Book
     </a>
     <span class="slash">/</span>
-    <span class="pill hide-sm">5 marks each</span>
+    <span class="pill hide-sm">43 questions</span>
     <span class="slash s2">/</span>
     <span class="crumb" id="crumb">Cover</span>
   </div>
@@ -125,9 +125,9 @@
 <section data-kind="raw" data-title="Cover">
 <div class="page cover">
   <div class="cover-inner">
-    <div class="eyebrow">CS725 · Exam Preparation</div>
+    <div class="eyebrow">CS725 · SEE Question Bank &amp; Notes</div>
     <h1><span>Advanced</span><span>Embedded</span></h1>
-    <div class="sub">8 questions. 5 marks each. Core syllabus notes.</div>
+    <div class="sub">43 questions (Section A, B &amp; C). Answered from Embedded Systems Q&amp;A.</div>
     <img class="csk csk-f1" alt="" />
     <img class="csk csk-f2" alt="" />
     <img class="csk csk-f3" alt="" />
@@ -140,159 +140,937 @@
 <section data-kind="toc" data-title="Contents"></section>
 
 <section data-kind="flow" data-tag="✎" data-title="How to use this book">
-  <h2 class="q-title">How to write a 5-mark answer</h2>
-  <p class="q-meta">Read this once before you start. It takes 1 minute.</p>
-  <p>A 5-mark answer needs around <span class="hl">1.5 to 2 pages</span>. Examiners look for <b>definition + points + diagram/example + conclusion</b>. Every answer in this book follows that pattern.</p>
-  <h3>Symbols used</h3>
+  <h2 class="q-title">SSE Question Bank Guide (43 Questions)</h2>
+  <p class="q-meta">All questions from AES Question Bank, answered from Embedded Systems Q&amp;A.</p>
+  <p>This book covers all <b>43 questions</b> organized into three sections: <b>Section A</b> (15 Short Questions, <code>A1–A15</code>), <b>Section B</b> (14 Medium Questions, <code>B1–B14</code>), and <b>Section C</b> (14 Long Questions, <code>C1–C14</code>).</p>
   <table class="hand">
     <tr><th>Symbol</th><th>Meaning</th></tr>
-    <tr><td>Boxed definition</td><td>Write this <b>word-for-word</b> as your first line.</td></tr>
-    <tr><td>✎ Exam tip</td><td>A small trick to get extra marks.</td></tr>
-    <tr><td>★ Remember</td><td>A one-line memory hook.</td></tr>
-    <tr><td><span class="hl">Highlighted</span></td><td>Keywords the examiner looks for.</td></tr>
+    <tr><td>Boxed definition</td><td>Write this clearly as your opening line.</td></tr>
+    <tr><td>✎ Exam tip</td><td>Shortcut or trick for the exam hall.</td></tr>
+    <tr><td>★ Remember</td><td>One-line memory hook.</td></tr>
+    <tr><td><span class="hl">Highlighted</span></td><td>Key terms examiners look for.</td></tr>
   </table>
-  <div class="remember">Define → Explain → Draw/Example → Conclude.</div>
-  <p class="small">Starter exam book for Advanced Embedded System covering definitions, real-time concepts, MCU vs MPU, I/O, interrupts, RTOS, watchdog and IoT nodes.</p>
+  <div class="remember">Memorize the single <code>MOV R0, #10 / MOV R1, #5</code> program in the Quick Revision Sheet — it solves C5, C6, C9 &amp; C10!</div>
 </section>
 
-<section data-tag="Q1" data-title="What is an Embedded System?" data-group="Unit 1 · Basics">
-  <h2 class="q-title"><span class="qn">Q1</span>What is an Embedded System?</h2>
-  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Introduction</span></div>
-  
-  <div class="def" data-label="Definition">
-    An <span class="hl">embedded system</span> is a specialised computer system designed to perform dedicated functions inside a larger mechanical or electrical system, often with real-time constraints.
-  </div>
-  <p><span class="ans">Ans.</span> Characteristics:</p>
-  <ul>
-    <li><b>Dedicated function</b> — not a general-purpose PC.</li>
-    <li><b>Resource constrained</b> — limited CPU, memory, power.</li>
-    <li><b>Reactive / real-time</b> — responds to sensors and events within deadlines.</li>
-    <li><b>Reliability</b> — must run for long periods without failure.</li>
-    <li><b>Hardware–software co-design</b> — MCU/SoC + firmware.</li>
-  </ul>
-  <h3>Examples</h3>
-  <p>ABS in cars, washing-machine controllers, smart watches, routers, medical monitors, industrial PLCs.</p>
+<!-- =====================================================================
+     SECTION A — SHORT QUESTIONS (A1–A15)
+     ===================================================================== -->
 
+<section data-tag="A1" data-title="What is the full form of ARM?" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A1</span>What is the full form of ARM?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>ARM Architecture</span></div>
+  <div class="def" data-label="Answer">
+    <span class="hl">ARM</span> stands for <b>Advanced RISC Machine</b>.
+  </div>
+  <div class="remember"><b>A</b>dvanced <b>R</b>ISC <b>M</b>achine — a low-power RISC processor used in smartphones, smartwatches, and IoT devices.</div>
 </section>
 
-<section data-tag="Q2" data-title="Hard vs Soft Real-Time Systems" data-group="Unit 1 · Basics">
-  <h2 class="q-title"><span class="qn">Q2</span>Hard vs Soft Real-Time Systems</h2>
-  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Real-time</span></div>
-  
-  <div class="def" data-label="Definition">
-    A <span class="hl">real-time system</span> must produce correct results within a specified time bound (deadline).
+<section data-tag="A2" data-title="Permanent data memory in embedded systems" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A2</span>Which memory is used to store data permanently in an embedded system?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>Memory Types</span></div>
+  <div class="def" data-label="Answer">
+    <span class="hl">ROM (Read-Only Memory)</span> is used to store data and firmware permanently in an embedded system (it is non-volatile, so data stays even when power is off).
   </div>
+</section>
+
+<section data-tag="A3" data-title="Brain of an embedded system" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A3</span>Which component is considered the brain of an embedded system?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>Embedded Basics</span></div>
+  <div class="def" data-label="Answer">
+    The <span class="hl">Processor (Microprocessor or Microcontroller)</span> is considered the brain of an embedded system because it controls the entire system and executes instructions.
+  </div>
+</section>
+
+<section data-tag="A4" data-title="Architecture with separate instruction &amp; data memory" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A4</span>Which architecture uses separate memory for instructions and data?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>Computer Architecture</span></div>
+  <div class="def" data-label="Answer">
+    <span class="hl">Harvard Architecture</span> uses separate memory and separate buses for instructions and data, allowing both to be accessed simultaneously.
+  </div>
+</section>
+
+<section data-tag="A5" data-title="Stages in basic 5-stage ARM pipeline" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A5</span>How many stages are present in the basic 5-stage ARM pipeline?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>ARM Pipeline</span></div>
+  <div class="def" data-label="Answer">
+    There are <span class="hl">5 stages</span>: <b>Fetch (IF) → Decode (ID) → Execute (EX) → Memory (MEM) → Write Back (WB)</b>.
+  </div>
+</section>
+
+<section data-tag="A6" data-title="ARM register storing next instruction address" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A6</span>Which register in ARM stores the address of the next instruction?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>ARM Registers</span></div>
+  <div class="def" data-label="Answer">
+    The <span class="hl">Program Counter (PC or R15)</span> stores the address of the next instruction to be executed.
+  </div>
+</section>
+
+<section data-tag="A7" data-title="ARM instruction for addition" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A7</span>Which instruction is used to perform addition in ARM assembly language?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>ARM Instructions</span></div>
+  <div class="def" data-label="Answer">
+    The <span class="hl">ADD</span> instruction is used for addition (e.g., <code>ADD R2, R0, R1</code>).
+  </div>
+</section>
+
+<section data-tag="A8" data-title="Full form of SWI in ARM" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A8</span>What is the full form of SWI in ARM?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>ARM Interrupts</span></div>
+  <div class="def" data-label="Answer">
+    <span class="hl">SWI</span> stands for <b>Software Interrupt</b> (used to generate a software exception / system call).
+  </div>
+</section>
+
+<section data-tag="A9" data-title="ARM instruction to return from a subroutine" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A9</span>Which instruction is used to return from a subroutine in ARM?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>ARM Control Flow</span></div>
+  <div class="def" data-label="Answer">
+    <span class="hl">BX LR</span> (Branch to Link Register) is used to return from a subroutine to the calling program.
+  </div>
+</section>
+
+<section data-tag="A10" data-title="Processor architecture following RISC" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 1)">
+  <h2 class="q-title"><span class="qn">A10</span>Which processor architecture follows the Reduced Instruction Set Computing concept?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>RISC Architecture</span></div>
+  <div class="def" data-label="Answer">
+    <span class="hl">ARM Architecture (RISC)</span> follows the Reduced Instruction Set Computing concept (simple, fixed-size instructions that execute quickly).
+  </div>
+</section>
+
+<section data-tag="A11" data-title="Memory erased using ultraviolet light" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 2)">
+  <h2 class="q-title"><span class="qn">A11</span>Which memory is erased using ultraviolet light?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>Memory Types</span></div>
+  <div class="def" data-label="Answer">
+    <span class="hl">EPROM (Erasable Programmable Read-Only Memory)</span> / UVEPROM is erased using ultraviolet (UV) light.
+  </div>
+</section>
+
+<section data-tag="A12" data-title="Timer that resets unresponsive embedded system" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 2)">
+  <h2 class="q-title"><span class="qn">A12</span>Which timer is used to reset an embedded system when software becomes unresponsive?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>System Reliability</span></div>
+  <div class="def" data-label="Answer">
+    A <span class="hl">Watchdog Timer (WDT)</span> resets the embedded system automatically if software hangs or becomes unresponsive.
+  </div>
+</section>
+
+<section data-tag="A13" data-title="Atmel 8-bit RISC microcontroller family" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 2)">
+  <h2 class="q-title"><span class="qn">A13</span>Which microcontroller family is developed by Atmel and uses an 8-bit RISC architecture?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>Microcontrollers</span></div>
+  <div class="def" data-label="Answer">
+    The <span class="hl">AVR Microcontroller</span> family (developed by Atmel) uses an 8-bit RISC architecture.
+  </div>
+</section>
+
+<section data-tag="A14" data-title="16-bit compressed instruction format in ARM" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 2)">
+  <h2 class="q-title"><span class="qn">A14</span>Which instruction set provides a 16-bit compressed instruction format in ARM?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>ARM Instruction Sets</span></div>
+  <div class="def" data-label="Answer">
+    The <span class="hl">Thumb Instruction Set</span> provides a 16-bit compressed instruction format in ARM to save code memory.
+  </div>
+</section>
+
+<section data-tag="A15" data-title="Processor for digital signal processing" data-group="Section A · Short Questions (1–15)" data-src="Embedded Systems Q&amp;A.pdf (p. 2)">
+  <h2 class="q-title"><span class="qn">A15</span>Which processor is specifically designed for digital signal processing operations?</h2>
+  <div class="q-meta"><span class="marks">Section A</span><span>DSP</span></div>
+  <div class="def" data-label="Answer">
+    A <span class="hl">DSP (Digital Signal Processor)</span> is specifically designed to process digital signals (audio, video, radar, medical signals) at high speed.
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION B — 5 MARKS QUESTIONS (B1–B14)
+     ===================================================================== -->
+
+<section data-tag="B1" data-title="Five major components of an embedded system" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 2–3)">
+  <h2 class="q-title"><span class="qn">B1</span>List any five major components of an embedded system.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · Embedded Basics</span></div>
+
+  <div class="def" data-label="Definition">
+    An <span class="hl">embedded system</span> is a combination of hardware and software designed to perform a specific, dedicated task.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 130">
+      <rect class="sk" x="15" y="40" width="120" height="48" rx="8"/><text x="75" y="62" text-anchor="middle" class="t-b">Input Devices</text><text x="75" y="79" text-anchor="middle" class="t-xs">Sensors / Keys</text>
+      <path class="sk" d="M135 64 H195" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="200" y="34" width="180" height="60" rx="8"/><text x="290" y="60" text-anchor="middle" class="t-b">Processor</text><text x="290" y="80" text-anchor="middle" class="t-xs">Brain (MPU / MCU)</text>
+      <path class="sk" d="M380 64 H440" marker-end="url(#arr)"/>
+      <rect class="sk" x="445" y="40" width="140" height="48" rx="8"/><text x="515" y="62" text-anchor="middle" class="t-b">Output Devices</text><text x="515" y="79" text-anchor="middle" class="t-xs">Motor / Display</text>
+      <rect class="sk" x="85" y="102" width="140" height="24" rx="6"/><text x="155" y="118" text-anchor="middle" class="t-xs">Power Supply</text>
+      <rect class="sk" x="365" y="102" width="150" height="24" rx="6"/><text x="440" y="118" text-anchor="middle" class="t-xs">Memory (RAM/ROM)</text>
+    </svg>
+    <figcaption data-n="B1.1">Five major components of an embedded system</figcaption>
+  </figure>
+
   <table class="hand">
-    <tr><th>Type</th><th>Deadline miss</th><th>Example</th></tr>
-    <tr><td>Hard real-time</td><td>Catastrophic / useless</td><td>Airbag, pacemaker, ABS</td></tr>
-    <tr><td>Firm real-time</td><td>Result discarded; rare misses OK</td><td>Multimedia frame</td></tr>
-    <tr><td>Soft real-time</td><td>Degraded quality</td><td>UI animation, online game</td></tr>
+    <tr><th>Component</th><th>Function</th></tr>
+    <tr><td><b>1. Processor</b></td><td>Controls the entire system and executes instructions.</td></tr>
+    <tr><td><b>2. Memory</b></td><td>Stores programs (ROM/Flash) and temporary data (RAM).</td></tr>
+    <tr><td><b>3. Input Devices</b></td><td>Receive input from users (buttons) or sensors (temperature, water level).</td></tr>
+    <tr><td><b>4. Output Devices</b></td><td>Display results (LCD/LED) or perform physical actions (motors, alarms).</td></tr>
+    <tr><td><b>5. Power Supply</b></td><td>Provides stable electrical power to all parts of the system.</td></tr>
   </table>
-  <div class="remember">Hard = must never miss. Soft = better late than never (usually).</div>
-
+  <p><b>Example:</b> In a <b>washing machine</b>, the processor controls the wash cycle, sensors detect water level, and the motor rotates the drum.</p>
 </section>
 
-<section data-tag="Q3" data-title="Microcontroller vs Microprocessor" data-group="Unit 1 · Hardware">
-  <h2 class="q-title"><span class="qn">Q3</span>Microcontroller vs Microprocessor</h2>
-  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 1 · MCU vs MPU</span></div>
-  
-  <div class="def" data-label="Definition">
-    A <span class="hl">microcontroller (MCU)</span> integrates CPU, memory and peripherals on one chip for embedded control. A <span class="hl">microprocessor (MPU)</span> is mainly the CPU and needs external chips.
-  </div>
+<section data-tag="B2" data-title="Five types of memory based on characteristics" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 3)">
+  <h2 class="q-title"><span class="qn">B2</span>Identify and name the five types of memory used in embedded systems based on their characteristics: volatile memory, non-volatile read-only memory, electrically erasable memory, memory requiring periodic refreshing, and ultraviolet-erasable programmable memory.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Memory Types</span></div>
+
   <table class="hand">
-    <tr><th>Point</th><th>Microcontroller</th><th>Microprocessor</th></tr>
-    <tr><td>Integration</td><td>CPU + RAM/ROM + I/O on-chip</td><td>CPU only (typically)</td></tr>
-    <tr><td>Cost / power</td><td>Lower for dedicated tasks</td><td>Higher system cost</td></tr>
-    <tr><td>Use</td><td>Embedded control</td><td>PCs, servers, complex OS</td></tr>
-    <tr><td>Design</td><td>Fewer external parts</td><td>Needs external memory/peripherals</td></tr>
+    <tr><th>Characteristic</th><th>Memory Type</th><th>Explanation</th></tr>
+    <tr><td>1. Volatile memory</td><td><b>RAM</b></td><td>Temporary memory; loses data when power is turned off.</td></tr>
+    <tr><td>2. Non-volatile read-only memory</td><td><b>ROM</b></td><td>Stores permanent data/firmware even without power.</td></tr>
+    <tr><td>3. Electrically erasable memory</td><td><b>EEPROM</b></td><td>Data can be erased and rewritten electrically.</td></tr>
+    <tr><td>4. Requires periodic refreshing</td><td><b>DRAM</b></td><td>Stores bits in capacitors and must be refreshed regularly to keep data.</td></tr>
+    <tr><td>5. Ultraviolet-erasable programmable memory</td><td><b>EPROM</b></td><td>Data is erased by shining ultraviolet (UV) light through its window.</td></tr>
   </table>
-
+  <div class="remember"><b>Volatile = Temporary (RAM)</b>; <b>Non-volatile = Permanent (ROM)</b>!</div>
 </section>
 
-<section data-tag="Q4" data-title="Sensors and Actuators" data-group="Unit 2 · I/O">
-  <h2 class="q-title"><span class="qn">Q4</span>Sensors and Actuators</h2>
-  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Interfacing</span></div>
-  
+<section data-tag="B3" data-title="Differentiate RISC and CISC on five parameters" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 3)">
+  <h2 class="q-title"><span class="qn">B3</span>Differentiate between RISC and CISC architectures on the basis of five parameters.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Processor Architecture</span></div>
+
+  <table class="hand">
+    <tr><th>Parameter</th><th>RISC</th><th>CISC</th></tr>
+    <tr><td><b>1. Full form</b></td><td>Reduced Instruction Set Computer</td><td>Complex Instruction Set Computer</td></tr>
+    <tr><td><b>2. Instructions</b></td><td>Fewer, simpler instructions</td><td>Many, complex instructions</td></tr>
+    <tr><td><b>3. Execution</b></td><td>Most instructions execute in <b>1 clock cycle</b></td><td>Complex instructions may take <b>multiple cycles</b></td></tr>
+    <tr><td><b>4. Instruction size</b></td><td>Usually <b>fixed</b></td><td>Usually <b>variable</b></td></tr>
+    <tr><td><b>5. Hardware design</b></td><td>Relatively <b>simple</b></td><td>Relatively <b>complex</b></td></tr>
+  </table>
+  <p><b>Examples:</b> RISC → <b>ARM, AVR</b> &nbsp;|&nbsp; CISC → <b>Intel x86, 8051</b>.</p>
+  <div class="remember"><b>RISC</b> = Simple, Fixed-size, 1-cycle (ARM); <b>CISC</b> = Complex, Variable-size, multi-cycle (x86).</div>
+</section>
+
+<section data-tag="B4" data-title="Five stages of ARM pipeline in sequence" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 4)">
+  <h2 class="q-title"><span class="qn">B4</span>Write the five stages of the ARM pipeline in the correct sequence.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>ARM Pipeline</span></div>
+
   <div class="def" data-label="Definition">
-    A <span class="hl">sensor</span> converts a physical quantity into an electrical signal. An <span class="hl">actuator</span> converts an electrical command into physical action.
+    <span class="hl">Pipelining</span> is a technique where multiple instructions are processed in overlapping stages (like a factory assembly line) to boost processor speed.
   </div>
-  <ul>
-    <li><b>Sensors:</b> temperature (thermistor/LM35), light (LDR/photodiode), accelerometer, pressure, proximity.</li>
-    <li><b>Actuators:</b> motors, relays, solenoids, LEDs, buzzers, servos.</li>
-  </ul>
-  <p>Typical embedded loop: <b>Sense → Process → Actuate → Feedback</b>.</p>
-  <div class="tip">✎ Draw a block diagram: Sensor → ADC → MCU → Driver → Actuator.</div>
 
+  <figure class="fig">
+    <svg viewBox="0 0 600 85">
+      <rect class="sk" x="10" y="20" width="96" height="44" rx="6"/><text x="58" y="40" text-anchor="middle" class="t-b">1. IF</text><text x="58" y="56" text-anchor="middle" class="t-xs">Fetch</text>
+      <path class="sk" d="M106 42 H124" marker-end="url(#arr)"/>
+      <rect class="sk" x="128" y="20" width="96" height="44" rx="6"/><text x="176" y="40" text-anchor="middle" class="t-b">2. ID</text><text x="176" y="56" text-anchor="middle" class="t-xs">Decode</text>
+      <path class="sk" d="M224 42 H242" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="246" y="20" width="96" height="44" rx="6"/><text x="294" y="40" text-anchor="middle" class="t-b">3. EX</text><text x="294" y="56" text-anchor="middle" class="t-xs">Execute</text>
+      <path class="sk" d="M342 42 H360" marker-end="url(#arr)"/>
+      <rect class="sk" x="364" y="20" width="96" height="44" rx="6"/><text x="412" y="40" text-anchor="middle" class="t-b">4. MEM</text><text x="412" y="56" text-anchor="middle" class="t-xs">Memory</text>
+      <path class="sk" d="M460 42 H478" marker-end="url(#arr)"/>
+      <rect class="sk" x="482" y="20" width="106" height="44" rx="6"/><text x="535" y="40" text-anchor="middle" class="t-b">5. WB</text><text x="535" y="56" text-anchor="middle" class="t-xs">Write Back</text>
+    </svg>
+    <figcaption data-n="B4.1">5-stage ARM pipeline in exact sequence</figcaption>
+  </figure>
+
+  <ol>
+    <li><b>Instruction Fetch (IF):</b> Reads the instruction from memory.</li>
+    <li><b>Instruction Decode (ID):</b> Understands what the instruction asks to do.</li>
+    <li><b>Execute (EX):</b> Performs the arithmetic or logical operation in the ALU.</li>
+    <li><b>Memory Access (MEM):</b> Reads from or writes to data memory if required.</li>
+    <li><b>Write Back (WB):</b> Stores the final result back into a register.</li>
+  </ol>
+  <div class="remember"><b>Fetch → Decode → Execute → Memory → Write Back</b> (IF-ID-EX-MEM-WB).</div>
 </section>
 
-<section data-tag="Q5" data-title="Interrupts in Embedded Systems" data-group="Unit 2 · Internals">
-  <h2 class="q-title"><span class="qn">Q5</span>Interrupts in Embedded Systems</h2>
-  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Interrupts</span></div>
-  
+<section data-tag="B5" data-title="ARM instructions for 5 operations" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 5)">
+  <h2 class="q-title"><span class="qn">B5</span>Identify the ARM instructions used for the following operations: Addition, Subtraction, Multiplication, Logical AND and Data Transfer.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>ARM Instructions</span></div>
+
+  <table class="hand">
+    <tr><th>Operation</th><th>ARM Instruction</th><th>Example</th></tr>
+    <tr><td><b>Addition</b></td><td><code>ADD</code></td><td><code>ADD R0, R1, R2</code></td></tr>
+    <tr><td><b>Subtraction</b></td><td><code>SUB</code></td><td><code>SUB R0, R1, R2</code></td></tr>
+    <tr><td><b>Multiplication</b></td><td><code>MUL</code></td><td><code>MUL R0, R1, R2</code></td></tr>
+    <tr><td><b>Logical AND</b></td><td><code>AND</code></td><td><code>AND R0, R1, R2</code></td></tr>
+    <tr><td><b>Data Transfer</b></td><td><code>MOV</code></td><td><code>MOV R0, R1</code></td></tr>
+  </table>
+  <p><b>Example:</b> In <code>ADD R0, R1, R2</code>, if <code>R1 = 10</code> and <code>R2 = 5</code>, then <code>R0 = 15</code>.</p>
+</section>
+
+<section data-tag="B6" data-title="Full forms: ARM, AVR, PIC, DSP, SWI" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 5)">
+  <h2 class="q-title"><span class="qn">B6</span>Write the full forms of the following: ARM, AVR, PIC, DSP and SWI.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Abbreviations</span></div>
+
+  <table class="hand">
+    <tr><th>Short Form</th><th>Full Form</th></tr>
+    <tr><td><b>ARM</b></td><td>Advanced RISC Machine</td></tr>
+    <tr><td><b>AVR</b></td><td>Alf and Vegard's RISC Processor <i>(commonly taught expansion)</i></td></tr>
+    <tr><td><b>PIC</b></td><td>Peripheral Interface Controller</td></tr>
+    <tr><td><b>DSP</b></td><td>Digital Signal Processor</td></tr>
+    <tr><td><b>SWI</b></td><td>Software Interrupt</td></tr>
+  </table>
+</section>
+
+<section data-tag="B7" data-title="Five applications of ARM processors" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 5)">
+  <h2 class="q-title"><span class="qn">B7</span>List any five applications of ARM processors.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>ARM Applications</span></div>
+
+  <p>ARM processors are widely used because of their <span class="hl">low power consumption</span>, small size, and high performance:</p>
+  <ol>
+    <li><b>Smartphones:</b> Running mobile apps while saving battery life.</li>
+    <li><b>Smartwatches:</b> Tracking health, steps, and heart rate.</li>
+    <li><b>Automobiles:</b> Controlling engine, airbags, and dashboard systems.</li>
+    <li><b>Medical devices:</b> Portable patient health monitors and diagnostic tools.</li>
+    <li><b>IoT devices:</b> Controlling smart home lights, cameras, and appliances.</li>
+  </ol>
+</section>
+
+<section data-tag="B8" data-title="Purpose of ARM registers R0, R13, R14, R15, CPSR" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 6)">
+  <h2 class="q-title"><span class="qn">B8</span>Identify the purpose of the following ARM registers: R0, R13, R14, R15 and CPSR.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>ARM Registers</span></div>
+
+  <p>Registers are tiny, super-fast storage spots inside the CPU:</p>
+  <table class="hand">
+    <tr><th>Register</th><th>Name</th><th>Purpose</th></tr>
+    <tr><td><b>R0</b></td><td>General Purpose Register</td><td>Stores data and calculation results.</td></tr>
+    <tr><td><b>R13</b></td><td>Stack Pointer (SP)</td><td>Stores the current top address of the stack.</td></tr>
+    <tr><td><b>R14</b></td><td>Link Register (LR)</td><td>Stores the return address when calling a function.</td></tr>
+    <tr><td><b>R15</b></td><td>Program Counter (PC)</td><td>Holds the address of the next instruction to execute.</td></tr>
+    <tr><td><b>CPSR</b></td><td>Current Program Status Register</td><td>Stores processor status and condition flags (N, Z, C, V, Q).</td></tr>
+  </table>
+  <div class="remember"><b>R13 = Stack (SP) · R14 = Return (LR) · R15 = Program (PC)</b>.</div>
+</section>
+
+<section data-tag="B9" data-title="Five condition flags in ARM CPSR" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 6)">
+  <h2 class="q-title"><span class="qn">B9</span>Write the five condition flags available in the ARM Current Program Status Register (CPSR).</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>ARM CPSR</span></div>
+
+  <table class="hand">
+    <tr><th>Flag</th><th>Name</th><th>When it is set (1)</th></tr>
+    <tr><td><b>N</b></td><td>Negative</td><td>Result is negative.</td></tr>
+    <tr><td><b>Z</b></td><td>Zero</td><td>Result is zero (e.g., <code>5 − 5 = 0</code> sets <code>Z = 1</code>).</td></tr>
+    <tr><td><b>C</b></td><td>Carry</td><td>Unsigned addition produces a carry (or no borrow in subtraction).</td></tr>
+    <tr><td><b>V</b></td><td>Overflow</td><td>Result exceeds the signed 32-bit number range.</td></tr>
+    <tr><td><b>Q</b></td><td>Saturation</td><td>Indicates saturation / overflow in saturating DSP instructions.</td></tr>
+  </table>
+  <div class="remember"><b>N, Z, C, V</b> are the 4 basic flags; <b>Q</b> is the 5th saturation flag!</div>
+</section>
+
+<section data-tag="B10" data-title="Classify 5 systems: Embedded vs General-purpose" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 7)">
+  <h2 class="q-title"><span class="qn">B10</span>Identify whether the following are examples of embedded systems or general-purpose computer systems: Washing machine, Desktop computer, Digital camera, ATM and Microwave oven.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>System Classification</span></div>
+
+  <table class="hand">
+    <tr><th>Device</th><th>System Type</th><th>Reason</th></tr>
+    <tr><td><b>Washing machine</b></td><td>Embedded system</td><td>Dedicated to washing clothes.</td></tr>
+    <tr><td><b>Desktop computer</b></td><td>General-purpose system</td><td>Runs many different apps (coding, browsing, games).</td></tr>
+    <tr><td><b>Digital camera</b></td><td>Embedded system</td><td>Dedicated to capturing photos and videos.</td></tr>
+    <tr><td><b>ATM</b></td><td>Embedded system</td><td>Dedicated to banking/cash transactions.</td></tr>
+    <tr><td><b>Microwave oven</b></td><td>Embedded system</td><td>Dedicated to heating food.</td></tr>
+  </table>
+  <div class="remember"><b>1 fixed job = Embedded</b>; <b>Many jobs = General-purpose</b>.</div>
+</section>
+
+<section data-tag="B11" data-title="Five characteristics of Harvard Architecture" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 7–8)">
+  <h2 class="q-title"><span class="qn">B11</span>Write the five basic characteristics of the Harvard Architecture.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Computer Architecture</span></div>
+
   <div class="def" data-label="Definition">
-    An <span class="hl">interrupt</span> is an asynchronous event that temporarily stops the main program so the CPU can run an Interrupt Service Routine (ISR).
+    <span class="hl">Harvard Architecture</span> uses separate memories and separate buses for program instructions and data.
   </div>
   <ol>
-    <li>Event occurs (timer, GPIO edge, UART RX).</li>
-    <li>CPU finishes current instruction (usually), saves context.</li>
-    <li>Jumps to ISR / vector.</li>
-    <li>ISR handles event quickly.</li>
-    <li>Restores context and resumes main program.</li>
+    <li>Uses <b>separate memory</b> for instructions and data.</li>
+    <li>Uses <b>separate buses</b> (address and data buses) for instructions and data.</li>
+    <li>Instructions and data can be <b>accessed simultaneously</b>.</li>
+    <li>Provides <b>faster execution</b> by eliminating memory access bottlenecks.</li>
+    <li>Supports <b>different memory sizes</b> and widths for instructions vs. data.</li>
   </ol>
-  <div class="remember">Keep ISRs short. Heavy work belongs in the main loop / RTOS task.</div>
-
+  <p><b>Examples:</b> AVR and PIC microcontrollers.</p>
 </section>
 
-<section data-tag="Q6" data-title="RTOS — Need and Basic Concepts" data-group="Unit 3 · Software">
-  <h2 class="q-title"><span class="qn">Q6</span>RTOS — Need and Basic Concepts</h2>
-  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · RTOS</span></div>
-  
-  <div class="def" data-label="Definition">
-    A <span class="hl">Real-Time Operating System (RTOS)</span> manages tasks with predictable timing using scheduling, synchronisation and inter-task communication.
-  </div>
-  <p>Why use an RTOS in advanced embedded systems?</p>
-  <ul>
-    <li>Multiple concurrent activities (sensing, control, communication).</li>
-    <li>Priority-based scheduling for deadlines.</li>
-    <li>Cleaner design than one giant super-loop.</li>
-  </ul>
-  <h3>Core ideas to mention</h3>
-  <ul>
-    <li><b>Task / thread</b>, <b>priority</b>, <b>preemption</b></li>
-    <li><b>Semaphore / mutex</b> for shared resources</li>
-    <li><b>Queue / mailbox</b> for message passing</li>
-    <li><b>Determinism</b> and bounded latency</li>
-  </ul>
+<section data-tag="B12" data-title="Match ARM instructions: ADD, SUB, MOV, CMP, B" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 8)">
+  <h2 class="q-title"><span class="qn">B12</span>Match the following ARM instructions with their functions: ADD, SUB, MOV, CMP and B.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>ARM Instructions</span></div>
 
+  <table class="hand">
+    <tr><th>Instruction</th><th>Function</th><th>Example</th></tr>
+    <tr><td><b>ADD</b></td><td>Adds two values.</td><td><code>ADD R0, R1, R2</code></td></tr>
+    <tr><td><b>SUB</b></td><td>Subtracts two values.</td><td><code>SUB R0, R1, R2</code></td></tr>
+    <tr><td><b>MOV</b></td><td>Copies data into a register.</td><td><code>MOV R0, R1</code></td></tr>
+    <tr><td><b>CMP</b></td><td>Compares two values and updates flags.</td><td><code>CMP R0, R1</code></td></tr>
+    <tr><td><b>B</b></td><td>Jumps (branches) to another instruction/label.</td><td><code>B LOOP</code></td></tr>
+  </table>
 </section>
 
-<section data-tag="Q7" data-title="Watchdog Timer" data-group="Unit 2 · Reliability">
-  <h2 class="q-title"><span class="qn">Q7</span>Watchdog Timer</h2>
-  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 2 · Reliability</span></div>
-  
-  <div class="def" data-label="Definition">
-    A <span class="hl">watchdog timer (WDT)</span> is a hardware timer that resets the system if software fails to “kick” it within a timeout — recovering from hangs.
-  </div>
-  <p>Use in safety-critical and unattended devices. Firmware must periodically refresh the WDT in the healthy path only.</p>
+<section data-tag="B13" data-title="Microcontroller architectures: AVR, PIC, 8051, ARM, 68HC11" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 8)">
+  <h2 class="q-title"><span class="qn">B13</span>Identify the microcontroller architecture associated with the following: AVR, PIC, 8051, ARM and Motorola 68HC11.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>Microcontroller Architectures</span></div>
 
+  <table class="hand">
+    <tr><th>Microcontroller</th><th>Instruction Architecture</th><th>Memory Architecture</th></tr>
+    <tr><td><b>AVR</b></td><td>RISC</td><td>Modified Harvard</td></tr>
+    <tr><td><b>PIC</b></td><td>RISC</td><td>Harvard</td></tr>
+    <tr><td><b>8051</b></td><td>CISC</td><td>Harvard</td></tr>
+    <tr><td><b>ARM</b></td><td>RISC</td><td>ARM7: Von Neumann · ARM9: Harvard</td></tr>
+    <tr><td><b>Motorola 68HC11</b></td><td>CISC</td><td>Von Neumann</td></tr>
+  </table>
+  <div class="remember"><b>RISC:</b> AVR, PIC, ARM · <b>CISC:</b> 8051, Motorola 68HC11.</div>
 </section>
 
-<section data-tag="Q8" data-title="IoT Embedded Node Architecture" data-group="Unit 3 · Advanced">
-  <h2 class="q-title"><span class="qn">Q8</span>IoT Embedded Node Architecture</h2>
-  <div class="q-meta"><span class="marks">5 marks</span><span>Unit 3 · IoT</span></div>
-  
-  <div class="def" data-label="Definition">
-    An <span class="hl">IoT embedded node</span> senses the environment, processes data locally, and communicates to a gateway or cloud.
+<section data-tag="B14" data-title="Five applications of DSP processors" data-group="Section B · 5 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 8–9)">
+  <h2 class="q-title"><span class="qn">B14</span>Write any five applications of DSP processors.</h2>
+  <div class="q-meta"><span class="marks">5 marks</span><span>DSP Applications</span></div>
+
+  <p>A <span class="hl">Digital Signal Processor (DSP)</span> is built to process real-world signals (converted to numbers) very fast:</p>
+  <table class="hand">
+    <tr><th>Application</th><th>Purpose</th></tr>
+    <tr><td><b>1. Audio processing</b></td><td>Improves sound quality and removes background noise (e.g., ANC headphones).</td></tr>
+    <tr><td><b>2. Image processing</b></td><td>Sharpens, filters, and enhances digital images.</td></tr>
+    <tr><td><b>3. Telecommunications</b></td><td>Processes mobile voice and wireless communication signals.</td></tr>
+    <tr><td><b>4. Medical equipment</b></td><td>Processes ECG and other patient signals cleanly.</td></tr>
+    <tr><td><b>5. Radar systems</b></td><td>Detects objects and measures distance/speed from reflected signals.</td></tr>
+  </table>
+</section>
+
+<!-- =====================================================================
+     SECTION C — 10 MARKS QUESTIONS (C1–C14)
+     ===================================================================== -->
+
+<section data-tag="C1" data-title="Classify 10 systems: Embedded vs General-purpose" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 10–11)">
+  <h2 class="q-title"><span class="qn">C1</span>Classify the following systems as embedded systems or general-purpose computer systems: ATM, laptop, washing machine, desktop computer, digital camera, microwave oven, smartphone, printer, traffic light controller and calculator.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Unit 1 · System Classification</span></div>
+
+  <div class="def" data-label="Definitions">
+    <p>An <span class="hl">Embedded System</span> is a combination of hardware and software built to do <b>one specific task</b>. A <span class="hl">General-Purpose Computer System</span> is built to perform <b>multiple tasks</b> and run many different applications.</p>
   </div>
+
+  <table class="hand">
+    <tr><th>Device</th><th>System Type</th><th>Reason</th></tr>
+    <tr><td>1. ATM</td><td><b>Embedded</b></td><td>Dedicated to banking &amp; cash dispensing.</td></tr>
+    <tr><td>2. Laptop</td><td><b>General-purpose</b></td><td>Runs many different apps (coding, browsing, office).</td></tr>
+    <tr><td>3. Washing machine</td><td><b>Embedded</b></td><td>Controls washing, rinsing, and spinning cycles.</td></tr>
+    <tr><td>4. Desktop computer</td><td><b>General-purpose</b></td><td>Performs general computing across any installed software.</td></tr>
+    <tr><td>5. Digital camera</td><td><b>Embedded</b></td><td>Dedicated to capturing photos and videos.</td></tr>
+    <tr><td>6. Microwave oven</td><td><b>Embedded</b></td><td>Controls heating timer and temperature.</td></tr>
+    <tr><td>7. Smartphone</td><td><b>General-purpose</b></td><td>Runs many apps (contains embedded chips inside, but overall is general-purpose).</td></tr>
+    <tr><td>8. Printer</td><td><b>Embedded</b></td><td>Dedicated to printing/scanning documents.</td></tr>
+    <tr><td>9. Traffic light controller</td><td><b>Embedded</b></td><td>Controls red/yellow/green signal timing.</td></tr>
+    <tr><td>10. Calculator</td><td><b>Embedded</b></td><td>Dedicated to mathematical calculations.</td></tr>
+  </table>
+
+  <h3>Key Differences</h3>
+  <table class="hand">
+    <tr><th>Feature</th><th>Embedded System</th><th>General-Purpose System</th></tr>
+    <tr><td>Task</td><td>Single / specific task</td><td>Multiple tasks</td></tr>
+    <tr><td>Memory &amp; Power</td><td>Limited memory, low power</td><td>Large memory, higher power</td></tr>
+    <tr><td>Software</td><td>Application-specific firmware</td><td>Many user-installed applications</td></tr>
+  </table>
+</section>
+
+<section data-tag="C2" data-title="Characteristics of RAM, ROM, Flash, DRAM, UVEPROM" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 11–12)">
+  <h2 class="q-title"><span class="qn">C2</span>Identify and write the characteristics of the following memory types: RAM, ROM, Flash, DRAM and UVEPROM. Write two characteristics of each.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Memory Types</span></div>
+
+  <p>Memory in an embedded system stores program instructions and runtime data:</p>
   <ol>
-    <li><b>Sensing layer</b> — sensors / ADC</li>
-    <li><b>Processing</b> — MCU/SoC firmware</li>
-    <li><b>Connectivity</b> — Wi-Fi, BLE, LoRa, cellular</li>
-    <li><b>Power</b> — battery, PMIC, sleep modes</li>
-    <li><b>Cloud / app</b> — dashboards, alerts, OTA updates</li>
+    <li><b>RAM (Random Access Memory):</b>
+      <ul>
+        <li>It is <b>volatile</b> memory (data is lost when power is turned off).</li>
+        <li>Allows fast reading and writing of temporary data (e.g., calculation results).</li>
+      </ul>
+    </li>
+    <li><b>ROM (Read-Only Memory):</b>
+      <ul>
+        <li>It is <b>non-volatile</b> memory (keeps data even without power).</li>
+        <li>Contents are fixed and cannot be easily modified (stores permanent firmware).</li>
+      </ul>
+    </li>
+    <li><b>Flash Memory:</b>
+      <ul>
+        <li>It is <b>non-volatile</b> memory.</li>
+        <li>Can be electrically erased and rewritten in <b>blocks</b> (used in pen drives and MCU firmware).</li>
+      </ul>
+    </li>
+    <li><b>DRAM (Dynamic Random Access Memory):</b>
+      <ul>
+        <li>Requires <b>periodic refreshing</b> to retain stored data.</li>
+        <li>Stores bits using tiny capacitors and provides high memory density (main RAM).</li>
+      </ul>
+    </li>
+    <li><b>UVEPROM (Ultraviolet Erasable Programmable ROM):</b>
+      <ul>
+        <li>Data is erased using <b>ultraviolet (UV) light</b>.</li>
+        <li>It is non-volatile and retains data when power is turned off.</li>
+      </ul>
+    </li>
   </ol>
-  <div class="tip">✎ Mention power optimisation (sleep, duty cycle) for extra marks.</div>
 
+  <table class="hand">
+    <tr><th>Memory</th><th>Quick Memory Hook</th></tr>
+    <tr><td>RAM</td><td>Temporary (volatile) read/write</td></tr>
+    <tr><td>ROM</td><td>Permanent (non-volatile) read-only</td></tr>
+    <tr><td>Flash</td><td>Electrically erased in blocks</td></tr>
+    <tr><td>DRAM</td><td>Capacitor-based, needs refreshing</td></tr>
+    <tr><td>UVEPROM</td><td>Erased using UV light</td></tr>
+  </table>
+</section>
+
+<section data-tag="C3" data-title="Draw Harvard Architecture and label 10 components" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 12–14)">
+  <h2 class="q-title"><span class="qn">C3</span>Draw the Harvard Architecture and label any 10 components or connections.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Computer Architecture</span></div>
+
+  <div class="def" data-label="Definition">
+    <span class="hl">Harvard Architecture</span> uses <b>separate memory</b> and <b>separate buses</b> for instructions and data, allowing the CPU to fetch an instruction and read/write data at the exact same time.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 230">
+      <rect class="sk" x="15" y="30" width="145" height="150" rx="8"/>
+      <text x="87" y="55" text-anchor="middle" class="t-b">Instruction</text><text x="87" y="75" text-anchor="middle" class="t-b">Memory</text>
+      <text x="87" y="105" text-anchor="middle" class="t-xs">(Program Code)</text>
+
+      <rect class="sk-shade" x="225" y="20" width="150" height="190" rx="10"/>
+      <text x="300" y="42" text-anchor="middle" class="t-b">CPU</text>
+      <rect class="sk" x="240" y="52" width="120" height="28" rx="4"/><text x="300" y="71" text-anchor="middle" class="t-xs">Control Unit (CU)</text>
+      <rect class="sk" x="240" y="88" width="120" height="28" rx="4"/><text x="300" y="107" text-anchor="middle" class="t-xs">ALU</text>
+      <rect class="sk" x="240" y="124" width="120" height="26" rx="4"/><text x="300" y="141" text-anchor="middle" class="t-xs">Registers</text>
+      <rect class="sk" x="240" y="156" width="120" height="22" rx="4"/><text x="300" y="171" text-anchor="middle" class="t-xs">Program Counter (PC)</text>
+      <rect class="sk" x="240" y="182" width="120" height="22" rx="4"/><text x="300" y="197" text-anchor="middle" class="t-xs">Instruction Reg (IR)</text>
+
+      <rect class="sk" x="440" y="30" width="145" height="150" rx="8"/>
+      <text x="512" y="55" text-anchor="middle" class="t-b">Data</text><text x="512" y="75" text-anchor="middle" class="t-b">Memory</text>
+      <text x="512" y="105" text-anchor="middle" class="t-xs">(Variables &amp; Results)</text>
+
+      <path class="sk" d="M225 75 H162" marker-end="url(#arr)"/><text x="193" y="67" text-anchor="middle" class="t-xs">Inst Addr Bus</text>
+      <path class="sk" d="M162 135 H225" marker-end="url(#arr)"/><text x="193" y="127" text-anchor="middle" class="t-xs">Inst Bus</text>
+
+      <path class="sk" d="M375 75 H438" marker-end="url(#arr)"/><text x="407" y="67" text-anchor="middle" class="t-xs">Data Addr Bus</text>
+      <path class="sk" d="M375 135 H438" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="407" y="127" text-anchor="middle" class="t-xs">Data Bus</text>
+    </svg>
+    <figcaption data-n="C3.1">Harvard Architecture with 12 labeled components and separate buses</figcaption>
+  </figure>
+
+  <table class="hand">
+    <tr><th>#</th><th>Component / Bus</th><th>Function</th></tr>
+    <tr><td>1</td><td>CPU</td><td>Controls and executes all instructions.</td></tr>
+    <tr><td>2</td><td>Control Unit (CU)</td><td>Directs processor timing and control signals.</td></tr>
+    <tr><td>3</td><td>ALU</td><td>Performs arithmetic and logical operations.</td></tr>
+    <tr><td>4</td><td>Program Counter (PC)</td><td>Holds address of the next instruction.</td></tr>
+    <tr><td>5</td><td>Registers</td><td>Store temporary data inside CPU.</td></tr>
+    <tr><td>6</td><td>Instruction Register (IR)</td><td>Holds the currently fetched instruction.</td></tr>
+    <tr><td>7</td><td>Instruction Address Bus</td><td>Carries instruction memory addresses from CPU.</td></tr>
+    <tr><td>8</td><td>Instruction Bus</td><td>Transfers instructions from Instruction Memory to CPU.</td></tr>
+    <tr><td>9</td><td>Data Address Bus</td><td>Carries data memory addresses from CPU.</td></tr>
+    <tr><td>10</td><td>Data Bus</td><td>Transfers data/results between CPU and Data Memory.</td></tr>
+    <tr><td>11</td><td>Instruction Memory</td><td>Stores program code.</td></tr>
+    <tr><td>12</td><td>Data Memory</td><td>Stores variables and computed results.</td></tr>
+  </table>
+  <p><b>Advantages:</b> Faster execution, simultaneous instruction + data access, no bus conflicts. <b>Examples:</b> AVR, PIC.</p>
+</section>
+
+<section data-tag="C4" data-title="Full forms of 10 ARM &amp; embedded abbreviations" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 14)">
+  <h2 class="q-title"><span class="qn">C4</span>Write the full forms of any 10 commonly used ARM and embedded-system abbreviations: ARM, AVR, PIC, DSP, SWI, CPSR, PC, SP, LR and ALU.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Abbreviations</span></div>
+
+  <table class="hand">
+    <tr><th>Abbreviation</th><th>Full Form</th><th>Purpose</th></tr>
+    <tr><td><b>1. ARM</b></td><td>Advanced RISC Machine</td><td>Low-power RISC processor architecture.</td></tr>
+    <tr><td><b>2. AVR</b></td><td>Alf and Vegard's RISC Processor</td><td>Atmel 8-bit RISC microcontroller family <i>(academic expansion)</i>.</td></tr>
+    <tr><td><b>3. PIC</b></td><td>Peripheral Interface Controller</td><td>Microchip Harvard-based microcontroller family.</td></tr>
+    <tr><td><b>4. DSP</b></td><td>Digital Signal Processor</td><td>Processor optimized for fast audio/video/signal math.</td></tr>
+    <tr><td><b>5. SWI</b></td><td>Software Interrupt</td><td>Instruction that triggers a software exception / OS call.</td></tr>
+    <tr><td><b>6. CPSR</b></td><td>Current Program Status Register</td><td>Stores processor mode and condition flags (N, Z, C, V, Q).</td></tr>
+    <tr><td><b>7. PC</b></td><td>Program Counter</td><td>Stores address of the next instruction to execute (R15).</td></tr>
+    <tr><td><b>8. SP</b></td><td>Stack Pointer</td><td>Stores the current top address of the stack (R13).</td></tr>
+    <tr><td><b>9. LR</b></td><td>Link Register</td><td>Stores the return address during a subroutine call (R14).</td></tr>
+    <tr><td><b>10. ALU</b></td><td>Arithmetic Logic Unit</td><td>Performs all arithmetic (+, −) and logic (AND, OR) operations.</td></tr>
+  </table>
+</section>
+
+<section data-tag="C5" data-title="ARM instructions for 10 operations" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (p. 15)">
+  <h2 class="q-title"><span class="qn">C5</span>Write the ARM instructions for the following operations: Addition, subtraction, multiplication, logical AND, logical OR, data transfer, comparison, branch, move and bitwise exclusive OR.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>ARM Instructions</span></div>
+
+  <p>ARM assembly uses short keywords called <b>mnemonics</b>. In 3-operand instructions like <code>ADD R2, R0, R1</code>, <code>R0</code> and <code>R1</code> are inputs and <code>R2</code> is the destination.</p>
+  <table class="hand">
+    <tr><th>Operation</th><th>Instruction</th><th>Example</th><th>What it does</th></tr>
+    <tr><td>1. Addition</td><td><code>ADD</code></td><td><code>ADD R2, R0, R1</code></td><td><code>R2 = R0 + R1</code></td></tr>
+    <tr><td>2. Subtraction</td><td><code>SUB</code></td><td><code>SUB R2, R0, R1</code></td><td><code>R2 = R0 − R1</code></td></tr>
+    <tr><td>3. Multiplication</td><td><code>MUL</code></td><td><code>MUL R2, R0, R1</code></td><td><code>R2 = R0 × R1</code></td></tr>
+    <tr><td>4. Logical AND</td><td><code>AND</code></td><td><code>AND R2, R0, R1</code></td><td>Bitwise AND of R0 and R1</td></tr>
+    <tr><td>5. Logical OR</td><td><code>ORR</code></td><td><code>ORR R2, R0, R1</code></td><td>Bitwise OR of R0 and R1</td></tr>
+    <tr><td>6. Data Transfer</td><td><code>LDR / STR</code></td><td><code>LDR R0, [R1]</code></td><td>Load from memory / Store to memory</td></tr>
+    <tr><td>7. Comparison</td><td><code>CMP</code></td><td><code>CMP R0, R1</code></td><td>Compares R0 and R1 and updates CPSR flags</td></tr>
+    <tr><td>8. Branch</td><td><code>B</code></td><td><code>B LOOP</code></td><td>Jumps execution to label <code>LOOP</code></td></tr>
+    <tr><td>9. Move</td><td><code>MOV</code></td><td><code>MOV R0, #10</code></td><td>Copies <code>10</code> into <code>R0</code></td></tr>
+    <tr><td>10. Bitwise XOR</td><td><code>EOR</code></td><td><code>EOR R2, R0, R1</code></td><td>Bitwise Exclusive OR of R0 and R1</td></tr>
+  </table>
+</section>
+
+<section data-tag="C6" data-title="ARM program to add two numbers" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 15–18)">
+  <h2 class="q-title"><span class="qn">C6</span>Write an ARM assembly language program to add two numbers and store the result in a register.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>ARM Assembly Program</span></div>
+
+  <p><b>Aim:</b> Add two numbers (<code>10</code> and <code>5</code>) and store the result in register <code>R2</code>.</p>
+
+  <div class="grid2">
+    <div>
+      <h3>Algorithm</h3>
+      <ol>
+        <li>Start the program.</li>
+        <li>Load <code>10</code> into <code>R0</code>.</li>
+        <li>Load <code>5</code> into <code>R1</code>.</li>
+        <li>Add <code>R0 + R1</code> using <code>ADD</code> and store in <code>R2</code>.</li>
+        <li>Stop using an infinite loop.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>ARM Program</h3>
+      <div class="calc">
+        <div>MOV R0, #10</div>
+        <div>MOV R1, #5</div>
+        <div>ADD R2, R0, R1</div>
+        <div>STOP:</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;B STOP</div>
+      </div>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 90">
+      <rect class="sk" x="15" y="22" width="90" height="40" rx="20"/><text x="60" y="47" text-anchor="middle" class="t-s">Start</text>
+      <path class="sk" d="M105 42 H130" marker-end="url(#arr)"/>
+      <rect class="sk" x="134" y="22" width="150" height="40" rx="6"/><text x="209" y="47" text-anchor="middle" class="t-xs">R0 = 10, R1 = 5</text>
+      <path class="sk" d="M284 42 H310" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="314" y="22" width="140" height="40" rx="6"/><text x="384" y="47" text-anchor="middle" class="t-xs">R2 = R0 + R1 (15)</text>
+      <path class="sk" d="M454 42 H480" marker-end="url(#arr)"/>
+      <rect class="sk" x="484" y="22" width="96" height="40" rx="20"/><text x="532" y="47" text-anchor="middle" class="t-s">Stop</text>
+    </svg>
+    <figcaption data-n="C6.1">Flowchart for adding two numbers in ARM</figcaption>
+  </figure>
+
+  <table class="hand">
+    <tr><th>Instruction</th><th>Meaning</th><th>Output Registers</th></tr>
+    <tr><td><code>MOV R0, #10</code></td><td>Stores 10 in R0</td><td><code>R0 = 10</code></td></tr>
+    <tr><td><code>MOV R1, #5</code></td><td>Stores 5 in R1</td><td><code>R1 = 5</code></td></tr>
+    <tr><td><code>ADD R2, R0, R1</code></td><td>Adds R0 and R1 → R2</td><td><code>R2 = 15</code></td></tr>
+    <tr><td><code>B STOP</code></td><td>Halts CPU in loop</td><td>Result: <b>10 + 5 = 15</b></td></tr>
+  </table>
+</section>
+
+<section data-tag="C7" data-title="Functions of the five condition flags of CPSR" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 18–19)">
+  <h2 class="q-title"><span class="qn">C7</span>Identify and write the functions of the five condition flags of CPSR.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>ARM CPSR</span></div>
+
+  <div class="def" data-label="Definition">
+    <span class="hl">CPSR (Current Program Status Register)</span> is a 32-bit status register in classic ARM processors that stores operation flags, interrupt masks, and processor mode.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 85">
+      <rect class="sk-shade" x="20" y="20" width="52" height="44" rx="4"/><text x="46" y="42" text-anchor="middle" class="t-b">N</text><text x="46" y="57" text-anchor="middle" class="t-xs">bit 31</text>
+      <rect class="sk-shade" x="72" y="20" width="52" height="44" rx="4"/><text x="98" y="42" text-anchor="middle" class="t-b">Z</text><text x="98" y="57" text-anchor="middle" class="t-xs">bit 30</text>
+      <rect class="sk-shade" x="124" y="20" width="52" height="44" rx="4"/><text x="150" y="42" text-anchor="middle" class="t-b">C</text><text x="150" y="57" text-anchor="middle" class="t-xs">bit 29</text>
+      <rect class="sk-shade" x="176" y="20" width="52" height="44" rx="4"/><text x="202" y="42" text-anchor="middle" class="t-b">V</text><text x="202" y="57" text-anchor="middle" class="t-xs">bit 28</text>
+      <rect class="sk-shade" x="228" y="20" width="52" height="44" rx="4"/><text x="254" y="42" text-anchor="middle" class="t-b">Q</text><text x="254" y="57" text-anchor="middle" class="t-xs">bit 27</text>
+      <rect class="sk" x="280" y="20" width="300" height="44" rx="4"/><text x="430" y="47" text-anchor="middle" class="t-s">Reserved / Control / Mode bits (26..0)</text>
+    </svg>
+    <figcaption data-n="C7.1">32-bit CPSR register showing N, Z, C, V, Q condition flags</figcaption>
+  </figure>
+
+  <table class="hand">
+    <tr><th>Flag</th><th>Full Name</th><th>Function &amp; Example</th></tr>
+    <tr><td><b>N</b></td><td>Negative Flag</td><td>Set to <code>1</code> when result is negative (e.g., <code>SUBS R2, R0, R1</code> with <code>5 − 10 = −5</code> ⇒ <code>N = 1</code>).</td></tr>
+    <tr><td><b>Z</b></td><td>Zero Flag</td><td>Set to <code>1</code> when result is zero (e.g., <code>5 − 5 = 0</code> ⇒ <code>Z = 1</code>).</td></tr>
+    <tr><td><b>C</b></td><td>Carry Flag</td><td>Set to <code>1</code> when unsigned addition creates a carry beyond 32 bits (or no borrow in subtraction).</td></tr>
+    <tr><td><b>V</b></td><td>Overflow Flag</td><td>Set to <code>1</code> when signed arithmetic exceeds the 32-bit signed range.</td></tr>
+    <tr><td><b>Q</b></td><td>Saturation Flag</td><td>Set to <code>1</code> when a saturating DSP instruction reaches/clips at its limit.</td></tr>
+  </table>
+  <div class="remember"><b>Importance:</b> CPSR flags enable conditional branches (<code>BEQ, BNE</code>) and detect arithmetic overflow!</div>
+</section>
+
+<section data-tag="C8" data-title="Ten applications of DSP processors" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 19–20)">
+  <h2 class="q-title"><span class="qn">C8</span>List any 10 applications of DSP processors.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>DSP Applications</span></div>
+
+  <div class="def" data-label="Working of DSP">
+    A <span class="hl">Digital Signal Processor (DSP)</span> performs high-speed math on digital signals. An <b>ADC</b> converts real-world analog signals into digital numbers, the <b>DSP</b> processes them, and a <b>DAC</b> converts them back to analog.
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 85">
+      <rect class="sk" x="15" y="20" width="110" height="44" rx="6"/><text x="70" y="47" text-anchor="middle" class="t-xs">Analog Input</text>
+      <path class="sk" d="M125 42 H148" marker-end="url(#arr)"/>
+      <rect class="sk" x="152" y="20" width="80" height="44" rx="6"/><text x="192" y="47" text-anchor="middle" class="t-b">ADC</text>
+      <path class="sk" d="M232 42 H255" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="259" y="18" width="90" height="48" rx="8"/><text x="304" y="47" text-anchor="middle" class="t-b">DSP</text>
+      <path class="sk" d="M349 42 H372" marker-end="url(#arr)"/>
+      <rect class="sk" x="376" y="20" width="80" height="44" rx="6"/><text x="416" y="47" text-anchor="middle" class="t-b">DAC</text>
+      <path class="sk" d="M456 42 H479" marker-end="url(#arr)"/>
+      <rect class="sk" x="483" y="20" width="102" height="44" rx="6"/><text x="534" y="47" text-anchor="middle" class="t-xs">Analog Output</text>
+    </svg>
+    <figcaption data-n="C8.1">Signal flow in a DSP system (ADC → DSP → DAC)</figcaption>
+  </figure>
+
+  <table class="hand">
+    <tr><th>#</th><th>Application</th><th>Function</th></tr>
+    <tr><td>1</td><td>Audio processing</td><td>Improves sound quality and clarity.</td></tr>
+    <tr><td>2</td><td>Image processing</td><td>Removes noise and sharpens images.</td></tr>
+    <tr><td>3</td><td>Video processing</td><td>Compresses and streams video smoothly.</td></tr>
+    <tr><td>4</td><td>Telecommunications</td><td>Processes mobile voice and wireless data signals.</td></tr>
+    <tr><td>5</td><td>Medical equipment</td><td>Processes ECG and EEG bio-signals.</td></tr>
+    <tr><td>6</td><td>Radar systems</td><td>Detects objects and measures distance/speed.</td></tr>
+    <tr><td>7</td><td>Speech recognition</td><td>Converts human voice into text/commands.</td></tr>
+    <tr><td>8</td><td>Noise cancellation</td><td>Cancels unwanted background sound (e.g., ANC headphones).</td></tr>
+    <tr><td>9</td><td>Industrial automation</td><td>Processes factory sensor and motor signals in real time.</td></tr>
+    <tr><td>10</td><td>Music systems</td><td>Adds sound effects, bass boost, and equalization.</td></tr>
+  </table>
+</section>
+
+<section data-tag="C9" data-title="ARM program to subtract two numbers" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 20–23)">
+  <h2 class="q-title"><span class="qn">C9</span>Write an ARM assembly language program to subtract two numbers and store the result in a register.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>ARM Assembly Program</span></div>
+
+  <p><b>Aim:</b> Subtract <code>5</code> from <code>10</code> and store the result in register <code>R2</code>.</p>
+
+  <div class="grid2">
+    <div>
+      <h3>Algorithm</h3>
+      <ol>
+        <li>Start the program.</li>
+        <li>Store <code>10</code> in <code>R0</code>.</li>
+        <li>Store <code>5</code> in <code>R1</code>.</li>
+        <li>Subtract <code>R1</code> from <code>R0</code> using <code>SUB</code> and save in <code>R2</code>.</li>
+        <li>Stop using a loop.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>ARM Program</h3>
+      <div class="calc">
+        <div>MOV R0, #10</div>
+        <div>MOV R1, #5</div>
+        <div>SUB R2, R0, R1</div>
+        <div>STOP:</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;B STOP</div>
+      </div>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 90">
+      <rect class="sk" x="15" y="22" width="90" height="40" rx="20"/><text x="60" y="47" text-anchor="middle" class="t-s">Start</text>
+      <path class="sk" d="M105 42 H130" marker-end="url(#arr)"/>
+      <rect class="sk" x="134" y="22" width="150" height="40" rx="6"/><text x="209" y="47" text-anchor="middle" class="t-xs">R0 = 10, R1 = 5</text>
+      <path class="sk" d="M284 42 H310" marker-end="url(#arr)"/>
+      <rect class="sk-shade" x="314" y="22" width="140" height="40" rx="6"/><text x="384" y="47" text-anchor="middle" class="t-xs">R2 = R0 − R1 (5)</text>
+      <path class="sk" d="M454 42 H480" marker-end="url(#arr)"/>
+      <rect class="sk" x="484" y="22" width="96" height="40" rx="20"/><text x="532" y="47" text-anchor="middle" class="t-s">Stop</text>
+    </svg>
+    <figcaption data-n="C9.1">Flowchart for subtracting two numbers in ARM</figcaption>
+  </figure>
+
+  <table class="hand">
+    <tr><th>Instruction</th><th>Description</th><th>Output</th></tr>
+    <tr><td><code>MOV R0, #10</code></td><td>Stores 10 in R0</td><td><code>R0 = 10</code></td></tr>
+    <tr><td><code>MOV R1, #5</code></td><td>Stores 5 in R1</td><td><code>R1 = 5</code></td></tr>
+    <tr><td><code>SUB R2, R0, R1</code></td><td>Subtracts R1 from R0</td><td><code>R2 = 5</code></td></tr>
+    <tr><td><code>B STOP</code></td><td>Stops in loop</td><td>Result: <b>10 − 5 = 5</b></td></tr>
+  </table>
+</section>
+
+<section data-tag="C10" data-title="ARM program for AND, OR, and XOR operations" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 23–24)">
+  <h2 class="q-title"><span class="qn">C10</span>Write an ARM assembly language program to perform AND, OR and XOR operations on two numbers.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>ARM Assembly Program</span></div>
+
+  <p>Logical instructions work bit by bit on binary numbers: <b>AND</b> (1 if both 1), <b>ORR</b> (1 if at least one is 1), and <b>EOR</b> (1 if bits are different).</p>
+
+  <div class="grid2">
+    <div>
+      <h3>Truth Table</h3>
+      <table class="hand">
+        <tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>ARM Program</h3>
+      <div class="calc">
+        <div>MOV R0, #10   ; 1010 in binary</div>
+        <div>MOV R1, #5    ; 0101 in binary</div>
+        <div>AND R2, R0, R1</div>
+        <div>ORR R3, R0, R1</div>
+        <div>EOR R4, R0, R1</div>
+        <div>STOP:</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;B STOP</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Binary Calculation &amp; Output</h3>
+  <p>Since <code>R0 = 10 (1010)</code> and <code>R1 = 5 (0101)</code>:</p>
+  <table class="hand">
+    <tr><th>Register</th><th>Operation</th><th>Binary</th><th>Decimal Result</th></tr>
+    <tr><td><code>R2</code></td><td><code>AND (1010 &amp; 0101)</code></td><td><code>0000</code></td><td><b>0</b></td></tr>
+    <tr><td><code>R3</code></td><td><code>ORR (1010 | 0101)</code></td><td><code>1111</code></td><td><b>15</b></td></tr>
+    <tr><td><code>R4</code></td><td><code>EOR (1010 ^ 0101)</code></td><td><code>1111</code></td><td><b>15</b></td></tr>
+  </table>
+</section>
+
+<section data-tag="C11" data-title="ARM shift &amp; bit clear instructions: LSL, LSR, ASR, ROR, BIC" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 24–31)">
+  <h2 class="q-title"><span class="qn">C11</span>Identify the correct ARM instruction for each operation: logical shift left, logical shift right, arithmetic shift right, rotate right and bit clear. Explain each with one example.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>ARM Shift &amp; Bit Manipulation</span></div>
+
+  <ol>
+    <li><b><code>LSL</code> — Logical Shift Left:</b> Shifts bits left and fills empty right bits with <code>0</code> (multiplies by 2 per bit).<br>
+      <i>Example:</i> <code>MOV R0, #10; LSL R1, R0, #1</code> → <code>10 (00001010)</code> becomes <code>20 (00010100)</code>.</li>
+    <li><b><code>LSR</code> — Logical Shift Right:</b> Shifts bits right and fills empty left bits with <code>0</code> (unsigned divide by 2).<br>
+      <i>Example:</i> <code>MOV R0, #10; LSR R1, R0, #1</code> → <code>10 (00001010)</code> becomes <code>5 (00000101)</code>.</li>
+    <li><b><code>ASR</code> — Arithmetic Shift Right:</b> Shifts bits right while <b>preserving the sign bit</b> (used for signed numbers).<br>
+      <i>Example:</i> <code>MVN R0, #7; ASR R1, R0, #1</code> → <code>−8 (11111000)</code> becomes <code>−4 (11111100)</code>.</li>
+    <li><b><code>ROR</code> — Rotate Right:</b> Rotates bits right; the rightmost bit wraps around to the leftmost bit (no bits lost).<br>
+      <i>Example:</i> <code>MOV R0, #1; ROR R1, R0, #1</code> → bit 0 wraps to bit 31 giving <code>0x80000000</code>.</li>
+    <li><b><code>BIC</code> — Bit Clear:</b> Clears selected bits to <code>0</code> by doing <code>R0 AND (NOT R1)</code>.<br>
+      <i>Example:</i> <code>MOV R0, #15 (1111); MOV R1, #5 (0101); BIC R2, R0, R1</code> → <code>1111 &amp; 1010 = 1010 (10)</code>.</li>
+  </ol>
+
+  <table class="hand">
+    <tr><th>Instruction</th><th>Meaning</th><th>Key Rule</th></tr>
+    <tr><td><code>LSL</code></td><td>Logical Shift Left</td><td>Fill right with 0s (× 2)</td></tr>
+    <tr><td><code>LSR</code></td><td>Logical Shift Right</td><td>Fill left with 0s (÷ 2 unsigned)</td></tr>
+    <tr><td><code>ASR</code></td><td>Arithmetic Shift Right</td><td>Keep sign bit (÷ 2 signed)</td></tr>
+    <tr><td><code>ROR</code></td><td>Rotate Right</td><td>Wrap rightmost bit to left</td></tr>
+    <tr><td><code>BIC</code></td><td>Bit Clear</td><td><code>Op1 AND (NOT Op2)</code></td></tr>
+  </table>
+</section>
+
+<section data-tag="C12" data-title="ARM control flow instructions: B, BL, BX, BEQ, BNE" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 31–33)">
+  <h2 class="q-title"><span class="qn">C12</span>Explain the ARM control flow instructions B, BL, BX, BEQ and BNE with their purposes.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>ARM Control Flow</span></div>
+
+  <p>Control flow instructions change the normal top-to-bottom execution order to implement loops, <code>if</code> conditions, and function calls:</p>
+  <ol>
+    <li><b><code>B</code> — Branch:</b> Unconditional jump to a label (used for loops).<br>
+      <i>Example:</i> <code>B LOOP</code> jumps straight to <code>LOOP</code>.</li>
+    <li><b><code>BL</code> — Branch with Link:</b> Calls a function/subroutine and saves the return address in the <b>Link Register (LR / R14)</b>.<br>
+      <i>Example:</i> <code>BL FUNCTION</code> jumps to <code>FUNCTION</code> and remembers where to come back.</li>
+    <li><b><code>BX</code> — Branch and Exchange:</b> Jumps to an address stored in a register (commonly used to return from a function, and can switch between ARM and Thumb states).<br>
+      <i>Example:</i> <code>BX LR</code> returns to the calling code.</li>
+    <li><b><code>BEQ</code> — Branch if Equal:</b> Conditional jump that executes when the Zero flag <code>Z = 1</code>.<br>
+      <i>Example:</i> <code>CMP R0, R1; BEQ EQUAL</code> jumps if <code>R0 == R1</code>.</li>
+    <li><b><code>BNE</code> — Branch if Not Equal:</b> Conditional jump that executes when the Zero flag <code>Z = 0</code>.<br>
+      <i>Example:</i> <code>CMP R0, R1; BNE NOT_EQUAL</code> jumps if <code>R0 != R1</code>.</li>
+  </ol>
+
+  <table class="hand">
+    <tr><th>Instruction</th><th>Purpose</th><th>Condition</th></tr>
+    <tr><td><code>B</code></td><td>Unconditional jump</td><td>Always</td></tr>
+    <tr><td><code>BL</code></td><td>Function call (saves LR)</td><td>Always</td></tr>
+    <tr><td><code>BX</code></td><td>Return / register jump</td><td>Always</td></tr>
+    <tr><td><code>BEQ</code></td><td>Branch if equal</td><td><code>Z = 1</code></td></tr>
+    <tr><td><code>BNE</code></td><td>Branch if not equal</td><td><code>Z = 0</code></td></tr>
+  </table>
+</section>
+
+<section data-tag="C13" data-title="Five addressing modes in ARM processors" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 33–35)">
+  <h2 class="q-title"><span class="qn">C13</span>Identify and explain any five addressing modes used in ARM processors with suitable instruction examples.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>ARM Addressing Modes</span></div>
+
+  <p>Addressing modes tell the CPU <b>where to find the operand (data)</b> for an instruction:</p>
+  <ol>
+    <li><b>Immediate Addressing Mode:</b> The constant number is written directly inside the instruction using <code>#</code>.<br>
+      <i>Example:</i> <code>MOV R0, #10</code> → <code>R0 = 10</code> (no memory read needed).</li>
+    <li><b>Register Addressing Mode:</b> The data is already inside another CPU register.<br>
+      <i>Example:</i> <code>MOV R1, R0</code> → if <code>R0 = 10</code>, then <code>R1 = 10</code> (super fast).</li>
+    <li><b>Register Indirect Addressing Mode:</b> A register holds the <i>memory address</i> of the data.<br>
+      <i>Example:</i> <code>LDR R0, [R1]</code> → if <code>R1 = 1000</code> and memory[1000] = <code>50</code>, then <code>R0 = 50</code>.</li>
+    <li><b>Pre-indexed Addressing Mode:</b> Adds the offset to the base address <b>before</b> reading memory (<code>!</code> updates the base register).<br>
+      <i>Example:</i> <code>LDR R0, [R1, #4]!</code> → if <code>R1 = 1000</code>, reads memory[1004] into <code>R0</code> and updates <code>R1 = 1004</code>.<br>
+      <i>Remember:</i> Update address first, access memory second.</li>
+    <li><b>Post-indexed Addressing Mode:</b> Reads memory at the original base address <b>first</b>, then adds the offset to update the base register.<br>
+      <i>Example:</i> <code>LDR R0, [R1], #4</code> → reads memory[1000] into <code>R0</code>, then updates <code>R1 = 1004</code>.<br>
+      <i>Remember:</i> Access first, update later.</li>
+  </ol>
+
+  <table class="hand">
+    <tr><th>Addressing Mode</th><th>Example</th><th>Where Operand Comes From</th></tr>
+    <tr><td>Immediate</td><td><code>MOV R0, #10</code></td><td>Inside the instruction itself</td></tr>
+    <tr><td>Register</td><td><code>MOV R1, R0</code></td><td>CPU register</td></tr>
+    <tr><td>Register indirect</td><td><code>LDR R0, [R1]</code></td><td>Memory at address in <code>R1</code></td></tr>
+    <tr><td>Pre-indexed</td><td><code>LDR R0, [R1, #4]!</code></td><td>Updated address <code>R1 + 4</code></td></tr>
+    <tr><td>Post-indexed</td><td><code>LDR R0, [R1], #4</code></td><td>Original address <code>R1</code> (then <code>R1 += 4</code>)</td></tr>
+  </table>
+</section>
+
+<section data-tag="C14" data-title="Five differences: Microprocessor vs Microcontroller" data-group="Section C · 10 Marks (1–14)" data-src="Embedded Systems Q&amp;A.pdf (pp. 35–37)">
+  <h2 class="q-title"><span class="qn">C14</span>Identify any five differences between a microprocessor and a microcontroller, with one example of each.</h2>
+  <div class="q-meta"><span class="marks">10 marks</span><span>Hardware Comparison</span></div>
+
+  <div class="def" data-label="Definitions">
+    <p>A <span class="hl">Microprocessor (MPU)</span> is an IC containing mainly a CPU — it needs external RAM, ROM, and I/O chips to work (e.g., <b>Intel 8085</b>). A <span class="hl">Microcontroller (MCU)</span> is a complete tiny computer on a single chip with CPU + Memory + I/O ports built in (e.g., <b>8051</b>).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 600 130">
+      <text x="135" y="18" text-anchor="middle" class="t-b">Microprocessor (MPU)</text>
+      <rect class="sk" x="20" y="30" width="90" height="44" rx="6"/><text x="65" y="57" text-anchor="middle" class="t-b">CPU</text>
+      <path class="sk-thin" d="M110 52 H135" marker-end="url(#arr)"/>
+      <rect class="sk-dash" x="138" y="30" width="130" height="44" rx="6"/><text x="203" y="49" text-anchor="middle" class="t-xs">External RAM, ROM</text><text x="203" y="65" text-anchor="middle" class="t-xs">&amp; I/O Chips</text>
+
+      <path class="sk-dash" d="M300 10 V120"/>
+
+      <text x="455" y="18" text-anchor="middle" class="t-b">Microcontroller (MCU)</text>
+      <rect class="sk-shade" x="330" y="28" width="250" height="82" rx="10"/>
+      <text x="455" y="48" text-anchor="middle" class="t-xs">Single Chip</text>
+      <rect class="sk" x="345" y="56" width="65" height="40" rx="4"/><text x="377" y="80" text-anchor="middle" class="t-xs">CPU</text>
+      <rect class="sk" x="420" y="56" width="75" height="40" rx="4"/><text x="457" y="80" text-anchor="middle" class="t-xs">RAM/ROM</text>
+      <rect class="sk" x="505" y="56" width="60" height="40" rx="4"/><text x="535" y="80" text-anchor="middle" class="t-xs">I/O</text>
+    </svg>
+    <figcaption data-n="C14.1">Microprocessor (CPU + external chips) vs Microcontroller (all-in-one single chip)</figcaption>
+  </figure>
+
+  <table class="hand">
+    <tr><th>Parameter</th><th>Microprocessor (MPU)</th><th>Microcontroller (MCU)</th></tr>
+    <tr><td><b>1. Structure</b></td><td>Mainly contains only the CPU.</td><td>Contains CPU + RAM/ROM + I/O + Timers on one chip.</td></tr>
+    <tr><td><b>2. Memory</b></td><td>Requires external memory chips.</td><td>Has built-in on-chip memory.</td></tr>
+    <tr><td><b>3. Application</b></td><td>General-purpose computers (PCs, laptops).</td><td>Specific control tasks (washing machines, traffic lights).</td></tr>
+    <tr><td><b>4. Cost &amp; Size</b></td><td>Higher complete system cost, larger board.</td><td>Lower cost, compact single-chip size.</td></tr>
+    <tr><td><b>5. Power Consumption</b></td><td>Higher power consumption.</td><td>Low power consumption (great for batteries).</td></tr>
+    <tr><td><b>Example</b></td><td><b>Intel 8085</b> (or Intel x86)</td><td><b>8051</b> (or AVR / PIC)</td></tr>
+  </table>
+  <div class="remember"><b>Microprocessor = CPU</b>; <b>Microcontroller = CPU + Memory + I/O</b>!</div>
+</section>
+
+<!-- =====================================================================
+     QUICK REVISION SHEET
+     ===================================================================== -->
+<section data-tag="★" data-title="Quick Revision &amp; Common ARM Program" data-group="Revision" data-src="Embedded Systems Q&amp;A.pdf (pp. 37–38)">
+  <h2 class="q-title"><span class="qn">★</span>Quick Revision &amp; One Common ARM Program</h2>
+  <div class="q-meta"><span class="marks">revise 5 min before exam</span></div>
+
+  <h3>One Common ARM Program to Remember (Covers C5, C6, C9 &amp; C10!)</h3>
+  <div class="grid2">
+    <div class="calc">
+      <div>MOV R0, #10</div>
+      <div>MOV R1, #5</div>
+      <div>ADD R2, R0, R1   ; 15</div>
+      <div>SUB R3, R0, R1   ; 5</div>
+      <div>MUL R4, R0, R1   ; 50</div>
+      <div>AND R5, R0, R1   ; 0</div>
+      <div>ORR R6, R0, R1   ; 15</div>
+      <div>EOR R7, R0, R1   ; 15</div>
+      <div>STOP:</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;B STOP</div>
+    </div>
+    <table class="hand">
+      <tr><th>Topic</th><th>Memory Hook</th></tr>
+      <tr><td>Pipeline</td><td>Fetch → Decode → Execute → Memory → Write Back</td></tr>
+      <tr><td>Registers</td><td>R13 = SP · R14 = LR · R15 = PC</td></tr>
+      <tr><td>CPSR Flags</td><td>N, Z, C, V, Q</td></tr>
+      <tr><td>RISC vs CISC</td><td>RISC = ARM/AVR/PIC · CISC = x86/8051/68HC11</td></tr>
+      <tr><td>Shifts</td><td>LSL (×2), LSR (÷2), ASR (keep sign), ROR (wrap), BIC (clear bits)</td></tr>
+      <tr><td>Branches</td><td>B (jump), BL (call), BX LR (return), BEQ (Z=1), BNE (Z=0)</td></tr>
+    </table>
+  </div>
+  <div class="tip">Memorize the single <code>MOV R0, #10 / MOV R1, #5</code> program above — you can pull individual lines from it for Questions C5, C6, C9, and C10!</div>
 </section>
 
 <section data-kind="raw" data-title="The End">
