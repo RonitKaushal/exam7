@@ -30,6 +30,134 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/webp" href="assets/img/RonitLogodark.webp" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .pm-notes-wrap {
+      width: 100%;
+      max-width: var(--max-wide);
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pm-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(10, 10, 10, 0.72);
+      backdrop-filter: blur(6px);
+    }
+    .pm-toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .pm-toolbar-title code {
+      font-size: 10.5px;
+      color: var(--fg-2);
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .pm-toolbar-title h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+    }
+    .pm-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pm-search {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-2);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--fg-1);
+      font-size: 12.5px;
+      min-width: 210px;
+    }
+    .pm-search:focus {
+      outline: none;
+      border-color: var(--fg-2);
+    }
+    .pm-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(10, 10, 10, 0.72);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+    }
+    .pm-card summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .pm-card summary::-webkit-details-marker { display: none; }
+    .pm-card summary:hover { background: rgba(255, 255, 255, 0.025); }
+    .pm-card[open] summary { border-bottom: 1px solid var(--line); }
+    .pm-card-title {
+      font-size: 14px;
+      font-weight: 550;
+      letter-spacing: -0.01em;
+      flex: 1;
+      min-width: 180px;
+    }
+    .pm-card-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--fg-3);
+    }
+    .pm-card-chev {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--fg-3);
+      transition: transform 0.15s;
+    }
+    .pm-card[open] .pm-card-chev { transform: rotate(90deg); }
+    .pm-card-body {
+      padding: 16px 18px 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--fg-2);
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .pm-card-src {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--fg-3);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .pm-card-body p { margin: 0 0 8px; }
+    .pm-subhead {
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--fg-1);
+    }
+    .pm-bullet {
+      margin: 0 0 5px;
+      padding-left: 10px;
+    }
+  </style>
   <!-- PWA / Add to Home Screen -->
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#141414" />
@@ -73,6 +201,21 @@
 
     <div class="notes-page" id="notes-root"></div>
 
+    <section class="pm-notes-wrap" aria-label="Project Management full class notes text">
+      <div class="pm-toolbar">
+        <div class="pm-toolbar-title">
+          <code>PRM701</code>
+          <h2>Project Management — Full Extracted Notes</h2>
+          <span class="notes-group-count" id="pm-count">17 documents</span>
+        </div>
+        <div class="pm-controls">
+          <input class="pm-search" id="pm-search" type="search" placeholder="Search PM notes (PERT, RACI, WBS…)" autocomplete="off" />
+          <button class="btn" id="pm-toggle-all" type="button">Expand all</button>
+        </div>
+      </div>
+      <div id="pm-notes-root" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
     <footer class="site-footer">
       <p>B.Tech IT · Sem VII · Class notes</p>
       <p class="footer-muted">Open any file to view the PDF</p>
@@ -81,6 +224,62 @@
 
   <script src="js/notes-data.js"></script>
   <script>renderNotesPage(CLASS_NOTES);</script>
+  <script src="js/pm-class-notes.js"></script>
+  <script>
+    (() => {
+      const root = document.getElementById("pm-notes-root");
+      const searchEl = document.getElementById("pm-search");
+      const countEl = document.getElementById("pm-count");
+      const toggleBtn = document.getElementById("pm-toggle-all");
+      if (!root || typeof PM_CLASS_NOTES === "undefined") return;
+
+      function render(q = "") {
+        const term = q.trim().toLowerCase();
+        const filtered = term
+          ? PM_CLASS_NOTES.filter(
+              (d) =>
+                d.title.toLowerCase().includes(term) ||
+                d.source.toLowerCase().includes(term) ||
+                d.html.toLowerCase().includes(term)
+            )
+          : PM_CLASS_NOTES;
+
+        countEl.textContent = `${filtered.length} of ${PM_CLASS_NOTES.length} documents`;
+        if (!filtered.length) {
+          root.innerHTML = '<div class="pm-card"><p class="notes-empty">No matching Project Management notes found.</p></div>';
+          return;
+        }
+        root.innerHTML = filtered
+          .map(
+            (d, idx) => `
+          <details class="pm-card" id="pm-${d.id}"${term || idx === 0 ? " open" : ""}>
+            <summary>
+              <span class="pm-card-chev">▸</span>
+              <span class="pm-card-title">${d.title}</span>
+              <span class="pm-card-meta">${d.meta}</span>
+            </summary>
+            <div class="pm-card-body">
+              <div class="pm-card-src">Source PDF: ${d.source}</div>
+              ${d.html}
+            </div>
+          </details>`
+          )
+          .join("");
+      }
+
+      render();
+      searchEl.addEventListener("input", () => render(searchEl.value));
+
+      let expanded = false;
+      toggleBtn.addEventListener("click", () => {
+        expanded = !expanded;
+        root.querySelectorAll("details.pm-card").forEach((el) => {
+          el.open = expanded;
+        });
+        toggleBtn.textContent = expanded ? "Collapse all" : "Expand all";
+      });
+    })();
+  </script>
   <script src="js/site.js"></script>
 <script src="js/pwa.js"></script>
 </body>
